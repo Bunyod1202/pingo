@@ -1,0 +1,13 @@
+# Pingvin muzeyi — Netlify sozlamalari
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# three.js o'zgarmaydi: brauzer uni bir marta yuklab, saqlab qo'yadi
+[[headers]]
+  for = "/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

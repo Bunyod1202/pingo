@@ -1,0 +1,162 @@
+PINGVIN MUZEYI — qanday ishlatiladi
+====================================
+
+A) KOMPYUTERDA ISHLATISH (bir Wi-Fi'dagi do'stlar bilan)
+   1. "Muzeyni ishga tushirish.bat" ni ikki marta bosing.
+   2. Qora oynada do'stlar uchun manzil va admin paroli yoziladi.
+   3. Rasm qo'shish: "Admin" tugmasi orqali, yoki rasmlarni
+      "rasmlar" papkasiga tashlang — o'zi devorga ilinadi.
+   Qora oynani yopmang — yopsangiz muzey to'xtaydi.
+
+B) NETLIFY'GA YUKLASH (internet orqali istalgan joydan kirish)
+   Kerak: bepul Netlify akkaunti (https://netlify.com) va Node.js.
+   1. "Netlifyga yuklash.bat" ni ikki marta bosing.
+   2. Brauzerda Netlify'ga kiring va ruxsat bering.
+   3. "Create & configure a new project" ni tanlang, sayt nomini yozing.
+   4. Admin uchun parol o'ylab yozing.
+   5. Oxirida "Production URL" chiqadi — bu muzeyingiz manzili.
+   Keyinchalik o'zgartirish kiritsangiz, faylni yana ishga tushirsangiz kifoya
+   (sayt va parol saqlanib qoladi).
+
+   MUHIM: papkani Netlify sahifasiga sudrab tashlash (Netlify Drop) ISHLAMAYDI —
+   muzeyga rasm saqlash va do'stlar bilan birga yurish uchun server funksiyalari
+   kerak, ular faqat shu fayl yoki GitHub orqali yuklanganda ishlaydi.
+
+   GitHub orqali: papkani GitHub'ga yuklang, Netlify'da "Add new site ->
+   Import an existing project" orqali ulang. "Site configuration ->
+   Environment variables" bo'limida ADMIN_PASSWORD qo'shing.
+
+   Netlify'da rasm 6 MB dan oshmasligi kerak — kattaroq rasmlar yuklashdan
+   oldin avtomatik kichraytiriladi. "rasmlar" papkasi faqat kompyuter
+   rejimida ishlaydi.
+
+C) GURUHLAR (ID orqali kirish)
+   Kirishda "Guruh ID si" yoziladi yoki "Yangi ID" bosiladi. Bir xil ID bilan
+   kirganlar bir-birini ko'radi va yozishadi, boshqa guruhlar ko'rinmaydi.
+   "Taklif" tugmasidagi havolada ID tayyor turadi.
+
+D) HAR BIR GURUHNING O'Z RASMLARI (faqat admin qo'shadi)
+   - "Admin" oynasida guruh ID sini tanlab rasm yuklang. "Hamma guruhlarga
+     ko'rinsin" belgilansa, rasm barcha guruhlarda chiqadi.
+   - Kompyuterda: rasmlar/<guruh ID>/ papkasiga tashlangan rasm faqat shu
+     guruhga, to'g'ridan-to'g'ri "rasmlar" ga tashlangani hammaga chiqadi.
+   - Rasm yonidagi tugma bilan uni bitta guruhga yoki hammaga o'tkazish mumkin.
+
+E) HAYKAL, MUSIQA VA QOR
+   - "Admin" -> "Haykal": har bir guruhga 6 xil haykaldan birini tanlang.
+   - "Admin" -> "Musiqa": MP3 yuklang (20 MB gacha), u past ovozda aylanib
+     turadi. Har bir mehmon o'zida nota tugmasi bilan o'chirib qo'yishi mumkin.
+   - U tugmasi: butun guruhga qor yog'adi, hamma shapka va qo'lqop kiyadi.
+     Yana U bosilsa, to'xtaydi.
+
+F) KINOTEATR
+   - Muzey burchagidagi "Kinoteatr" eshigidan yoki "Kino" tugmasidan kiriladi.
+     Personaj eshikka boradi, eshik ochiladi va ichkariga kiradi. Muzeyga ham
+     kinoteatr orqasidagi "Muzeyga chiqish" eshigidan qaytiladi.
+     Eshik oldiga borib F ni bossangiz ham kiradi (chiqish ham shunday).
+   - "Joy tanlash": 32 joydan bo'shini tanlang, personaj borib o'tiradi.
+   - Kinoni admin qo'yadi: "Admin" -> "Kino" -> YouTube havolasi. Bitta guruhga
+     yoki hamma guruhlarga. Har bir guruhda har xil kino bo'lishi mumkin:
+     ro'yxatdan guruhni bosing, havolani qo'ying, "Kinoni boshlash" ni bosing.
+     Guruhning o'z kinosi umumiysidan ustun. Guruh bir vaqtda ko'radi.
+     "Katta ekran" videoni butun oynaga yoyadi. Internet kerak.
+   - Kirgandan 10 soniya keyin parda ochiladi va kino boshlanadi. Zal bo'sh
+     turgan bo'lsa, kino boshidan boshlanadi; keyin kirganlar o'sha joyidan ko'radi.
+   - Popkorn va kola faqat kafeda beriladi. Olgach yoningizda qoladi,
+     o'tirganingizda personaj ularni yeb-ichadi. Qaytarish ham kafeda.
+
+G) MUZLI HOVLI, KAFE, HARAKATLAR VA SURAT
+   - Muzey burchaklarida yana ikkita eshik bor: "Muzli hovli" va "Kafe".
+     Eshik oldida F, yoki "Hovli" / "Kafe" tugmalari.
+   - Hovli: muzlagan ko'lda sirpanasiz (tezlanib, tugmani qo'yib yuboring),
+     gulxan atrofida o'tirasiz, osmonda shimol yog'dusi.
+   - Kafe: peshtaxta oldida F — popkorn yoki kola olish, stollarda 16 joy.
+     Stolga o'tirsangiz, ofitsiant menyu olib keladi. 4 tagacha taom, ichimlik,
+     shirinlik yoki tort tanlang — bir necha soniyadan keyin stolga keltiradi.
+     Menyuni qayta ochish: F. Stoldan turish: yuqoriga strelka yoki joystik.
+   - 1 salom, 2 raqs, 3 sakrash, 4 qarsak ("Harakat" tugmasi). Hamma ko'radi.
+   - G: qor to'pi otish. Hovlida doim, boshqa joyda qor yoqilganda (U).
+     Qarab turgan tomoningizdagi do'stingiz nishonga olinadi, hisob tepada.
+   - K: birga surat. 5 soniya sanaladi, shu joydagi hamma bitta suratga
+     tushadi, keyin har kim o'ziga yuklab olishi mumkin.
+
+H) O'YINLAR, KIYIMLAR VA YANGI YIL
+   - "Kiyim" tugmasi: bosh kiyim, ko'zoynak, qanot, plash. Qulflanganida
+     qanday ochilishi yozilgan. Topilganlar shu brauzerda saqlanadi.
+   - Rasmni ochib yurakcha bosing yoki izoh yozing. Admin izohni o'chira oladi.
+   - Rasm burchagi (haykal orqasidagi molbert): rasm chizib adminga yuborasiz.
+     Admin -> "Chizmalar" da tasdiqlansa, devorga ilinadi.
+   - Hovli: baliq ovi (teshik yonidagi kursiga
+     o'tirib B), qorbobo (qor uyumi oldida F — dumaloq boshlanadi,
+     yurgan sari kattalashadi, keyin joyiga olib borib F; 3 ta dumaloqdan
+     qorbobo chiqadi), mushak (X).
+   - Teleskop (hovlida, ko'l ortida): oldida F — Oy va 7 ta sayyora.
+     Chap-o'ng strelka — keyingisi, tepa-past yoki g'ildirak — yaqinlashtirish,
+     surish — sayyorani aylantirish.
+   - Chana tepaligi: hovli oxiridagi darvoza yoki "Chana" tugmasi. Chanani
+     olib (F) arqonidan tortasiz, do'stingiz ustiga o'tiradi. Tepada F —
+     itarib yuborish, V — birga uchish. Uchganda: strelkalar bilan burish,
+     pastga strelka — tormoz. Uch xil yo'l: katta, do'ngliklar, egri tarnov.
+   - Qor to'pi (G) sizga tegsa, ekranning bir qismi qor bilan yopiladi.
+   - Kafe: stolda ikki kishi X va O yoki shashka o'ynaydi (O tugmasi).
+     Musiqa avtomatiga qo'shiqni admin qo'shadi: Admin -> "Musiqa" ->
+     "Kafe avtomatiga".
+   - Yangi yil bezagi: Admin -> "Yangi yil". Yoqish, o'chirish yoki
+     "Avtomatik" (10-dekabrdan 14-yanvargacha o'zi yonadi). Chiroqlar,
+     archalar, gulchambarlar va sanoq taxtasi alohida yoqiladi, har bir
+     guruhga yoki hammaga. 31-dekabr yarim tunda sanoq va mushak bo'ladi.
+   - Yurakcha, izoh va natijalar data/rooms.json faylida saqlanadi.
+
+I) YANGI ZALLAR
+   - Muzeyning to'rtinchi burchagidagi "Yangi zallar" eshigi yoki "Zallar"
+     tugmasi foyega olib chiqadi. U yerdan to'rt xonaga kiriladi.
+   - Kutubxona: javon oldida yoki kresloda F — kitob tanlash va o'qish.
+     Varaqlash: chap va o'ng strelka. To'xtagan sahifangiz eslab qolinadi.
+     Kitoblar public/books.json faylida.
+   - Game zone: avtomat oldida F — Ilon, Sakra pingvin, Muz g'ishtlar, 2048.
+     Guruh rekordlari devordagi taxtada turadi.
+     Mafiya: yumshoq yostiqchalarga kamida 5 kishi (12 tagacha) o'tiradi va
+     "O'yinni boshlash" bosiladi. Rolni faqat egasi ko'radi. Tun, muhokama va
+     ovoz berish o'zi almashadi, kunduzi suhbatda gaplashiladi.
+     Musiqa: DJ burchagida F — 4 ta tayyor kuy yoki admin yuklagan qo'shiqlar.
+   - Akvarium: oyna oldida F — baliqlarga yem berish, hamma ko'radi.
+   - Kulgi xonasi (foyening burchagidagi eshik): 9 ta bukilgan ko'zgu —
+     semiz, tirriq, qiyshiq, katta bosh va boshqalar. Oldida F — qarash.
+
+J) TELEFONDA
+   Joystik bilan yuriladi, ekranni surib atrofga qaraladi. Boshqa hamma
+   tugmalar o'ng pastdagi menyuda, suhbat uning tepasidagi tugmada.
+
+PERSONAJLAR VA TEZLIK
+   - Kirishda "O'g'il bola" yoki "Qiz bola" tanlanadi. O'g'il bolada kepka va
+     shortik, qiz bolada bant va yubka bo'ladi. Keyin personaj tugmasidan
+     o'zgartirish mumkin.
+   - Personajlar: pingvin, ayiqcha, mushuk, oq robot va bola.
+   - Kompyuter qiynalsa, tasvir sifati o'zi pasayadi. Eng yuqori sifat kerak
+     bo'lsa, manzil oxiriga ?q=high qo'shing (videokartaga og'irroq).
+
+YUKLANISH
+   - Sahifa ochilganda va zalga birinchi marta kirganda yuklanish oynasi chiqadi.
+     Keyingi safar o'sha zal darhol ochiladi.
+   - three.js kutubxonasi public/vendor papkasida, uni o'chirmang.
+
+FASLLAR (Admin -> Fasl)
+   - Bahor, yoz, kuz, qish yoki avtomatik (kalendar bo'yicha). Bitta guruhga
+     yoki "Hamma guruhlarga" belgilab, barchasiga qo'yiladi.
+   - Hovli, chana tepaligi, osmon, daraxtlar, zallar bezagi, kafe va kutubxona
+     derazalari, personajning ko'chadagi bosh kiyimi o'zgaradi.
+   - Konki, qor to'pi va qorbobo faqat qishda. Boshqa fasllarda ko'lda suzish,
+     gul, qum yoki barg sochish bor.
+   - Yozda tepalikda chana o'rnida velosiped: tepaga strelka - pedal, chap-o'ng -
+     burish, pastga - tormoz. Orqaga bitta do'stingiz o'tira oladi.
+   - Yangi yil bezagi "Avtomatik" bo'lsa, faqat qish faslida ko'rinadi.
+
+OVOZLI SUHBAT
+   - "Ovozli suhbat" tugmasi yoki M: guruhdagilar bir-birini jonli eshitadi.
+     M yana bosilsa mikrofon o'chadi yoki yonadi. Chiqish: "Ovozdan chiqish".
+   - Do'stingiz ham shu tugmani bosishi va mikrofonga ruxsat berishi kerak.
+   - Odamlar ro'yxatidagi karnay belgisi bitta odam ovozini faqat siz uchun o'chiradi.
+   - Mafiyada tunda va o'yindan chiqqanlarning mikrofoni jim turadi.
+   - Mikrofon https:// saytda (Netlify) va shu kompyuterdagi localhost'da ishlaydi.
+     http://192.168... manzilidan kirganlar faqat eshitadi.
+   - Ovoz serverda saqlanmaydi, qurilmadan qurilmaga to'g'ridan-to'g'ri boradi.
