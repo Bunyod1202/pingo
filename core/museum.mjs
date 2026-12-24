@@ -37,6 +37,18 @@ const orderOf = v => (typeof v === 'string' && /^\d{13}:\d{1,2}(,\d{1,2}){0,3}$/
 const hexId = v => (typeof v === 'string' && /^[a-f0-9]{16}$/.test(v) ? v : '');
 const ARCADE = ['ilon', 'sakra', 'gisht', 'ikki']; // Game zone avtomatlari
 const KAR = { k1: 74, k2: 95, k3: 115, k4: 83, k5: 74 }; // karaoke qo'shiqlari va davomiyligi (soniya, zaxirasi bilan)
+const KARYT = 900000; // YouTube qo'shig'i ko'pi bilan 15 daqiqa band qiladi
+// video nomi va boshqa saytda ko'rsatish mumkinligi; YouTube javob bermasa, qo'shiq baribir qo'yiladi
+async function ytInfo(v) {
+  const id = String(v); if (!/^[\w-]{11}$/.test(id)) return { error: 'vid' };
+  try {
+    const r = await fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id), { signal: AbortSignal.timeout(4000) });
+    if (r.ok) return { id, name: clean((await r.json()).title, 80) || 'YouTube qo\'shig\'i' };
+    if (r.status === 401 || r.status === 403) return { error: 'embed' };
+    if (r.status === 400 || r.status === 404) return { error: 'novid' };
+  } catch {}
+  return { id, name: 'YouTube qo\'shig\'i' };
+}
 const int = (v, max) => (Number.isInteger(v) && v >= 0 && v <= max ? v : 0);
 const CURTAIN = 12500; // parda 10 soniyadan keyin ochiladi, yana 2,5 soniyadan keyin kino boshlanadi
 const EMPTY_MS = 300000; // zal shuncha bo'sh tursa, keyingi kirganlarga kino boshidan qo'yiladi
@@ -260,7 +272,7 @@ export function createMuseum(store, opts) {
   function roomView(d, uid) {
     const fb = {};
     for (const [k, f] of Object.entries(d.fb || {})) fb[k] = { l: (f.l || []).length, me: (f.l || []).includes(uid), c: (f.c || []).map(({ i, n, t, x }) => ({ i, n, t, x })) };
-    return { v: d.v, fb, man: d.man || { n: 0, at: 0, tot: 0 }, juke: d.juke || null, jukeg: d.jukeg || null, kar: d.kar || null, dn: d.dn || 0, hi: Object.fromEntries(Object.entries(d.hi || {}).map(([k, h]) => [k, { n: h.n, by: h.by }])) };
+    return { v: d.v, fb, man: d.man || { n: 0, at: 0, tot: 0 }, juke: d.juke || null, jukeg: d.jukeg || null, kar: d.kar || null, karl: d.karl || [], dn: d.dn || 0, hi: Object.fromEntries(Object.entries(d.hi || {}).map(([k, h]) => [k, { n: h.n, by: h.by }])) };
   }
   const tableOf = s => (s >= 60 && s < 76 ? Math.floor((s - 60) / 4) : -1);
 
@@ -703,11 +715,16 @@ export function createMuseum(store, opts) {
           const set = setFor(await loadArts(), room), syn = { syn1: 'Arkada', syn2: 'Disko', syn3: 'Sokin tun', syn4: 'Mafiya kechasi' }[b.song], song = syn ? { id: b.song, of: 0, name: syn } : b.song ? [...set.juke, set.music].find(x => x && x.id === b.song) : null;
           if (b.song && !song) return json({ error: 'not_found' }, 404);
           fn = d => { d[b.pl === 'g' ? 'jukeg' : 'juke'] = song ? { id: song.id, of: song.of, name: song.name, t: now, by: n } : null; };
-        } else if (b.act === 'kar') { // karaoke: qo'shiq hammada bir vaqtda boshlanadi; ketayotganini faqat aytayotgan odam to'xtatadi
+        } else if (b.act === 'kar') { // karaoke: hammada bir vaqtda boshlanadi; ketayotganini faqat aytayotgan odam to'xtatadi (u karaokedan chiqib ketgan bo'lsa — har kim)
           if (b.song && !Object.hasOwn(KAR, b.song)) return json({ error: 'not_found' }, 404);
+          let y = null;
+          if (b.yt) { y = await ytInfo(b.yt); if (y.error) return json({ error: y.error }, y.error === 'vid' ? 400 : 422); }
+          const inQ = new Set((await peersExcept(room, b.id, now)).filter(p => p.pl === 'q').map(p => p.id)), t = Date.now();
           fn = d => {
-            if (d.kar && now < d.kar.t + KAR[d.kar.s] * 1000 && d.kar.id !== b.id) return 'busy';
-            d.kar = b.song ? { s: b.song, by: n, id: b.id, t: now + 3500 } : null;
+            const k = d.kar;
+            if (k && k.id !== b.id && inQ.has(k.id) && t < k.t + (k.y ? KARYT : KAR[k.s] * 1000)) return 'busy';
+            d.kar = y ? { y: y.id, n: y.name, by: n, id: b.id, t: t + 5000 } : b.song ? { s: b.song, by: n, id: b.id, t: t + 3500 } : null;
+            if (y) d.karl = [{ y: y.id, n: y.name }, ...(d.karl || []).filter(x => x.y !== y.id)].slice(0, 10); // guruhda aytilgan qo'shiqlar
           };
         } else return json({ error: 'act' }, 400);
         const { err, d } = await editRoom(room, fn);

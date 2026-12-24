@@ -80,8 +80,8 @@ kbd{font:700 11px/1.5 Nunito,sans-serif;background:rgba(255,255,255,.14);border-
 .mid>*{padding:5px 12px}
 .mid>:empty{display:none}
 #cineBar,#cineMsg{display:none}
-.cine #cineBar{display:flex;padding:4px}
-.cine #cineMsg:not(:empty){display:block}
+.cine #cineBar,.karon #cineBar{display:flex;padding:4px}.karv #seatBtn{display:none!important}
+:is(.cine,.karv) #cineMsg:not(:empty){display:block}
 .away #note{display:none}
 .flat #chat,.flat .act,.flat #hint,.flat .top{display:none!important}
 .flat .mid{top:var(--t)}
@@ -334,7 +334,8 @@ button.shut{opacity:.45}
 #hsDark{position:absolute;inset:0;z-index:1;display:grid;place-content:center;justify-items:center;gap:6px;padding:20px;text-align:center;background:#081a35;pointer-events:auto}#hsDark .em{display:block;font-size:72px}#hsDark b{font:400 72px/1 "DM Serif Display",Georgia,serif}#hsDark p{margin:0;font-size:17px;max-width:34ch}
 .mob #hsBox{top:calc(var(--t) + 60px);max-height:min(46dvh,calc(100% - 270px))}.mob #hsB button{min-height:44px}
 @media(max-height:460px){.mob #hsBox{max-height:calc(100% - 72px)}}
-#karL{display:grid;gap:8px;margin-top:6px}#karL button{display:flex;align-items:center;gap:12px;min-height:58px;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line)}#karL button:hover:enabled{border-color:var(--ice)}#karL i{font:normal 26px/1 "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}#karL b,#karL small{display:block}#karL small{font-weight:600;color:var(--muted)}
+.kl{display:grid;gap:8px;margin-top:6px}.kl button{display:flex;align-items:center;gap:12px;min-height:58px;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line)}.kl button:hover:enabled{border-color:var(--ice)}.kl i{font:normal 26px/1 "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}.kl b,.kl small{display:block}.kl small{font-weight:600;color:var(--muted)}
+.kl b{overflow-wrap:anywhere}.kl button{padding-block:8px;height:auto}.kl i{flex:none}.kl button[disabled]{opacity:.5}#karD h4{margin:16px 0 0;font-size:14px;color:var(--muted)}#karF label{display:block;font-weight:800;margin-bottom:6px}#karF .kq{display:flex;flex-wrap:wrap;gap:8px}#karF input{flex:1 1 200px;min-width:0;min-height:46px;margin:0}#karF button{min-height:46px;margin:0}#karE{margin:8px 0 0;font-size:14px}#karE:empty{display:none}
 </style>
 </head>
 <body>
@@ -431,7 +432,8 @@ button.shut{opacity:.45}
   <div class="db"><p class="msg" id="jNow"></p><div id="jList"></div><button id="jStop" class="ghost" type="button" hidden>To'xtatish</button></div></dialog>
 
 <dialog id="karD"><div class="dh"><h3>Qo'shiq tanlang</h3><button class="x" data-close type="button" aria-label="Yopish">×</button></div>
-  <div class="db"><div id="karL"></div><p class="help">So'zlar katta ekranda chiqadi va aytish vaqtida rangga kiradi. Do'stlaringiz ovozingizni eshitishi uchun avval "Ovozli suhbat"ni yoqing.</p></div></dialog>
+  <div class="db"><form id="karF"><label for="karQ">YouTube'dan qo'shiq</label><div class="kq"><input id="karQ" type="text" maxlength="300" autocomplete="off" placeholder="Qo'shiq nomi yoki havolasi"><button id="karGo" class="primary" type="submit">Qo'yish</button></div><p id="karE" role="status"></p></form>
+  <h4 id="karRh">Guruhda aytilganlar</h4><div id="karR" class="kl"></div><h4>Tayyor qo'shiqlar</h4><div id="karL" class="kl"></div><p class="help">So'zi ekranda chiqishi uchun YouTube'dan "karaoke" yozuvli videoni tanlang. Do'stlaringiz ovozingizni eshitishi uchun avval "Ovozli suhbat"ni yoqing.</p></div></dialog>
 
 <dialog id="game"><div class="dh"><h3>Stol o'yini</h3><button class="x" data-close type="button" aria-label="Yopish">×</button></div>
   <div class="db"><p class="msg" id="gMsg" role="status"></p><div id="gBoard"></div><div class="vnav"><button id="gXo" class="ghost" type="button">Yangi X va O</button><button id="gSh" class="ghost" type="button">Yangi shashka</button><button id="gRes" class="ghost" type="button" hidden>Taslim</button></div></div></dialog>
@@ -857,28 +859,31 @@ const goSeat=k=>{const s=seatBy(k);if(!s||me.seat===k)return;const o=s.back?-.95
 /* ---------- ekrandagi video (YouTube), hamma uchun bir vaqtda ---------- */
 const cssR=new CSS3DRenderer({element:$('yt')}),cssScene=new THREE.Scene();
 const ytBox=document.createElement('div');ytBox.id='ytBox';ytBox.innerHTML='<div id="ytP"></div>';
-{const o=new CSS3DObject(ytBox);ytBox.style.pointerEvents='';o.position.set(0,SY,-CH+.2);o.scale.setScalar(SW/1280);cssScene.add(o)}
-let cine={vid:null,t:0},srvOff=0,flat=false,vidMute=false;
+const ytObj=new CSS3DObject(ytBox);{const o=ytObj;ytBox.style.pointerEvents='';o.position.set(0,SY,-CH+.2);o.scale.setScalar(SW/1280);cssScene.add(o)}
+let kHole=null,kCard=null,cine={vid:null,t:0},srvOff=0,flat=false,vidMute=false;
 const yt={p:null,ready:false,loading:false,vid:null,cmd:0,seek:0,tries:0,err:'',forced:false};
 function loadYT(){if(yt.loading)return;yt.loading=true;
   window.onYouTubeIframeAPIReady=()=>{yt.p=new YT.Player('ytP',{width:1280,height:720,playerVars:{autoplay:0,controls:0,disablekb:1,playsinline:1,rel:0,iv_load_policy:3,origin:location.origin},
     events:{onReady(){yt.ready=true;const f=yt.p.getIframe();f.tabIndex=-1;yt.p.setVolume(80);syncVideo()},
-      onError(e){yt.err=[101,150].includes(e.data)?'Bu videoni egasi boshqa saytlarda ko\'rsatishga ruxsat bermagan. Boshqasini tanlang.':[2,100].includes(e.data)?'Video topilmadi yoki o\'chirilgan.':'Videoni ochib bo\'lmadi (YouTube xatosi '+e.data+').';showCine()},
-      onStateChange(e){if(e.data===1){yt.tries=0;yt.err=''}showCine()}}})};
+      onError(e){yt.err=[101,150].includes(e.data)?'Bu videoni egasi boshqa saytlarda ko\'rsatishga ruxsat bermagan. Boshqasini tanlang.':[2,100].includes(e.data)?'Video topilmadi yoki o\'chirilgan.':'Videoni ochib bo\'lmadi (YouTube xatosi '+e.data+').';showCine();karErr()},
+      onStateChange(e){if(e.data===1){yt.tries=0;yt.err=''}if(e.data===0&&place==='q')karFin();showCine()}}})};
   const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{yt.loading=false;yt.err='YouTube\'ga ulanib bo\'lmadi. Internetni tekshiring.';showCine()};document.head.append(s)}
-const videoPos=()=>cine.paused?cine.pos:Math.max(0,(Date.now()+srvOff-cine.start)/1000);
+const videoPos=()=>{const V=curVid();return V.paused?V.pos:Math.max(0,(Date.now()+srvOff-V.start)/1000)};
+// hozirgi zalning videosi: kinoda — kino, karaokeda — tanlangan qo'shiq
+function curVid(){if(inCine)return cine;if(place!=='q')return null;const q=karNow();return q?.y?{vid:q.K.y,paused:false,start:q.K.t}:{vid:null}}
+const vidOn=()=>inCine?filmOn():place==='q'&&Date.now()+srvOff>=(curVid().start||0);
 function syncVideo(){
-  if(!yt.ready||!inCine)return;const p=yt.p,now=performance.now();
-  if(!cine.vid){if(yt.vid){p.stopVideo();yt.vid=null;showCine()}return}
+  const cine=curVid();if(!yt.ready||!cine)return;const p=yt.p,now=performance.now();
+  if(!cine.vid){if(yt.vid){p.stopVideo();yt.vid=null;yt.err='';showCine()}return}
   const pos=videoPos();
   // parda ochilguncha video faqat tayyorlab qo'yiladi
-  if(!filmOn()){if(yt.vid!==cine.vid){yt.vid=cine.vid;yt.err='';yt.tries=0;p.cueVideoById(cine.vid,pos);showCine()}else if([1,3].includes(p.getPlayerState()))p.pauseVideo();return}
+  if(!vidOn()){if(yt.vid!==cine.vid){yt.vid=cine.vid;yt.err='';yt.tries=0;p.cueVideoById(cine.vid,pos);showCine()}else if([1,3].includes(p.getPlayerState()))p.pauseVideo();return}
   if(yt.vid!==cine.vid){yt.vid=cine.vid;yt.err='';yt.tries=0;yt.cmd=yt.seek=now;if(cine.paused)p.cueVideoById(cine.vid,pos);else p.loadVideoById(cine.vid,pos);showCine();return}
   if(yt.err)return;
   const st=p.getPlayerState(),dur=p.getDuration()||0,over=dur>0&&pos>=dur-1,live=p.getVideoData?.()?.isLive;
   const far=!live&&!over&&Math.abs(p.getCurrentTime()-pos)>2.5;
   if(cine.paused){if(st===1||st===3)p.pauseVideo();if(far&&st===2&&now-yt.seek>3000){yt.seek=now;p.seekTo(pos,true)}return}
-  if(over)return;
+  if(over){if(place==='q')karFin();return}
   if(st!==1&&st!==3){if(now-yt.cmd<2500)return;yt.cmd=now;
     // brauzer ovozli videoni o'zi boshlashga ruxsat bermasa — avval ovozsiz boshlanadi
     if(++yt.tries>=2&&!p.isMuted()){p.mute();yt.forced=true;showCine()}
@@ -886,11 +891,14 @@ function syncVideo(){
   if(far&&now-yt.seek>8000){yt.seek=now;p.seekTo(pos+1,true)}}
 setInterval(syncVideo,1000);
 function showCine(){
-  const on=inCine&&!!cine.vid&&yt.ready&&!yt.err;if(screenHole){screenHole.visible=on;screenCard.visible=!on}$('yt').hidden=!on;if(!on)setFlat(false);
-  for(const i of['vidPlay','vidSnd','vidBig'])$(i).hidden=!on||!filmOn();if(!filmOn())setFlat(false);
+  const V=curVid(),on=!!V&&!!V.vid&&yt.ready&&!yt.err,K=place==='q',c=on&&inCine,k=on&&K&&vidOn();
+  if(screenHole){screenHole.visible=c;screenCard.visible=!c}if(kHole){kHole.visible=k;kCard.visible=!k}$('yt').hidden=!(c||k);if(!c&&!k)setFlat(false);
+  if(on){ytObj.position.set(0,K?KSC.y:SY,K?-PH.q+.23:-CH+.2);ytObj.scale.setScalar((K?KSC.w:SW)/1280)}
+  document.body.classList.toggle('karv',K);document.body.classList.toggle('karon',k);
+  for(const i of['vidPlay','vidSnd','vidBig'])$(i).hidden=!on||!vidOn();if(K)$('vidPlay').hidden=true;if(!vidOn())setFlat(false);
   $('vidPlay').textContent=cine.paused?'Davom':'Pauza';
   const m=vidMute||yt.forced;$('vidSnd').textContent=m?'Ovozni yoqish':'Ovozsiz';$('vidSnd').classList.toggle('ice',yt.forced&&!vidMute);
-  $('cineMsg').textContent=inCine?yt.err:'';$('vidBtn').hidden=$('adminBtn').hidden=!token}
+  $('cineMsg').textContent=inCine||K?yt.err:'';$('vidBtn').hidden=$('adminBtn').hidden=!token;if(K)$('vidBtn').hidden=true}
 function applyCine(c){if(!c||c.t<=cine.t&&c.vid===cine.vid||c.t<cine.t)return;const nv=c.vid&&c.vid!==cine.vid;cine=c;if(nv)logLine('','Admin yangi kino qo\'ydi',{sys:true});yt.cmd=0;yt.seek=0;yt.tries=0;syncVideo();showCine()}
 async function cineCmd(act){const r=await post('/api/cine',{room,id:myId,key:myKey,act});if(r.ok){srvOff=r.now-Date.now();applyCine(r.cine)}return r}
 function setFlat(on){flat=on;$('yt').classList.toggle('flat',on);document.body.classList.toggle('flat',on);$('vidBig').textContent=on?'Zalga qaytish':'Katta ekran'}
@@ -2806,7 +2814,13 @@ const KCH={C:[48,52,55],D:[50,54,57],Dm:[50,53,57],E:[52,56,59],Em:[52,55,59],F:
 const kSyl=t=>t.split(' ').flatMap(w=>w.split('-').map((q,i,a)=>({t:q,w:i===a.length-1})));
 const kLine=(S,i)=>({s:kSyl(S.l[[0,1,2,1][i>>2]][i&3]),n:(i>>2&1?S.c:S.v)[i&3].split(' ').map(Number)}); // 16 qator: band, naqarot, band, naqarot
 let kar=null,karTex=null,karCv=null,karS={key:'',t:0},karClaps=0,karEm=new Map(),karDone='',karBall=null,karSpots=[],karBeams=[];
-const karNow=()=>{const K=rs.kar,S=K&&KS.find(q=>q.id===K.s);if(!S)return null;const p=srvT()-K.t/1000,b=p*S.b/60;return b<KEND+16?{K,S,p,b}:null};
+const KSC={w:6.4,h:3.6,y:3.55};let karEnd='',karOut='',karV='';
+// b — zarb (YouTube qo'shig'ida soniya), on — hozir aytilyapti
+const karNow=()=>{const K=rs.kar;if(!K)return null;const p=srvT()-K.t/1000;if(K.y)return p<900&&karEnd!==K.y+K.t?{K,S:{n:K.n,b:60},p,b:p,y:true,on:true}:null;const S=KS.find(q=>q.id===K.s);if(!S)return null;const b=p*S.b/60;return b<KEND+16?{K,S,p,b,on:b<KEND}:null};
+function karBravo(K){clapSound(60);confetti();toast(K.id===myId?'Zo\'r kuyladingiz! 👏':`${K.by} zo'r kuyladi! 👏`)}
+// YouTube qo'shig'i tugadi
+function karFin(){const q=karNow();if(!q?.y||q.K.y!==yt.vid||q.p<3)return;karEnd=q.K.y+q.K.t;nearK=-2;karBravo(q.K);if(q.K.id===myId)karAct(null);syncVideo();playMusic()}
+function karErr(){const q=place==='q'&&karNow();if(q?.y&&q.K.id===myId){toast(yt.err,7000);karAct(null)}}
 function karOn(){return place==='q'&&!!karNow()}
 function karStop(){if(!kar)return;clearInterval(kar.iv);const g=kar.g;try{g.gain.setTargetAtTime(0,actx.currentTime,.08);setTimeout(()=>g.disconnect(),600)}catch(e){}kar=null;playMusic()}
 function karPlay(q){karStop();musEl?.pause();const c=audioCtx(),g=c.createGain();g.gain.value=musOff?0:.55;g.connect(c.destination);const N=c.createBuffer(1,c.sampleRate*.12,c.sampleRate),d=N.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
@@ -2823,19 +2837,34 @@ function karPlay(q){karStop();musEl?.pause();const c=audioCtx(),g=c.createGain()
       if(h<K0){if(on&&beat>=4)note('square',beat===7?84:79,t,.07,.05);continue}
       if(on){const r=beat-K0,L=kLine(S,r>>3),i=r&7;if(i<7)note('triangle',L.n[i],t,D*(i===6?1.9:.95),.13,.02)}}};
   A.iv=setInterval(tick,100);tick()}
-async function karAct(song){const r=await post('/api/act',{room,id:myId,key:myKey,uid,act:'kar',song});if(r.ok){applyRoom(r.rs);if(r.now)srvOff=r.now-Date.now();if(song){$('karD').close();toast(vox?.mic?'Boshlang! So\'zlar katta ekranda.':'Do\'stlaringiz ovozingizni eshitsin desangiz, 🎙️ Ovozli suhbatni yoqing.',6000)}}else toast(r.error==='busy'?'Hozir boshqa odam qo\'shiq aytyapti. Navbatingizni kuting.':r.status===404&&!r.error?OLD_SRV:'Yetib bormadi, qayta bosing.');nearK=-2}
-function openKar(){const q=karNow();$('karL').replaceChildren(...KS.map(S=>{const b=el('button'),t=el('span');b.type='button';t.append(el('b','',S.n),el('small','',`${Math.round((KEND+4)*60/S.b/5)*5} soniya`));b.append(el('i','',S.e),t);b.onclick=()=>karAct(S.id);b.disabled=!!q&&q.K.id!==myId;return b}));$('karD').showModal()}
+const karMsg={busy:'Hozir boshqa odam qo\'shiq aytyapti. Navbatingizni kuting.',embed:'Bu videoni egasi boshqa saytlarda ko\'rsatishga ruxsat bermagan. Boshqasini tanlang.',novid:'Bunday video topilmadi. Havolani tekshiring.',vid:'Bu YouTube havolasi emas.'};
+async function karAct(song,y){const r=await post('/api/act',{room,id:myId,key:myKey,uid,act:'kar',song,yt:y});nearK=-2;
+  if(r.ok){applyRoom(r.rs);if(r.now)srvOff=r.now-Date.now();syncVideo();if(song||y){$('karD').close();toast(vox?.mic?'Boshlang! So\'zlar katta ekranda.':'Do\'stlaringiz ovozingizni eshitsin desangiz, 🎙️ Ovozli suhbatni yoqing.',6000)}return true}
+  const m=r.status===404&&!r.error?OLD_SRV:karMsg[r.error]||'Yetib bormadi, qayta bosing.';if($('karD').open)$('karE').textContent=m;else toast(m);return false}
+function ytId(s){s=String(s||'').trim();s=(/(?:https?:\/\/)?(?:[\w-]+\.)*(?:youtube(?:-nocookie)?\.com|youtu\.be)\/[^\s"'<>]+/i.exec(s)||[''])[0];
+  try{const u=new URL(/^https?:/i.test(s)?s:'https://'+s),h=u.hostname.replace(/^(www|m|music)\./,'');let v=null;if(h==='youtu.be')v=u.pathname.split('/')[1];else if(h==='youtube.com'||h==='youtube-nocookie.com')v=u.searchParams.get('v')||(u.pathname.match(/^\/(?:shorts|embed|live|v)\/([^/]+)/)||[])[1];return/^[\w-]{11}$/.test(v||'')?v:null}catch(e){return null}}
+function karBtn(e,n,sub,go){const b=el('button'),t=el('span');b.type='button';t.append(el('b','',n),el('small','',sub));b.append(el('i','',e),t);const q=karNow();b.disabled=!!q?.on&&q.K.id!==myId;b.onclick=async()=>{const L=[...document.querySelectorAll('#karD button:not([data-close])')].filter(x=>!x.disabled);$('karE').textContent='';L.forEach(x=>x.disabled=true);if(!await go())L.forEach(x=>x.disabled=false)};return b}
+function karIn(){const v=$('karQ').value.trim();$('karGo').textContent=!v||ytId(v)?'Qo\'yish':'YouTube\'dan qidirish'}
+function openKar(){loadYT();$('karE').textContent='';$('karQ').value='';$('karGo').disabled=false;karIn();const L=rs.karl||[];$('karRh').hidden=!L.length;
+  $('karR').replaceChildren(...L.map(x=>karBtn('▶️',x.n,'YouTube',()=>karAct(null,x.y))));
+  $('karL').replaceChildren(...KS.map(S=>karBtn(S.e,S.n,`${Math.round((KEND+4)*60/S.b/5)*5} soniya`,()=>karAct(S.id))));$('karD').showModal()}
+$('karQ').oninput=karIn;
+$('karF').onsubmit=async e=>{e.preventDefault();const v=$('karQ').value.trim(),y=ytId(v),E=$('karE');if(!v){E.textContent='Qo\'shiq nomini yozing yoki YouTube havolasini qo\'ying.';$('karQ').focus();return}
+  if(!y){if(/^https?:\/\//i.test(v)){E.textContent=karMsg.vid;return}window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(v+(/karaoke|караоке|minus/i.test(v)?'':' karaoke')),'_blank','noopener');$('karQ').value='';karIn();E.textContent='YouTube ochildi. Videoni tanlang, havolasini nusxalang (Ulashish → Nusxalash) va shu yerga qo\'ying.';return}
+  E.textContent='Video tekshirilyapti…';$('karGo').disabled=true;await karAct(null,y);$('karGo').disabled=false};
 function kText(c,L,x,y,b,big){ // aytilgan bo'g'inlar rangga kiradi, tepasida sakrovchi koptokcha
   c.font=`800 ${big?74:42}px Nunito, sans-serif`;const W=L.s.map(q=>c.measureText(q.t+(q.w?' ':'')).width),T=W.reduce((a,v)=>a+v,0),k=Math.min(1,960/T);c.save();c.translate(x,y);c.scale(k,k);let X=-T/2;c.textAlign='left';
   L.s.forEach((q,i)=>{const on=big&&b>=i;c.fillStyle=on?'#ffd84d':big?'#ffffff':'#9fb8e6';c.fillText(q.t,X,0);if(big&&b>=i&&(b<i+1||i===6)){const u=Math.min(1,b-i);c.fillStyle='#ff5fa2';c.beginPath();c.arc(X+W[i]/2,-66-Math.sin(u*Math.PI)*26,11,0,7);c.fill()}X+=W[i]});c.restore()}
-function drawKar(q){const c=karCv,W=1024,H=416,g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b2a66');g.addColorStop(1,'#2a1160');c.fillStyle=g;c.fillRect(0,0,W,H);c.textAlign='center';c.textBaseline='middle';
-  if(!q){c.fillStyle='#ffd84d';c.font='104px "DM Serif Display", Georgia, serif';c.fillText('Karaoke',W/2,140);c.fillStyle='#ffffff';c.font='800 40px Nunito, sans-serif';c.fillText('Sahnadagi mikrofon oldiga keling',W/2,250);c.fillStyle='#9fb8e6';c.font='600 32px Nunito, sans-serif';c.fillText(`${KS.length} ta qo'shiq · so'zlari shu ekranda chiqadi`,W/2,312)}
+const b0=q=>q.b<0?String(Math.ceil(-q.b)):'Yuklanmoqda…';
+function drawKar(q){const c=karCv,W=1024,H=576,g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b2a66');g.addColorStop(1,'#2a1160');c.fillStyle=g;c.fillRect(0,0,W,H);c.textAlign='center';c.textBaseline='middle';c.save();c.translate(0,80);
+  if(!q){c.fillStyle='#ffd84d';c.font='104px "DM Serif Display", Georgia, serif';c.fillText('Karaoke',W/2,140);c.fillStyle='#ffffff';c.font='800 40px Nunito, sans-serif';c.fillText('Sahnadagi mikrofon oldiga keling',W/2,250);c.fillStyle='#9fb8e6';c.font='600 32px Nunito, sans-serif';c.fillText('YouTube\'dan yoki tayyor ro\'yxatdan qo\'shiq tanlang',W/2,312)}
+  else if(q.y){c.fillStyle='#ffd84d';c.font='84px "DM Serif Display", Georgia, serif';c.fillText(b0(q),W/2,130);c.fillStyle='#ffffff';c.font='800 40px Nunito, sans-serif';c.fillText(q.K.n,W/2,240,960);c.fillStyle='#9fb8e6';c.font='600 32px Nunito, sans-serif';c.fillText(yt.err?'Bu video ochilmadi':`${q.K.by} aytadi`,W/2,310)}
   else{const{K,S,b}=q;c.fillStyle='#9fb8e6';c.font='800 30px Nunito, sans-serif';c.fillText(`${S.n} · ${K.by}`,W/2,40);
     if(b<K0){c.fillStyle='#ffffff';c.font='100px "DM Serif Display", Georgia, serif';c.fillText(b<4?'Tayyorlaning!':String(Math.ceil(K0-b)),W/2,176);kText(c,kLine(S,0),W/2,320,-1)}
     else if(b<KEND){const r=b-K0,i=r>>3;kText(c,kLine(S,i),W/2,190,r-i*8,true);if(i<15)kText(c,kLine(S,i+1),W/2,310,-1)}
     else{c.fillStyle='#ffd84d';c.font='110px "DM Serif Display", Georgia, serif';c.fillText('Ofarin!',W/2,160);c.fillStyle='#fff';c.font='800 44px Nunito, sans-serif';c.fillText(karClaps?`Qarsaklar: ${karClaps}`:'Qarsak chaling: 4 tugmasi',W/2,280)}
     c.fillStyle='#ffffff2e';c.fillRect(112,386,800,8);c.fillStyle='#ff5fa2';c.fillRect(112,386,800*Math.max(0,Math.min(1,b/KEND)),8)}
-  karTex.needsUpdate=true}
+  c.restore();karTex.needsUpdate=true}
 function clapSound(n=26){try{const c=audioCtx(),N=c.createBuffer(1,c.sampleRate*.05,c.sampleRate),d=N.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**2;for(let i=0;i<n;i++){const o=c.createBufferSource(),a=c.createGain(),f=c.createBiquadFilter();o.buffer=N;f.type='bandpass';f.frequency.value=1100+Math.random()*900;a.gain.value=.12+Math.random()*.1;o.connect(f).connect(a).connect(c.destination);o.start(c.currentTime+Math.random()*2.6)}}catch(e){}}
 function buildKaraoke(){
   const R=XR.q,g=R.g,H=PH.q,h=PHH.q,keep=new Set();
@@ -2846,7 +2875,7 @@ function buildKaraoke(){
   for(const a of[Math.PI/2,0,-Math.PI/2]){const s=xWall(g,H,h,wall,a);noCast(box(H*2,.07,.06,a?cyan:pink,0,.12,-H+.05,s));noCast(box(H*2,.07,.06,a?pink:cyan,0,h-.15,-H+.05,s))}
   // sahna
   const S=KSTAGE;rbox(S.x*2+.4,S.y,H+S.z-.1,stg,0,S.y/2,(-H+S.z)/2,g,.08);noCast(box(S.x*2+.2,.06,.05,pink,0,S.y-.06,S.z+.06,g));box(2.2,S.y/2,.45,stg,0,S.y/4,S.z+.25,g,true);
-  const cv=document.createElement('canvas');cv.width=1024;cv.height=416;karCv=cv.getContext('2d');karTex=new THREE.CanvasTexture(cv);karTex.colorSpace=THREE.SRGBColorSpace;const sc=noCast(mesh(new THREE.PlaneGeometry(7.4,3),new THREE.MeshBasicMaterial({map:karTex,toneMapped:false}),0,3.45,-H+.22,g));sc.name='ekran';rbox(7.7,3.3,.14,blk,0,3.45,-H+.1,g,.06);
+  const cv=document.createElement('canvas');cv.width=1024;cv.height=576;karCv=cv.getContext('2d');karTex=new THREE.CanvasTexture(cv);karTex.colorSpace=THREE.SRGBColorSpace;const sc=noCast(mesh(new THREE.PlaneGeometry(KSC.w,KSC.h),new THREE.MeshBasicMaterial({map:karTex,toneMapped:false}),0,KSC.y,-H+.22,g));kCard=sc;kHole=noCast(mesh(new THREE.PlaneGeometry(KSC.w,KSC.h),new THREE.MeshBasicMaterial({color:0,opacity:0,blending:THREE.NoBlending,fog:false}),0,KSC.y,-H+.22,g));kHole.visible=false;keep.add(sc);keep.add(kHole);rbox(KSC.w+.3,KSC.h+.3,.14,blk,0,KSC.y,-H+.1,g,.06);
   // ovoz ustunlari
   for(const s of[-1,1]){rbox(1.05,2.3,.8,blk,s*4.15,S.y+1.15,-H+.7,g,.08);for(const[y,r]of[[.75,.36],[1.6,.24],[2.05,.12]]){const c=cyl(r,r*.7,.08,smt('#2a2f3d',{roughness:.6}),s*4.15,S.y+y,-H+1.13,g,24);c.rotation.x=Math.PI/2;const t=noCast(mesh(new THREE.TorusGeometry(r,.025,8,28),gold,s*4.15,S.y+y,-H+1.15,g));void t}}
   // mikrofon
@@ -2862,15 +2891,17 @@ function buildKaraoke(){
   neonSign(g,4.4,1.1,neonTex(1024,256,'#4fd8ff',c=>{c.textAlign='center';c.textBaseline='middle';c.font='800 165px Nunito, sans-serif';c.strokeText('KARAOKE',512,136)}),0,4.7,H-.1,Math.PI);
   for(const s of[-1,1]){const a=s*Math.PI/2;neonSign(g,2.2,2.2,neonTex(256,256,s<0?'#ff5fa2':'#ffd84d',c=>{c.beginPath();c.ellipse(88,190,34,25,-.3,0,7);c.stroke();c.beginPath();c.ellipse(186,166,34,25,-.3,0,7);c.stroke();c.beginPath();c.moveTo(120,182);c.lineTo(120,64);c.lineTo(218,42);c.lineTo(218,158);c.stroke()}),s*(H-.12),3.1,1.5,-a)}
   lamp(g,'#ffd2ee',34,18,0,h-1.2,1.5);lamp(g,'#9fc6ff',42,16,0,h-1.4,-4.6);drawKar(null);packStatic(g,keep)}
-SPOTS.q=()=>{const q=karNow();return[{x:0,z:-6.35,r:1.5,...(q&&q.b<KEND?{t:q.K.id===myId?'Siz aytyapsiz':`${q.K.by} qo'shiq aytyapti`,b:q.K.id===myId?'To\'xtatish':'Qarsak',go:()=>q.K.id===myId?karAct(null):emote(4)}:{t:'Mikrofon',b:'Qo\'shiq tanlash',go:openKar})}]};
+SPOTS.q=()=>{const q=karNow();return[{x:0,z:-6.35,r:1.5,...(q?.on?{t:q.K.id===myId?'Siz aytyapsiz':`${q.K.by} qo'shiq aytyapti`,b:q.K.id===myId?'To\'xtatish':'Qarsak',go:()=>q.K.id===myId?karAct(null):emote(4)}:{t:'Mikrofon',b:'Qo\'shiq tanlash',go:openKar})}]};
 function stepKar(dt,now){
-  if(place!=='q'){karStop();return}
-  const q=karNow(),key=q?q.K.s+q.K.t:'';if(q&&q.b<KEND+4){if(kar?.key!==key&&actx?.state==='running'){karPlay(q)}else if(!kar&&!musEl?.paused)musEl?.pause()}else if(kar)karStop();
+  if(place!=='q'){karStop();const K=rs.kar;if(K?.y&&K.id===myId&&karOut!==K.t&&karNow()){karOut=K.t;karAct(null)}return} // aytayotgan odam chiqib ketsa, qo'shiq to'xtaydi
+  const q=karNow(),key=q?(q.K.y||q.K.s)+q.K.t:'';if(q?.y){karStop();loadYT();if(!musEl?.paused)musEl?.pause();const v=vidOn();if(karV!==key+v){karV=key+v;yt.cmd=0;syncVideo();showCine()}}
+  else if(karV){karV='';syncVideo();showCine();playMusic()}
+  if(q?.y);else if(q&&q.b<KEND+4){if(kar?.key!==key&&actx?.state==='running'){karPlay(q)}else if(!kar&&!musEl?.paused)musEl?.pause()}else if(kar)karStop();
   if(karS.key!==key){karS={key,t:0};karClaps=0;nearK=-2}
   for(const e of ents()){const o=karEm.get(e.id),v=e.o.em||0;if(o!=null&&o!==v&&v%8===4&&q&&q.b>K0){karClaps++;clapSound(3)}karEm.set(e.id,v)}
-  if(q&&q.b>=KEND&&karDone!==key){karDone=key;if(q.b<KEND+3){clapSound(60);confetti();toast(`${q.K.id===myId?'Siz':q.K.by} zo'r kuyladi! 👏`)}}
-  if(now-karS.t>(q?90:1500)){karS.t=now;drawKar(q)}
-  const on=q&&q.b<KEND+6,t=now/1000;karBall.rotation.y+=dt*(on?1.1:.25);karBeams.forEach((p,i)=>{p.rotation.z=Math.sin(t*(on?1.3:.3)+i*1.7)*.42;p.rotation.x=.12+Math.sin(t*(on?.9:.2)+i)*.24});karSpots.forEach((m,i)=>{const b=on?.55+.45*Math.max(0,Math.sin(q.b*Math.PI+i*1.57)):.4;m.material.opacity=.3*b})}
+  if(q&&!q.y&&!q.on&&karDone!==key){karDone=key;if(q.b<KEND+3)karBravo(q.K)}
+  if(now-karS.t>(q?.y?500:q?90:1500)&&!kHole.visible){karS.t=now;drawKar(q)}
+  const on=q&&(q.y||q.b<KEND+6),t=now/1000;karBall.rotation.y+=dt*(on?1.1:.25);karBeams.forEach((p,i)=>{p.rotation.z=Math.sin(t*(on?1.3:.3)+i*1.7)*.42;p.rotation.x=.12+Math.sin(t*(on?.9:.2)+i)*.24});karSpots.forEach((m,i)=>{const b=on?.55+.45*Math.max(0,Math.sin(q.b*Math.PI+i*1.57)):.4;m.material.opacity=.3*b})}
 
 /* ---------- kosmos zali: oy yuzasi, raketa, yengil sakrash ---------- */
 let rocket=null,rocketT=0,rocketF=null,ufo=null,alien=null,earth=null,moonStars=[],moonGot=0,moonSaid=false,rocketN=0;const RK={x:0,z:-7,cd:4,len:26},CRAT=[[-9,5,2.6],[10,3,2],[7,-13,3],[-13,-9,2.4],[13,12,1.7],[-6,14,1.5],[3,7.5,1.1],[-15.5,2,1.3]];
@@ -3353,7 +3384,7 @@ $('seatBtn').onclick=openSeats;
 $('seatGrid').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;$('seatsDlg').close();goSeat(+b.dataset.k)};
 $('vidBtn').onclick=()=>openAdmin('kino');
 $('vidPlay').onclick=()=>cineCmd(cine.paused?'play':'pause');
-$('vidSnd').onclick=()=>{if(!yt.ready)return;if(yt.forced||vidMute){yt.forced=vidMute=false;yt.p.unMute();yt.p.setVolume(80);if(!cine.paused)yt.p.playVideo()}else{vidMute=true;yt.p.mute()}showCine()};
+$('vidSnd').onclick=()=>{if(!yt.ready)return;if(yt.forced||vidMute){yt.forced=vidMute=false;yt.p.unMute();yt.p.setVolume(80);if(!curVid()?.paused)yt.p.playVideo()}else{vidMute=true;yt.p.mute()}showCine()};
 $('vidBig').onclick=()=>setFlat(!flat);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&flat)setFlat(false)});
 $('musBtn').onclick=()=>{musOff=!musOff;store.set('pm_mute',musOff?'1':null);if(musOff)musEl?.pause();else playMusic();syncJuke();showMusic()};
