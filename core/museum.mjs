@@ -204,10 +204,19 @@ export function createMuseum(store, opts) {
 
   /* ---------- Telegram: ruxsat so'ralganda adminning botiga xabar ---------- */
   async function tgCall(token, method, data) {
-    try {
-      const r = await fetch(`${opts.tgApi || 'https://api.telegram.org'}/bot${token}/${method}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data || {}), signal: AbortSignal.timeout(6000) });
-      return await r.json();
-    } catch { return { ok: false, error_code: 0 }; } // xato matnida token bo'lishi mumkin — yozib qo'yilmaydi
+    for (let i = 0; ; i++) {
+      try {
+        const r = await fetch(`${opts.tgApi || 'https://api.telegram.org'}/bot${token}/${method}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data || {}), signal: AbortSignal.timeout(6000) });
+        return await r.json();
+      } catch (e) {
+        const why = e.cause?.code || e.name; // faqat kod: xato matnida token bo'lishi mumkin
+        console.error('telegram', method, why);
+        // ulanish umuman ochilmagan bo'lsa qayta uriniladi; javob kutib qolgan xabar esa ikki marta ketmasin
+        const again = ['ENOTFOUND', 'EAI_AGAIN', 'ETIMEDOUT', 'ECONNREFUSED', 'ENETUNREACH', 'EHOSTUNREACH', 'UND_ERR_CONNECT_TIMEOUT'].includes(why) || method !== 'sendMessage';
+        if (i >= 2 || !again) return { ok: false, error_code: 0 };
+        await new Promise(r => setTimeout(r, 400 * (i + 1)));
+      }
+    }
   }
   const knocked = new Map(); let tgLog = [];
   async function knock(room, text, origin) {

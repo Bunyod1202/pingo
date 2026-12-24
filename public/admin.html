@@ -199,6 +199,7 @@ const btn=(text,cls,fn)=>el('button',{type:'button',className:cls,textContent:te
 // ikki marta bosiladigan tugma: tasodifan o'chirib yubormaslik uchun
 const sureBtn=(text,fn)=>btn(text,'bad',e=>{const b=e.currentTarget;if(b.classList.contains('sure')){b.disabled=true;fn(b);return}b.classList.add('sure');b.textContent='Rostdan?';setTimeout(()=>{b.classList.remove('sure');b.textContent=text},3500)});
 const say=(id,t,err)=>{$(id).textContent=t;$(id).classList.toggle('err',!!err)};
+const OLD='Muzey hali eski holatda ishlayapti. Kompyuterda uning qora oynasini yopib, muzeyni qayta oching.';
 const FAIL='Bajarib bo\'lmadi. Ulanishni tekshirib, qayta urinib ko\'ring.';
 let token=store.get('pm_admin');
 
@@ -389,7 +390,7 @@ $('bForm').onsubmit=async e=>{e.preventDefault();const n=$('bName').value.trim()
 /* ---------- statistika ---------- */
 let sDays=7;
 for(const d of[7,30])$('d'+d).onclick=()=>{sDays=d;for(const x of[7,30]){$('d'+x).setAttribute('aria-pressed',x===d);$('d'+x).classList.toggle('pri',x===d)}LOAD.statistika()};
-LOAD.statistika=async()=>{const n=sDays,r=await api('GET',`stats?days=${n}${one?'&room='+encodeURIComponent(target):''}`);if(n!==sDays)return;if(!r.ok){$('stNum').replaceChildren(none1(FAIL));return}
+LOAD.statistika=async()=>{const n=sDays,r=await api('GET',`stats?days=${n}${one?'&room='+encodeURIComponent(target):''}`);if(n!==sDays)return;if(!r.ok){$('stNum').replaceChildren(none1(r.error==='not_found'?OLD:FAIL));return}
   const P=ROOMS.map(([k,t])=>[t,r.places[k]||0]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),num=(v,t)=>el('div',{},el('b',{textContent:v}),t),today=r.days.at(-1).n,mx=Math.max(1,...r.days.map(d=>d.n)),top=r.days.findLastIndex(d=>d.n===mx),dm=d=>d.slice(8)+'.'+d.slice(5,7);
   $('stNum').replaceChildren(num(r.people,`kishi, ${n} kunda`),num(today,'kishi bugun'),P.length?num(P[0][0],'eng ko\'p kirilgan xona'):'');
   $('stDays').replaceChildren(...(r.people?[el('div',{className:'cols'},...r.days.map((d,i)=>{const c=el('div',{tabIndex:0,className:i===top?'top':''},el('i',{style:`height:${d.n/mx*100}%`}),el('span',{textContent:`${dm(d.d)}: ${d.n} kishi`}));c.setAttribute('role','img');c.setAttribute('aria-label',`${dm(d.d)}: ${d.n} kishi`);return c})),
@@ -403,7 +404,7 @@ LOAD.telegram=async()=>{const r=await api('GET','tg');if(!r.ok)return;$('tgOn').
 $('tgTest').onclick=async()=>{const b=$('tgTest');b.disabled=true;const r=await api('POST','tg',{act:'test'});b.disabled=false;say('tgMsg2',r.ok?'Yuborildi. Telegram\'ni tekshiring.':'Yuborilmadi. Botni bloklamaganingizni tekshiring yoki qayta ulang.',!r.ok)};
 $('tgForm').onsubmit=async e=>{e.preventDefault();const b=e.submitter;if(b)b.disabled=true;say('tgMsg','Tekshirilmoqda…');const r=await api('POST','tg',{token:$('tgTok').value.trim(),code});if(b)b.disabled=false;
   if(r.ok){$('tgTok').value='';say('tgMsg','');say('tgMsg2','Ulandi. Telegram\'ga birinchi xabar yuborildi.');LOAD.telegram();return}
-  say('tgMsg',{token:'Token noto\'g\'ri. BotFather bergan matnni to\'liq nusxalang.',code:`Kod hali kelmadi. ${r.bot?'@'+r.bot:'Botingiz'} ga ${code} deb yozing, keyin yana "Ulash" ni bosing.`,busy:'Bu bot boshqa dasturda ishlatilyapti. Muzey uchun yangi bot oching.',send:'Bot sizga yoza olmadi. Unga /start yuboring.'}[r.error]||'Telegram bilan aloqa yo\'q. Birozdan keyin urinib ko\'ring.',true)};
+  say('tgMsg',{not_found:OLD,token:'Token noto\'g\'ri. BotFather bergan matnni to\'liq nusxalang.',code:`Kod hali kelmadi. ${r.bot?'@'+r.bot:'Botingiz'} ga ${code} deb yozing, keyin yana "Ulash" ni bosing.`,busy:'Bu bot boshqa dasturda ishlatilyapti. Muzey uchun yangi bot oching.',send:'Bot sizga yoza olmadi. Unga /start yuboring.'}[r.error]||'Telegram bilan aloqa yo\'q. Birozdan keyin urinib ko\'ring.',true)};
 
 /* ---------- kirish va chiqish ---------- */
 function show(){$('login').hidden=!!token;$('site').hidden=!token;if(token){renderRoom();route()}else $('logIn').focus()}
