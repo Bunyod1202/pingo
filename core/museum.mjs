@@ -213,7 +213,7 @@ export function createMuseum(store, opts) {
         console.error('telegram', method, why);
         // ulanish umuman ochilmagan bo'lsa qayta uriniladi; javob kutib qolgan xabar esa ikki marta ketmasin
         const again = ['ENOTFOUND', 'EAI_AGAIN', 'ETIMEDOUT', 'ECONNREFUSED', 'ENETUNREACH', 'EHOSTUNREACH', 'UND_ERR_CONNECT_TIMEOUT'].includes(why) || method !== 'sendMessage';
-        if (i >= 2 || !again) return { ok: false, error_code: 0 };
+        if (i >= 2 || !again) return { ok: false, error_code: 0, why };
         await new Promise(r => setTimeout(r, 400 * (i + 1)));
       }
     }
@@ -548,12 +548,24 @@ export function createMuseum(store, opts) {
         const token = String(b.token || '').trim();
         if (!/^\d{5,15}:[\w-]{30,60}$/.test(token)) return json({ error: 'token' }, 400);
         if (!/^\d{6}$/.test(b.code || '')) return json({ error: 'code' }, 400);
-        const bot = await tgCall(token, 'getMe'); if (!bot.ok) return json({ error: bot.error_code ? 'token' : 'net' }, 400);
-        const up = await tgCall(token, 'getUpdates', { allowed_updates: ['message'] }); if (!up.ok) return json({ error: up.error_code === 409 ? 'busy' : 'net' }, 400);
-        // chat ID ni kod bo'yicha topamiz: botga boshqa odam yozgan bo'lsa ham adashmaydi
-        const m = up.result.map(x => x.message).filter(x => x?.chat?.type === 'private' && String(x.text || '').trim() === b.code).pop();
-        if (!m) return json({ error: 'code', bot: bot.result.username }, 404);
-        const c = { token, chat: m.chat.id, bot: bot.result.username, name: clean([m.chat.first_name, m.chat.last_name].filter(Boolean).join(' '), 60) };
+        const bot = await tgCall(token, 'getMe'); if (!bot.ok) return json(bot.error_code ? { error: 'token' } : { error: 'net', why: bot.why }, 400);
+        let chat = null, seen = 0;
+        if (b.chat) { // zaxira yo'l: xabarlarni boshqa dastur o'qib qo'ysa, odam o'z Telegram ID sini yozadi
+          if (!/^\d{4,15}$/.test(b.chat)) return json({ error: 'chat' }, 400);
+          const r = await tgCall(token, 'getChat', { chat_id: +b.chat });
+          if (!r.ok || r.result.type !== 'private') return json(r.error_code === 0 ? { error: 'net', why: r.why } : { error: 'chat', bot: bot.result.username }, 400);
+          chat = r.result;
+        }
+        // xabar biroz kechikishi mumkin: har safar 3 soniyagacha kutiladi. offset -100 — eng oxirgi xabarlar
+        for (let i = 0; !chat && i < 2; i++) {
+          const up = await tgCall(token, 'getUpdates', { offset: -100, timeout: 3, allowed_updates: ['message'] }); if (!up.ok) return json(up.error_code === 409 ? { error: 'busy' } : { error: 'net', why: up.why || 'getUpdates ' + up.error_code }, 400);
+          seen = up.result.length;
+          // chat ID ni kod bo'yicha topamiz: botga boshqa odam yozgan bo'lsa ham adashmaydi ("/start 123456" — havola orqali)
+          chat = up.result.map(x => x.message).filter(x => x?.chat?.type === 'private' && String(x.text || '').trim().replace(/^\/start\s+/, '') === b.code).pop()?.chat;
+          if (!chat && !i) await new Promise(r => setTimeout(r, 800)); // eski xabarlar bo'lsa, Telegram kutmasdan javob beradi
+        }
+        if (!chat) return json({ error: 'code', bot: bot.result.username, seen }, 404);
+        const c = { token, chat: chat.id, bot: bot.result.username, name: clean([chat.first_name, chat.last_name].filter(Boolean).join(' '), 60) };
         if (!(await say(c, 'Pingvin muzeyi ulandi ✅ Guruhga ruxsat so\'ralganda shu yerga xabar keladi.')).ok) return json({ error: 'send' }, 502);
         await store.setJSON('cfg/tg', c); return json({ ok: true, bot: c.bot, name: c.name });
       }
