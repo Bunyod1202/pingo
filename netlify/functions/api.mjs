@@ -1,5 +1,5 @@
 // Netlify funksiyasi: /api/* va /uploads/* so'rovlarini muzey yadrosiga uzatadi.
-// Ma'lumotlar Netlify Blobs'da saqlanadi. Admin paroli: Netlify'dagi ADMIN_PASSWORD o'zgaruvchisi.
+// Ma'lumotlar Netlify Blobs'da saqlanadi. Admin paroli: Netlify'dagi ADMIN_PASSWORD, logini: ADMIN_LOGIN (bo'lmasa — admin).
 import { getStore } from '@netlify/blobs';
 import { createMuseum } from '../../core/museum.mjs';
 
@@ -34,7 +34,7 @@ function get() {
     setBin: (k, bytes, type) => go(s => s.set(k, bytes, { metadata: { type } })),
     delBin: k => go(s => s.delete(k)),
   };
-  museum = createMuseum(store, { password: () => Netlify.env.get('ADMIN_PASSWORD') });
+  museum = createMuseum(store, { password: () => Netlify.env.get('ADMIN_PASSWORD'), login: () => Netlify.env.get('ADMIN_LOGIN') });
   return museum;
 }
 

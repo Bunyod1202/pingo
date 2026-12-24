@@ -15,7 +15,7 @@ echo  Savol berilsa: "Create ^& configure a new project" ni tanlang, nomini yozi
 call npx -y netlify-cli deploy --prod
 if errorlevel 1 goto xato
 echo.
-echo  4-qadam: admin paroli.
+echo  4-qadam: admin paroli. Login: admin
 echo  Birinchi marta yuklayotgan bo'lsangiz, parol o'ylab yozing.
 echo  Avval qo'ygan bo'lsangiz, hech narsa yozmay Enter bosing: eski parol qoladi.
 set "PW="
@@ -30,6 +30,7 @@ if errorlevel 1 goto xato
 :tayyor
 echo.
 echo  Tayyor! Yuqoridagi "Production URL" — muzeyingiz manzili. Uni do'stlaringizga yuboring.
+echo  Admin sayti: shu manzil oxiriga /admin qo'shiladi. Login: admin
 pause
 exit /b
 :xato

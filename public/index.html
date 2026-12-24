@@ -149,13 +149,6 @@ body.tele #hud,body.tele #labels{visibility:hidden}
 #jList{display:grid;gap:6px;margin:10px 0}
 #jList button{text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);min-height:44px;overflow-wrap:anywhere}
 #jList button[aria-pressed=true]{background:#1d7fb5;color:#fff}
-.nyb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.nyb.two{grid-template-columns:1fr 1fr}.nyb button{min-height:44px;padding:6px 8px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font-size:13px;line-height:1.25}.nyb [aria-pressed=true]{background:#1d7fb5;color:#fff;border-color:#1d7fb5}.nyb.off{opacity:.55}
-#jkList,#drList{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px;font-size:13px}
-#jkList li{display:flex;align-items:center;gap:8px;justify-content:space-between}
-#jkList button{min-height:32px;background:transparent;color:light-dark(#c0303f,#ff8f9b);border:1px solid currentColor}
-#drList li{display:grid;grid-template-columns:1fr 1fr;gap:6px;border:1px solid var(--line);border-radius:9px;padding:6px}
-#drList img,#drList span{grid-column:1/-1;width:100%}#drList button{margin:0}
-.tabs{flex-wrap:wrap}.tabs button{min-width:max-content}
 #gBoard{display:grid;justify-content:center;margin:10px auto}
 #gBoard.xo{grid-template-columns:repeat(3,min(88px,24vw));gap:6px}
 #gBoard.xo button{aspect-ratio:1;padding:0;font-size:44px;line-height:1;background:var(--bg);color:#1d7fb5;border:1px solid var(--line)}
@@ -234,31 +227,8 @@ label,.lab{display:block;font-weight:800;font-size:13px;margin:10px 0 4px}
 #seatGrid button:hover:enabled{background:#c62f4c}
 #seatGrid button:disabled{background:var(--line);color:var(--muted)}
 #seatGrid button[aria-pressed=true]{background:#1d7fb5}
-.tabs{display:flex;gap:4px;margin:12px 0 4px;border-bottom:1px solid var(--line)}
-.tabs button{flex:1;padding:0 6px;background:transparent;color:var(--muted);border-radius:8px 8px 0 0;border-bottom:2px solid transparent}
-.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ice)}
-#statues{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px}
-#statues i{font:normal 30px/1.2 "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
 #snowBtn[aria-pressed=true]{background:#1d7fb5!important}
 #musBtn[aria-pressed=true] .off{display:none}
-#adminH{margin:16px 0 0}
-.db .chk{display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer}
-.db .chk input{width:18px;min-height:18px;height:18px;margin:0;accent-color:#1d7fb5}
-#tabCine h2{margin-top:18px}
-#cineList{display:grid;gap:6px;margin-top:8px}
-#cineList button{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:5px 10px 5px 5px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--ink);text-align:left;font-weight:400;font-size:13px}
-#cineList button[aria-pressed=true]{border-color:#1d7fb5;box-shadow:inset 0 0 0 1px #1d7fb5}
-#cineList img,#cineList i{width:64px;height:38px;flex:none;object-fit:cover;border-radius:5px;background:var(--line)}
-#cineList span{min-width:0;overflow-wrap:anywhere}
-#cineList b{display:block;font-size:14px}
-#adminList{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px;max-height:220px;overflow-y:auto}
-#adminList li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:4px;font-size:13px}
-#adminList img{width:44px;height:36px;object-fit:cover;border-radius:5px;background:#ddd}
-#adminList span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#adminList span{flex-basis:calc(100% - 60px)}
-#adminList button{background:transparent;color:light-dark(#c0303f,#ff8f9b);border:1px solid currentColor;min-height:32px;padding:0 9px}
-#adminList button.mv{color:var(--ink);border-color:var(--line);margin-left:auto}
-#adminList button.sure{background:#c0303f;color:#fff}
 #view{width:fit-content;max-width:min(1100px,calc(100vw - 20px))}
 #view .db{display:flex;flex-direction:column;align-items:center;gap:8px}
 #vImg{max-width:100%;max-height:calc(100dvh - 170px);border:6px solid #c79a3a;border-radius:2px;background:#f4f0e8}
@@ -324,7 +294,6 @@ label,.lab{display:block;font-weight:800;font-size:13px;margin:10px 0 4px}
 #hud #tray svg{width:23px;height:23px}
 .flat #joy,.flat #menuBtn,.flat #tray{display:none!important}
 .mob .db input{font-size:16px;min-height:44px}
-.mob .db .chk input{min-height:22px;width:22px;height:22px}
 .mob dialog button{min-height:44px}
 .mob .x{width:44px}
 .mob .dh{position:sticky;top:0;background:var(--panel);z-index:1}
@@ -333,7 +302,6 @@ label,.lab{display:block;font-weight:800;font-size:13px;margin:10px 0 4px}
 .mob .colors{justify-content:space-between}
 .mob .colors button{width:44px}
 .mob .lnk button{width:auto;font-size:14px}
-.mob #adminList{max-height:none}
 @media(orientation:portrait){
   /* oynalar pastdan chiqadi — bosh barmoqqa yaqin */
   .mob #seatGrid button{min-height:44px}
@@ -362,7 +330,7 @@ label,.lab{display:block;font-weight:800;font-size:13px;margin:10px 0 4px}
       <button id="inviteBtn" class="ice" type="button" title="Do'st taklif qilish"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M19 8v6M16 11h6"/></svg><span>Taklif</span></button>
       <button id="wearBtn" type="button" title="Kiyimlar"><i class="em">👑</i><span>Kiyim</span></button>
       <button id="charBtn" type="button" title="Personaj, ism va guruh" aria-label="Personaj"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg><span class="tl">Personaj</span></button>
-      <button id="adminBtn" type="button" title="Admin: rasm qo'shish" aria-label="Admin"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 5"/><circle cx="16" cy="9" r="1.5"/></svg><span class="tl">Admin</span></button>
+      <button id="adminBtn" type="button" hidden title="Admin sayti" aria-label="Admin"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 5"/><circle cx="16" cy="9" r="1.5"/></svg><span class="tl">Admin</span></button>
       <button id="helpBtn" type="button" title="Boshqaruv" aria-label="Boshqaruv" aria-expanded="false" aria-controls="helpBox"><svg viewBox="0 0 24 24"><path d="M8.5 9a3.5 3.5 0 1 1 5 3.200c-1 .5-1.5 1.200-1.5 2.300M12 18.5v.1"/></svg><span class="tl">Yordam</span></button>
       <button id="fullBtn" type="button" title="To'liq ekran" aria-label="To'liq ekran"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span class="tl">To'liq ekran</span></button>
     </div>
@@ -400,7 +368,7 @@ label,.lab{display:block;font-weight:800;font-size:13px;margin:10px 0 4px}
     <label for="roomIn">Guruh ID si</label>
     <div class="idrow"><input id="roomIn" type="text" maxlength="200" required autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="Masalan: sinf-7a" aria-describedby="roomMsg"><button id="roomNew" class="ghost" type="button">Yangi ID</button></div>
     <p id="roomLink" class="rl" hidden></p><button id="roomOld" class="ghost" type="button" hidden></button>
-    <p class="msg" id="roomMsg">Faqat shu ID bilan kirganlar bir-birini ko'radi. Do'stingiz ID bergan bo'lsa, o'shani yozing.</p>
+    <p class="msg" id="roomMsg">Do'stingiz ID bergan bo'lsa, o'shani yozing. Yangi guruhga avval faqat o'zingiz kirasiz, do'stlaringiz esa admin ruxsat bergandan keyin.</p>
     <div class="lab" id="genL">Kim bo'lib kirasiz?</div>
     <div class="gen" id="gen" role="group" aria-labelledby="genL"><button type="button" data-g="0"><i>👦</i>O'g'il bola</button><button type="button" data-g="1"><i>👧</i>Qiz bola</button></div>
     <div class="lab">Personajingiz</div>
@@ -445,7 +413,10 @@ label,.lab{display:block;font-weight:800;font-size:13px;margin:10px 0 4px}
   <div class="db"><p class="msg" id="gMsg" role="status"></p><div id="gBoard"></div><div class="vnav"><button id="gXo" class="ghost" type="button">Yangi X va O</button><button id="gSh" class="ghost" type="button">Yangi shashka</button><button id="gRes" class="ghost" type="button" hidden>Taslim</button></div></div></dialog>
 
 <dialog id="invite"><div class="dh"><h3>Do'stlarni taklif qilish</h3><button class="x" data-close type="button" aria-label="Yopish">×</button></div>
-  <div class="db">
+  <div class="db" id="inviteNo" hidden><p>Do'stlarni taklif qilish hali yopiq. Admin ruxsat berishi bilan havola shu yerda chiqadi.</p>
+    <p>Admin so'rasa, guruh ID si: <b id="inviteNoId"></b></p>
+    <button id="inviteOpen" class="primary" type="button" hidden>Guruhni hamma uchun ochish</button><p id="inviteMsg" class="msg" role="status"></p></div>
+  <div class="db" id="inviteYes">
     <ol id="inviteSteps">
       <li>Do'stlaringiz siz bilan <b>bitta Wi-Fi</b> tarmog'ida bo'lsin.</li>
       <li>Quyidagi manzilni ularga yuboring — ular telefon yoki kompyuter brauzerida ochadi.</li>
@@ -463,74 +434,10 @@ label,.lab{display:block;font-weight:800;font-size:13px;margin:10px 0 4px}
 <dialog id="photo"><div class="dh"><h3>Birga surat</h3><button class="x" data-close type="button" aria-label="Yopish">×</button></div>
   <div class="db"><img id="phImg" alt="Guruh surati"><a id="phGet" class="primary" href="#">Yuklab olish</a></div></dialog>
 
-<dialog id="login"><div class="dh"><h3>Admin kirish</h3><button class="x" data-close type="button" aria-label="Yopish">×</button></div>
-  <form class="db" id="loginForm">
-    <label for="passIn">Parol</label>
-    <input id="passIn" type="password" autocomplete="current-password" required>
-    <p class="help" id="passHelp">Parol muzey ishga tushgan qora oynada yozilgan.</p>
-    <button class="primary" type="submit">Kirish</button>
-    <p id="loginMsg" class="msg err"></p>
-  </form></dialog>
-
-<dialog id="admin"><div class="dh"><h3>Admin</h3><button class="x" data-close type="button" aria-label="Yopish">×</button></div>
-  <div class="db">
-    <label for="upRoom">Qaysi guruhga</label>
-    <input id="upRoom" list="roomList" type="text" maxlength="20" autocapitalize="none" autocomplete="off" spellcheck="false">
-    <datalist id="roomList"></datalist>
-    <label class="chk"><input id="upAll" type="checkbox"> Hamma guruhlarga</label>
-    <div class="tabs" role="tablist"><button id="tP" type="button" role="tab" aria-controls="tabPics">Rasmlar</button><button id="tD" type="button" role="tab" aria-controls="tabDraw">Chizmalar</button><button id="tS" type="button" role="tab" aria-controls="tabStatue">Haykal</button><button id="tN" type="button" role="tab" aria-controls="tabNy">Yangi yil</button><button id="tF" type="button" role="tab" aria-controls="tabSea">Fasl</button><button id="tM" type="button" role="tab" aria-controls="tabMusic">Musiqa</button><button id="tK" type="button" role="tab" aria-controls="tabCine">Kino</button></div>
-    <div id="tabPics" role="tabpanel">
-    <p id="slotInfo" class="msg" hidden><span id="slotTxt"></span> <button id="slotAny" class="ghost" type="button" style="min-height:34px;padding:0 10px">Istalgan bo'sh joyga</button></p>
-    <label for="fileIn">Rasmlar (bir nechtasini tanlash mumkin)</label>
-    <input id="fileIn" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple>
-    <label for="titleIn">Asar nomi</label>
-    <input id="titleIn" type="text" maxlength="80" placeholder="Bo'sh qolsa, fayl nomi olinadi">
-    <label for="noteIn">Muallif yoki izoh</label>
-    <input id="noteIn" type="text" maxlength="120" placeholder="Masalan: 2026, akvarel">
-    <button id="upBtn" class="primary" type="button">Devorga ilish</button>
-    <p class="help" id="dropHelp">Boshqa yo'l: rasmlarni <b>rasmlar</b> papkasiga tashlang — hamma guruhlarga chiqadi. Bitta guruh uchun uning ichida guruh ID si nomli papka oching, masalan <b id="dropEx"></b>.</p>
-    <p id="upMsg" class="msg"></p>
-    <h2 id="adminH"></h2>
-    <ul id="adminList"></ul>
-    </div>
-    <div id="tabDraw" role="tabpanel" hidden><p class="msg">Mehmonlar chizgan rasmlar. Tasdiqlangani o'sha guruh devoriga ilinadi.</p><ul id="drList"></ul></div>
-    <div id="tabStatue" role="tabpanel" hidden><div id="statues" class="chars"></div><p id="stMsg" class="msg" role="status">Zal o'rtasida turadigan haykalni tanlang.</p></div>
-    <div id="tabNy" role="tabpanel" hidden>
-      <div class="lab">Yangi yil bezagi</div>
-      <div id="nyMode" class="nyb"><button type="button" data-m="on">Yoqilgan</button><button type="button" data-m="off">O'chirilgan</button><button type="button" data-m="auto">Avtomatik</button></div>
-      <p class="help">Avtomatik: 10-dekabrdan 14-yanvargacha o'zi yonadi.</p>
-      <div class="lab">Nimalar ko'rinsin</div>
-      <div id="nyParts" class="nyb two"><button type="button" data-p="1">Yaltiroq chiroq va fonuslar</button><button type="button" data-p="2">Archalar</button><button type="button" data-p="4">Gulchambar, qor parchalari, sovg'alar</button><button type="button" data-p="8">Sanoq taxtasi</button></div>
-      <p id="nyMsg" class="msg" role="status"></p>
-    </div>
-    <div id="tabSea" role="tabpanel" hidden>
-      <div class="lab">Qaysi fasl bo'lsin</div>
-      <div id="seaMode" class="nyb two"><button type="button" data-s="spring">🌷 Bahor</button><button type="button" data-s="summer">☀️ Yoz</button><button type="button" data-s="autumn">🍂 Kuz</button><button type="button" data-s="winter">❄️ Qish</button><button type="button" data-s="auto" style="grid-column:1/-1">📅 Avtomatik (kalendar bo'yicha)</button></div>
-      <p class="help">Hovli, chana tepaligi, zallar bezagi, derazalar va kiyimlar shu faslga moslashadi.</p>
-      <p id="seaMsg" class="msg" role="status"></p>
-    </div>
-    <div id="tabMusic" role="tabpanel" hidden>
-      <label for="musIn">Fon uchun MP3 (20 MB gacha)</label>
-      <input id="musIn" type="file" accept=".mp3,audio/mpeg">
-      <label class="chk"><input id="musJuke" type="checkbox"> Kafe avtomatiga (12 tagacha qo'shiq)</label>
-      <button id="musUp" class="primary" type="button">Musiqani qo'yish</button>
-      <p id="musMsg" class="msg" role="status">Musiqa past ovozda to'xtovsiz aylanadi. Guruhning o'z musiqasi umumiysidan ustun.</p>
-      <p id="musNow" class="msg"></p>
-      <button id="musDel" class="ghost" type="button" style="margin-top:8px" hidden>Musiqani olib tashlash</button>
-      <ul id="jkList"></ul>
-    </div>
-    <form id="tabCine" role="tabpanel" hidden>
-      <label for="vidIn">YouTube havolasi</label>
-      <input id="vidIn" type="text" autocomplete="off" spellcheck="false" placeholder="https://youtu.be/…">
-      <button class="primary" type="submit">Kinoni boshlash</button>
-      <p id="vidMsg" class="msg" role="status">Har bir guruhga o'z kinosi qo'yiladi. Guruhning o'z kinosi umumiysidan ustun.</p>
-      <div class="vnav" style="margin-top:10px"><button id="vidRe" class="ghost" type="button">Boshidan</button><button id="vidStop" class="ghost" type="button">Kinoni olib tashlash</button></div>
-      <h2>Guruhlar va kinolari</h2>
-      <p class="help">Guruhni bossangiz, kino o'shanga qo'yiladi.</p>
-      <div id="cineList"></div>
-    </form>
-    <button id="logoutBtn" class="ghost" type="button" style="margin-top:14px">Admindan chiqish</button>
-  </div></dialog>
+<dialog id="closed"><div class="dh"><h3>Guruh hali yopiq</h3></div>
+  <div class="db"><p>“<b id="closedId"></b>” guruhiga hozircha kirib bo'lmaydi: admin ruxsat bermagan.</p>
+    <p class="msg" role="status">Ruxsat berilishi bilan o'zingiz kirib qolasiz, sahifani yopmang.</p>
+    <button id="closedNew" class="primary" type="button">Boshqa ID bilan kirish</button></div></dialog>
 
 <script>
 // yuklanish cho'zilsa yoki xato bo'lsa, foydalanuvchi bo'sh ekranga qarab qolmasin
@@ -561,7 +468,7 @@ let camYaw=0,camPitch=.2;
 const NO_FN='Sayt serversiz yuklangan. Uni "Netlifyga yuklash.bat" orqali yuklash kerak.';let room='',myId=null,myKey=null,online=false;
 const peers=new Map();
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
-let token=store.get('pm_admin');
+let token=store.get('pm_admin'),roomOpen=false; // roomOpen — admin guruhga ruxsat berganmi
 const okColor=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'#2f9fdc';
 const Y=new THREE.Vector3(0,1,0);
 
@@ -951,14 +858,10 @@ function showCine(){
   for(const i of['vidPlay','vidSnd','vidBig'])$(i).hidden=!on||!filmOn();if(!filmOn())setFlat(false);
   $('vidPlay').textContent=cine.paused?'Davom':'Pauza';
   const m=vidMute||yt.forced;$('vidSnd').textContent=m?'Ovozni yoqish':'Ovozsiz';$('vidSnd').classList.toggle('ice',yt.forced&&!vidMute);
-  $('cineMsg').textContent=inCine?yt.err:'';$('vidBtn').hidden=!token}
+  $('cineMsg').textContent=inCine?yt.err:'';$('vidBtn').hidden=$('adminBtn').hidden=!token}
 function applyCine(c){if(!c||c.t<=cine.t&&c.vid===cine.vid||c.t<cine.t)return;const nv=c.vid&&c.vid!==cine.vid;cine=c;if(nv)logLine('','Admin yangi kino qo\'ydi',{sys:true});yt.cmd=0;yt.seek=0;yt.tries=0;syncVideo();showCine()}
 async function cineCmd(act){const r=await post('/api/cine',{room,id:myId,key:myKey,act});if(r.ok){srvOff=r.now-Date.now();applyCine(r.cine)}return r}
 function setFlat(on){flat=on;$('yt').classList.toggle('flat',on);document.body.classList.toggle('flat',on);$('vidBig').textContent=on?'Zalga qaytish':'Katta ekran'}
-function ytId(s){s=String(s||'').trim();s=(/(?:https?:\/\/)?(?:[\w-]+\.)*(?:youtube(?:-nocookie)?\.com|youtu\.be)\/[^\s"'<>]+/i.exec(s)||[s])[0];if(/^[\w-]{11}$/.test(s))return s;
-  try{const u=new URL(/^https?:/i.test(s)?s:'https://'+s),h=u.hostname.replace(/^(www|m|music)\./,'');let v=null;
-    if(h==='youtu.be')v=u.pathname.split('/')[1];else if(h==='youtube.com'||h==='youtube-nocookie.com')v=u.searchParams.get('v')||(u.pathname.match(/^\/(?:shorts|embed|live|v)\/([^/]+)/)||[])[1];
-    return/^[\w-]{11}$/.test(v||'')?v:null}catch(e){return null}}
 
 /* ---------- popkorn (P) va kola (C) ---------- */
 const FOOD={};
@@ -1057,7 +960,7 @@ function buildArts(){
     slots.push({k,g,art:a,front:s.pos.clone().add(s.nrm.clone().multiplyScalar(2.4)).setY(0),face:Math.atan2(-s.nrm.x,-s.nrm.z)});
   }
   $('note').textContent=arts.length||!online?'':'Devorlar hozircha bo\'sh — admin rasm yuklasa, shu yerda paydo bo\'ladi.';
-  nearK=-2;renderAdminList();renderPeople();markHearts();
+  nearK=-2;renderPeople();markHearts();
 }
 
 /* ---------- penguin ---------- */
@@ -1316,7 +1219,7 @@ function stepBits(dt,now){
 }
 
 /* ---------- o'rtadagi haykal: admin har bir guruhga tanlaydi ---------- */
-const STATUES=[['penguin','Pingvin','🐧'],['tree','Archa','🎄'],['gifts','Sovg\'alar','🎁'],['snowman','Qorbola','⛄'],['globe','Qorli shar','🔮'],['igloo','Iglu','🧊']];
+
 const fadeMats=[[M.marble,1],[M.ice,.88]],smats={};
 function smat(color,o={}){const k=color+JSON.stringify(o);if(!smats[k]){smats[k]=new THREE.MeshStandardMaterial({color,roughness:.6,transparent:true,...o});fadeMats.push([smats[k],o.opacity??1])}return smats[k]}
 const statueBox=new THREE.Group();statueBox.position.y=1.26;
@@ -1362,7 +1265,7 @@ const BUILD={
     miniPenguin(g,.62,0,.98,-.1)},
 };
 function buildStatue(){disposeGroup(statueBox);(BUILD[statueKind]||BUILD.penguin)(statueBox);if(statueBox.parent!==roomGroup)roomGroup.add(statueBox)}
-function setStatue(k){k=BUILD[k]?k:'penguin';if(k===statueKind)return;statueKind=k;buildStatue();markStatue()}
+function setStatue(k){k=BUILD[k]?k:'penguin';if(k===statueKind)return;statueKind=k;buildStatue()}
 
 /* ---------- qor (U tugmasi): butun guruhga yog'adi, hammaga shapka va qo'lqop ---------- */
 let snowOn=false,snowHold=0,snowA=0;
@@ -1420,13 +1323,12 @@ async function setMusic(m){
     if(Math.abs(el.volume-MUS_VOL)>.01)try{const c=audioCtx(),g=c.createGain();g.gain.value=MUS_VOL;el._src=c.createMediaElementSource(el);el._src.connect(g).connect(c.destination)}catch(e){}
     musEl=el;playMusic();
   }catch(e){if(gen===musGen)setTimeout(()=>{if(gen===musGen){music=null;setMusic(m)}},8000)}}
-function showMusic(){$('musBtn').hidden=!music&&!jk.on||inCine;$('musBtn').setAttribute('aria-pressed',!musOff);const t=musOff?'Musiqani yoqish':'Musiqani o\'chirish';$('musBtn').title=t;$('musBtn').setAttribute('aria-label',t);
-  $('musNow').textContent=music?`Hozir “${room}” guruhida: ${music.name} (${music.all?'hamma guruhlar uchun':'faqat shu guruh'})`:`“${room}” guruhida musiqa yo'q.`;$('musDel').hidden=!music}
+function showMusic(){$('musBtn').hidden=!music&&!jk.on||inCine;$('musBtn').setAttribute('aria-pressed',!musOff);const t=musOff?'Musiqani yoqish':'Musiqani o\'chirish';$('musBtn').title=t;$('musBtn').setAttribute('aria-label',t);}
 // brauzer ovozni faqat foydalanuvchi bosgandan keyin ruxsat etadi
 for(const ev of['pointerup','keydown'])addEventListener(ev,()=>{if(musEl&&(musEl.paused||musEl._src&&actx.state!=='running'))playMusic()});
 // oyna orqa fonda turganda kelgan musiqa oynaga qaytilganda boshlansin
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&musEl?.paused)playMusic()});
-function applySet(s){if(!s)return;songs=s.juke||[];renderSongs();if($('juke').open)renderJuke();setStatue(s.statue);setMusic(s.music||null);if(s.sea&&s.sea!==seaSet){seaSet=s.sea;applySea()}if(s.ny&&JSON.stringify(s.ny)!==JSON.stringify(ny)){ny=s.ny;applyNy()}}
+function applySet(s){if(!s)return;songs=s.juke||[];if($('juke').open)renderJuke();setStatue(s.statue);setMusic(s.music||null);if(s.sea&&s.sea!==seaSet){seaSet=s.sea;applySea()}if(s.ny&&JSON.stringify(s.ny)!==JSON.stringify(ny)){ny=s.ny;applyNy()}}
 
 let lastFx=0;
 function throwBalloons(){
@@ -1989,10 +1891,6 @@ $('dSend').onclick=async()=>{if(!dDirty){$('dMsg').textContent='Avval biror nars
   const r=await post('/api/draw',{room,id:myId,key:myKey,uid,title:$('dTitle').value.trim(),img:dc.toDataURL('image/jpeg',.9)});$('dSend').disabled=false;
   if(!r.ok){$('dMsg').textContent=r.status===409||r.status===400?r.error:r.status===404?OLD_SRV:'Yuborib bo\'lmadi. Qayta urinib ko\'ring.';return}
   dClear();dUndo.length=0;dDirty=false;$('dTitle').value='';$('draw').close();unlock('f3');toast('Rasmingiz adminga yuborildi. Tasdiqlansa, devorga ilinadi!',6000)};
-async function loadDrawings(){const ul=$('drList');let r=null;try{const q=await fetch('/api/drawings',{headers:{'x-admin':token||''},cache:'no-store'});if(q.status===401){needLogin();return}if(q.status===404){ul.textContent=OLD_SRV;return}r=await q.json()}catch(e){}
-  if(!r?.list){ul.textContent='Ro\'yxat ochilmadi.';return}ul.textContent='';if(!r.list.length)ul.textContent='Yangi chizma yo\'q.';
-  for(const x of r.list){const li=document.createElement('li'),im=document.createElement('img'),s=document.createElement('span'),ok=document.createElement('button'),no=document.createElement('button');im.src='/uploads/'+encodeURIComponent(x.file);im.alt=x.title||'Chizma';s.textContent=`${x.title||'Nomsiz'} — ${x.n} (“${x.room}”)`;ok.type=no.type='button';ok.className='primary';ok.textContent='Devorga ilish';no.className='ghost';no.textContent='Rad etish';
-    const go=async v=>{ok.disabled=no.disabled=true;const r=await post('/api/drawing',{room:x.room,id:x.id,ok:v},{'x-admin':token||''});if(r.status===401){needLogin();return}loadDrawings();schedule(50)};ok.onclick=()=>go(true);no.onclick=()=>{if(no.dataset.s)go(false);else{no.dataset.s=1;no.textContent='Rostdan?';setTimeout(()=>{delete no.dataset.s;no.textContent='Rad etish'},3500)}};li.append(im,s,ok,no);ul.append(li)}}
 
 /* ---------- musiqa avtomati (kafe) ---------- */
 let songs=[],jk={id:null,t:0,el:null,on:false},jkGen=0;
@@ -2013,7 +1911,6 @@ async function syncJuke(){const J=curJ();
     jk.on=true;musEl?.pause();showMusic();if($('juke').open)renderJuke();if(!musOff)startJuke()}catch(e){if(gen===jkGen)jk.on=false}}
 function startJuke(){const e=jk.el;if(!e||!jk.on)return;const p=(Date.now()+srvOff-jk.t)/1000;if(p>=e.duration){jk.on=false;playMusic();return}if(Math.abs(e.currentTime-p)>1.5)e.currentTime=p;e.play().catch(()=>{})}
 for(const ev of['pointerup','keydown'])addEventListener(ev,()=>{if(jk.on&&!musOff&&jk.el?.paused)startJuke();if(syn&&actx.state!=='running')audioCtx()});
-function renderSongs(){$('jkList').replaceChildren(...songs.map(m=>{const li=document.createElement('li'),s=document.createElement('span'),b=document.createElement('button');s.textContent='♪ '+m.name+(m.all?' · hamma guruhlar':'');b.type='button';b.textContent='O\'chirish';b.onclick=async()=>{b.disabled=true;const r=await post('/api/settings',{...(m.all?{all:'1'}:{room}),jukeDel:m.id},{'x-admin':token||''});if(r.status===401)needLogin();schedule(50)};li.append(s,b);return li}))}
 
 /* ---------- kafe stolidagi o'yinlar: X va O, shashka ---------- */
 let game=null,gSel=-1,gWait=false;
@@ -2906,7 +2803,7 @@ addEventListener('keydown',e=>{if(busy()&&!freeArrow(e))return;if(e.ctrlKey||e.m
   else if((e.key==='Enter'||e.key===' ')&&near&&!e.repeat&&document.activeElement?.tagName!=='BUTTON'){useNear();e.preventDefault()}});
 addEventListener('keyup',e=>{const k=KM[e.key];if(k)keys[k]=0});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
-function activate(s){if(!s)return;if(s.art)openView(arts.indexOf(s.art));else if(token)openAdmin(s.k)}
+function activate(s){if(!s)return;if(s.art)openView(arts.indexOf(s.art));else if(token)openAdmin('rasmlar',s.k)}
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
 let drag=null;
 stage.addEventListener('pointerdown',e=>{closePops();if(drag)return;document.activeElement?.blur();drag={x:e.clientX,y:e.clientY,moved:0,id:e.pointerId,tol:e.pointerType==='touch'?14:6};stage.setPointerCapture(e.pointerId)});
@@ -2992,7 +2889,7 @@ $('ballBtn').onclick=throwBall;$('photoBtn').onclick=askPhoto;
 $('shotBtn').onclick=()=>{$('shotBtn').hidden=true;$('photo').showModal()};
 $('seatBtn').onclick=openSeats;
 $('seatGrid').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;$('seatsDlg').close();goSeat(+b.dataset.k)};
-$('vidBtn').onclick=()=>{openAdmin(null);setTab('tK')};
+$('vidBtn').onclick=()=>openAdmin('kino');
 $('vidPlay').onclick=()=>cineCmd(cine.paused?'play':'pause');
 $('vidSnd').onclick=()=>{if(!yt.ready)return;if(yt.forced||vidMute){yt.forced=vidMute=false;yt.p.unMute();yt.p.setVolume(80);if(!cine.paused)yt.p.playVideo()}else{vidMute=true;yt.p.mute()}showCine()};
 $('vidBig').onclick=()=>setFlat(!flat);
@@ -3009,8 +2906,10 @@ $('vPrev').onclick=()=>{openView(vi-1);goTo(arts[vi])};
 $('vNext').onclick=()=>{openView(vi+1);goTo(arts[vi])};
 $('view').addEventListener('close',()=>{me.look=null});
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-document.querySelectorAll('dialog:not(#enter)').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+document.querySelectorAll('dialog:not(#enter,#closed)').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 $('enter').addEventListener('cancel',e=>{if(!myId)e.preventDefault()});
+$('closed').addEventListener('cancel',e=>e.preventDefault());
+$('closedNew').onclick=()=>{joinN++;$('closed').close();$('conn').textContent='';$('charBtn').click();$('enterX').hidden=true;$('enterB').textContent='Muzeyga kirish';$('roomIn').value='';$('roomIn').focus()};
 addEventListener('keydown',e=>{if(!$('view').open||e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft'&&vi>0)$('vPrev').click();if(e.key==='ArrowRight'&&vi<arts.length-1)$('vNext').click()});
 
 /* ---------- chat ---------- */
@@ -3069,29 +2968,33 @@ function enterRoom(id){
   for(const b of[...balloons])dropBalloon(b);
   $('log').textContent='';helloOnce=false;unread=0;$('unread').hidden=true;
   if($('view').open)$('view').close();
-  room=id;store.set('pm_room',id);arts=[];artsV=-1;me.sc=0;buildArts();resetRoom();setSnow(false);snowHold=0;setMusic(null);cine={vid:null,t:0};syncVideo();showCine();
+  room=id;roomOpen=false;store.set('pm_room',id);arts=[];artsV=-1;me.sc=0;buildArts();resetRoom();setSnow(false);snowHold=0;setMusic(null);cine={vid:null,t:0};syncVideo();showCine();
   const u=new URL(location.href);u.searchParams.set('id',id);history.replaceState(history.state,'',u);armBack();
   $('roomTag').textContent='ID: '+id;$('roomTag').hidden=false;$('roomName').textContent=' · '+id;$('inviteId').textContent=id}
 async function join(){
   const n=++joinN;if(!$('conn').textContent)$('conn').textContent='Guruhga ulanmoqda…';
-  const r=await post('/api/join',{room,name:me.name,color:me.color,ch:me.ch,g:me.g,x:me.x,z:me.z,pl:place,it:me.it});
+  const r=await post('/api/join',{room,name:me.name,color:me.color,ch:me.ch,g:me.g,x:me.x,z:me.z,pl:place,it:me.it,uid},token?{'x-admin':token}:{});
   if(n!==joinN)return; // shu orada boshqa guruhga o'tildi
+  if(r.error==='closed'){ // admin hali ochmagan: kutamiz va o'zimiz qayta urinamiz
+    online=false;stopVox();clearPeers();renderPeople();$('conn').textContent='';$('closedId').textContent=room;
+    if(!$('closed').open){document.querySelectorAll('dialog[open]').forEach(d=>d.close());$('closed').showModal()}
+    setTimeout(()=>{if(n===joinN)join()},5000);return}
   if(!r.ok){online=false;$('conn').textContent=r.status===404||r.status===405?NO_FN:'Server bilan aloqa yo\'q — qayta urinilmoqda…';setTimeout(()=>{if(n===joinN)join()},3000);return}
-  myId=r.id;myKey=r.key;online=true;failN=0;$('conn').textContent='';
+  myId=r.id;myKey=r.key;online=true;failN=0;$('conn').textContent='';if($('closed').open)$('closed').close();setOpen(r.open);
   clearPeers();if(vox){vox.vc=hex16();vox.vt=0;vox.got.clear()}(r.peers||[]).forEach(upsert);
   arts=cleanArts(r.arts);artsV=r.artsV;buildArts();applySet(r.set);setSnow(!!r.snow);collide();since=r.now||0;fxS=r.now||0;
   if(!helloOnce){helloOnce=true;(r.chat||[]).forEach(m=>logLine(m.name,m.text,{t:m.t,color:m.color,t0:true}));
-    logLine('',peers.size?`Guruhingizda yana ${peers.size} kishi bor. Salom bering!`:'Muzeyga xush kelibsiz! Do\'stlaringizni taklif qiling.',{sys:true})}
+    logLine('',peers.size?`Guruhingizda yana ${peers.size} kishi bor. Salom bering!`:roomOpen?'Muzeyga xush kelibsiz! Do\'stlaringizni taklif qiling.':'Muzeyga xush kelibsiz! Hozircha yolg\'izsiz: admin ruxsat bergach, do\'stlaringizni taklif qila olasiz.',{sys:true})}
   renderPeople();schedule(300);
 }
 async function poll(){
   if(!myId)return;
   const mine=myId,myVc=vox?.vc;
-  const r=await post('/api/poll',{room,id:myId,key:myKey,name:me.name,color:me.color,ch:me.ch,g:me.g,x:me.x,z:me.z,r:me.r,w:me.walk?1:0,s:me.seat,em:me.em,sc:me.sc,wr:me.wr,od:me.od,br:Math.round((me.br||0)*100),sd:me.sd,on:me.on,vx:ride?Math.sin(me.r)*ride.v:0,vz:ride?Math.cos(me.r)*ride.v:0,uid,rv:rs.v,pl:place,it:me.it,look:me.look,vc:vox?.vc||'',vm:vox?.mic?1:0,vt:vox?.vt||0,since,artsV,fxSince:fxS});
+  const r=await post('/api/poll',{room,id:myId,key:myKey,name:me.name,color:me.color,ch:me.ch,g:me.g,x:me.x,z:me.z,r:me.r,w:me.walk?1:0,s:me.seat,em:me.em,sc:me.sc,wr:me.wr,od:me.od,br:Math.round((me.br||0)*100),sd:me.sd,on:me.on,vx:ride?Math.sin(me.r)*ride.v:0,vz:ride?Math.cos(me.r)*ride.v:0,uid,rv:rs.v,pl:place,it:me.it,look:me.look,vc:vox?.vc||'',vm:vox?.mic?1:0,vt:vox?.vt||0,since,artsV,fxSince:fxS},token?{'x-admin':token}:{});
   if(mine!==myId)return; // eski guruhning javobi
   if(r.status===403){myId=null;join();return}
   if(!r.ok){if(++failN>1){online=false;$('conn').textContent='Qayta ulanmoqda…'}schedule(Math.min(5000,400*failN*failN));return} // bitta uzilish sezilmaydi
-  failN=0;online=true;$('conn').textContent='';
+  failN=0;online=true;$('conn').textContent='';setOpen(r.open);
   const here=new Set();
   for(const p of r.peers||[]){here.add(p.id);const fresh=!peers.has(p.id);const q=upsert(p);q.miss=0;if(fresh)logLine('',q.name+' muzeyga kirdi',{sys:true})}
   for(const q of[...peers.values()])if(!here.has(q.id)&&(q.miss=(q.miss||0)+1)>1){dropPeer(q);logLine('',q.name+' muzeydan chiqdi',{sys:true})}
@@ -3227,8 +3130,14 @@ $('enterForm').addEventListener('submit',e=>{e.preventDefault();const n=$('nameI
 let INFO={urls:[],hosted:false};
 fetch('/api/info').then(r=>r.json()).then(d=>{INFO=d;if(d.hosted){
   $('inviteSteps').innerHTML='<li>Quyidagi havolani do\'stlaringizga yuboring (Telegram, WhatsApp…).</li><li>Ular internet orqali <b>istalgan joydan</b> — telefon yoki kompyuterda ochadi.</li><li>Ism yozib kirishadi va pingvini sizning guruhingizda paydo bo\'ladi. Xohlagancha do\'st kira oladi.</li>';
-  $('fwHelp').hidden=true;$('dropHelp').hidden=true;$('passHelp').textContent='Parol — Netlify sozlamalarida yozilgan ADMIN_PASSWORD.'}}).catch(()=>{});
-$('inviteBtn').onclick=async()=>{$('invite').showModal();const box=$('urls');box.textContent='Manzil aniqlanmoqda…';
+  $('fwHelp').hidden=true}}).catch(()=>{});
+function setOpen(v){v=!!v;if(v===roomOpen)return;roomOpen=v;if($('invite').open)$('inviteBtn').click();
+  if(helloOnce)toast(v?'Admin ruxsat berdi! Endi do\'stlaringizni taklif qilishingiz mumkin.':'Admin guruhni yopdi: yangi do\'stlar kira olmaydi.',7000)}
+$('inviteOpen').onclick=async()=>{const b=$('inviteOpen');b.disabled=true;const r=await post('/api/group',{room,act:'open'},{'x-admin':token||''});b.disabled=false;
+  if(r.ok)setOpen(true);else if(r.status===401){$('invite').close();needLogin()}else $('inviteMsg').textContent='Ochib bo\'lmadi. Qayta urinib ko\'ring.'};
+$('inviteBtn').onclick=async()=>{if(!$('invite').open)$('invite').showModal();
+  $('inviteNo').hidden=roomOpen;$('inviteYes').hidden=!roomOpen;$('inviteNoId').textContent=room;$('inviteOpen').hidden=!token;$('inviteMsg').textContent=$('copyMsg').textContent='';if(!roomOpen)return;
+  const box=$('urls');box.textContent='Manzil aniqlanmoqda…';
   let urls=[];if(INFO.hosted)urls=[location.origin];else try{urls=(await (await fetch('/api/info')).json()).urls||[]}catch(e){}
   box.textContent='';
   if(!urls.length){box.textContent='Kompyuter tarmoqqa ulanmagan ko\'rinadi — avval Wi-Fi ga ulaning.';return}
@@ -3238,130 +3147,14 @@ $('inviteBtn').onclick=async()=>{$('invite').showModal();const box=$('urls');box
       $('copyMsg').textContent=ok?'Manzil nusxalandi — do\'stlaringizga yuboring.':'Manzilni belgilab, qo\'lda nusxalang.'};
     row.append(inp,b);box.append(row)})};
 
-/* ---------- admin ---------- */
-let pendingSlot=null;
-function showSlot(){const el=$('slotInfo');el.hidden=pendingSlot==null;if(pendingSlot!=null)$('slotTxt').textContent=`Birinchi rasm ${pendingSlot+1}-joyga ilinadi.`}
-function openAdmin(k){if(!token){$('loginMsg').textContent='';pendingSlot=k??null;$('login').showModal();return}
-  pendingSlot=k??null;showSlot();
-  if(!$('admin').open){$('upRoom').value=room;$('upAll').checked=false;$('upRoom').disabled=false;$('upMsg').textContent='';$('dropEx').textContent='rasmlar/'+room;setTab('tP');showMusic();markStatue();loadCines();$('admin').showModal()}
-  renderAdminList()}
-$('upAll').onchange=()=>{$('upRoom').disabled=$('upAll').checked;markStatue();markCine()};
-$('slotAny').onclick=()=>{pendingSlot=null;showSlot()};
-$('adminBtn').onclick=()=>openAdmin(null);
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const r=await post('/api/login',{password:$('passIn').value});
-  if(r.ok&&r.token){token=r.token;store.set('pm_admin',token);$('passIn').value='';$('login').close();showCine();openAdmin(pendingSlot);nearK=-2}
-  else $('loginMsg').textContent=r.status===404||r.status===405?NO_FN:r.status>=500&&r.error!=='no_password'?'Serverda xato ('+r.status+'). Birozdan keyin urinib ko\'ring.':r.status===0?'Server bilan aloqa yo\'q.':r.error==='no_password'?'Admin paroli o\'rnatilmagan: Netlify\'da ADMIN_PASSWORD o\'zgaruvchisini qo\'shing.':'Parol noto\'g\'ri.'});
-$('logoutBtn').onclick=()=>{token=null;store.set('pm_admin',null);$('admin').close();nearK=-2;showCine()};
-function needLogin(){token=null;store.set('pm_admin',null);showCine();$('admin').close();$('loginMsg').textContent='Qaytadan kiring (server qayta ishga tushgan).';$('login').showModal()}
-function renderAdminList(){
-  $('adminH').textContent=`“${room}” devorida`;
-  const ul=$('adminList');ul.textContent='';
-  arts.forEach(a=>{const li=document.createElement('li');const im=document.createElement('img');im.src='/uploads/'+encodeURIComponent(a.file);im.alt='';
-    const s=document.createElement('span');s.textContent=`${a.slot+1}-joy · ${a.title||'Nomsiz asar'} · ${a.room?'faqat shu guruh':'hamma guruhlar'}`;
-    const mv=document.createElement('button');mv.type='button';mv.className='mv';mv.textContent=a.room?'Hammaga ko\'rsatish':'Faqat shu guruhga';
-    mv.onclick=async()=>{mv.disabled=true;const r=await post('/api/move',{id:a.id,room:a.room?null:room},{'x-admin':token||''});if(r.status===401)needLogin();else if(r.ok)schedule(50);else{mv.disabled=false;$('upMsg').textContent='O\'zgartirib bo\'lmadi.'}};
-    const b=document.createElement('button');b.type='button';b.textContent='Olib tashlash';
-    b.onclick=async()=>{if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Rostdan?';setTimeout(()=>{b.classList.remove('sure');b.textContent='Olib tashlash'},3500);return}
-      b.disabled=true;const r=await post('/api/delete',{id:a.id},{'x-admin':token||''});if(r.status===401)needLogin();else if(!r.ok){b.disabled=false;$('upMsg').textContent='O\'chirib bo\'lmadi.'}};
-    li.append(im,s,mv,b);ul.append(li)});
-  if(!arts.length){const li=document.createElement('li');li.textContent='Hali rasm yo\'q.';ul.append(li)}
-}
-// katta rasmni yuklashdan oldin kichraytirish (Netlify 6 MB dan katta so'rovni qabul qilmaydi)
-async function shrink(f){
-  if(f.size<=3.5e6&&/^image\/(png|jpeg|gif|webp)$/.test(f.type))return f;
-  try{const bmp=await createImageBitmap(f);const sc=Math.min(1,2400/Math.max(bmp.width,bmp.height));
-    const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
-    for(const qv of[.86,.75,.6]){const b=await new Promise(r=>c.toBlob(r,'image/jpeg',qv));if(b&&b.size<5.5e6)return b}}catch(e){}
-  return f}
-$('upBtn').onclick=async()=>{
-  const files=[...$('fileIn').files];const msg=$('upMsg');if(!files.length){msg.textContent='Avval rasm tanlang.';return}
-  const all=$('upAll').checked,to=cleanRoom($('upRoom').value);if(!all&&!okRoom(to)){msg.textContent='Guruh ID sini to\'g\'ri yozing: 3–20 ta lotin harfi, raqam yoki chiziqcha.';return}
-  const btn=$('upBtn');btn.disabled=true;let ok=0;const T=$('titleIn').value.trim(),N=$('noteIn').value.trim();
-  for(const [i,f] of files.entries()){
-    msg.textContent=`Yuklanmoqda: ${i+1} / ${files.length} — ${f.name}`;
-    const title=(T?(files.length>1?`${T} ${i+1}`:T):f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ')).slice(0,80);
-    const q={title,note:N};if(all)q.all='1';else q.room=to;if(i===0&&pendingSlot!=null&&(all||to===room))q.slot=pendingSlot;
-    const blob=await shrink(f);
-    let r;try{r=await fetch('/api/upload?'+new URLSearchParams(q),{method:'POST',headers:{'x-admin':token||'','content-type':blob.type||'application/octet-stream'},body:blob})}catch(e){r=null}
-    if(r&&r.status===401){btn.disabled=false;needLogin();return}
-    if(!r||!r.ok){let m='yuklab bo\'lmadi';try{m=(await r.json()).error||m}catch(e){}msg.textContent=`${f.name}: ${m}`;btn.disabled=false;return}
-    ok++;
-  }
-  pendingSlot=null;showSlot();
-  btn.disabled=false;$('fileIn').value='';$('titleIn').value='';$('noteIn').value='';msg.textContent=`${ok} ta rasm ${all?'hamma guruhlar':'“'+to+'” guruhi'} devoriga ilindi.`;schedule(50);
-};
-
-/* ---------- admin: haykal va musiqa ---------- */
-const TABS=[['tP','tabPics'],['tD','tabDraw'],['tS','tabStatue'],['tN','tabNy'],['tF','tabSea'],['tM','tabMusic'],['tK','tabCine']];
-function setTab(t){for(const[b,p]of TABS){$(b).setAttribute('aria-selected',b===t);$(p).hidden=b!==t}}
-for(const[b]of TABS)$(b).onclick=()=>{setTab(b);if(b==='tK')loadCines();if(b==='tD')loadDrawings()};
-// yuqoridagi "Qaysi guruhga" maydoni hamma bo'limga tegishli
+/* ---------- admin: boshqaruvning o'zi alohida saytda (/admin), bu yerda faqat havolalar ---------- */
 const OLD_SRV='Muzey serveri eski versiyada ishlayapti. Qora oynani yoping va "Muzeyni ishga tushirish.bat" ni qayta oching.';
-function adminTarget(msg){if($('upAll').checked)return{all:'1'};const to=cleanRoom($('upRoom').value);if(okRoom(to))return{room:to};msg.textContent='Guruh ID sini to\'g\'ri yozing: 3–20 ta lotin harfi, raqam yoki chiziqcha.';return null}
-const targetName=t=>t.all?'hamma guruhlar':`“${t.room}” guruhi`;
-$('statues').innerHTML=STATUES.map(([k,n,i])=>`<button type="button" data-k="${k}"><i>${i}</i><span>${n}</span></button>`).join('');
-function markStatue(){const here=!$('upAll').checked&&cleanRoom($('upRoom').value)===room;$('statues').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',here&&b.dataset.k===statueKind))}
-$('upRoom').oninput=()=>{markStatue();markCine();loadNy();loadSea()};
-let nyA=null,nyN=0;
-function markNy(){$('nyMode').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',nyA?.m===b.dataset.m));$('nyParts').querySelectorAll('button').forEach(b=>{b.disabled=!nyA;b.setAttribute('aria-pressed',!!(nyA&&nyA.p&+b.dataset.p))});$('nyParts').classList.toggle('off',nyA?.m==='off')}
-async function loadNy(){const n=++nyN,to=$('upAll').checked?'*':cleanRoom($('upRoom').value);nyA=null;markNy();if($('tabNy').hidden||to!=='*'&&!okRoom(to))return;
-  let r=null;try{const q=await fetch('/api/ny?room='+encodeURIComponent(to),{headers:{'x-admin':token||''},cache:'no-store'});if(q.status===401){needLogin();return}if(q.ok)r=await q.json();else if(q.status===404&&n===nyN)$('nyMsg').textContent=OLD_SRV}catch(e){}if(n===nyN&&r){nyA=r.ny;markNy()}}
-$('nyMode').onclick=$('nyParts').onclick=async e=>{const b=e.target.closest('button'),msg=$('nyMsg');if(!b||!nyA)return;const t=adminTarget(msg);if(!t)return;
-  const v={...nyA};if(b.dataset.m)v.m=b.dataset.m;else v.p^=+b.dataset.p;const n=nyN;nyA=v;markNy(); // ketma-ket bosishlar yo'qolmasin
-  const r=await post('/api/settings',{...t,ny:v},{'x-admin':token||''});if(r.status===401){needLogin();return}
-  if(!r.ok){msg.textContent=r.status===404?OLD_SRV:'O\'zgartirib bo\'lmadi.';if(n===nyN)loadNy();return}
-  if(t.all||t.room===room){ny=v;applyNy()}msg.textContent=`Saqlandi: ${targetName(t)}.`;schedule(50)};
-let seaA='',seaN=0;const markSea=()=>$('seaMode').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===seaA));
-async function loadSea(){const n=++seaN,to=$('upAll').checked?'*':cleanRoom($('upRoom').value);seaA='';markSea();if($('tabSea').hidden||to!=='*'&&!okRoom(to))return;
-  try{const q=await fetch('/api/ny?room='+encodeURIComponent(to),{headers:{'x-admin':token||''},cache:'no-store'});if(q.status===401){needLogin();return}const r=q.ok?await q.json():null;if(n!==seaN)return;if(r?.sea){seaA=r.sea;markSea()}else if(r||q.status===404)$('seaMsg').textContent=OLD_SRV}catch(e){}}
-$('seaMode').onclick=async e=>{const b=e.target.closest('button'),msg=$('seaMsg');if(!b)return;const t=adminTarget(msg);if(!t)return;const v=b.dataset.s;seaN++;seaA=v;markSea();
-  const r=await post('/api/settings',{...t,sea:v},{'x-admin':token||''});if(r.status===401){needLogin();return}
-  if(!r.ok||r.sea!==v){msg.textContent=r.ok||r.status===404?OLD_SRV:'O\'zgartirib bo\'lmadi.';loadSea();return}
-  if(t.all||t.room===room){seaSet=v;applySea()}msg.textContent=`${b.textContent.trim()} — ${targetName(t)} uchun yoqildi.`;schedule(50)};
-$('tF').addEventListener('click',()=>{$('seaMsg').textContent='';loadSea()});$('upAll').addEventListener('change',loadSea);
-$('tN').addEventListener('click',()=>{$('nyMsg').textContent='';loadNy()});$('upAll').addEventListener('change',loadNy);
-$('statues').onclick=async e=>{const b=e.target.closest('[data-k]');if(!b)return;const msg=$('stMsg'),t=adminTarget(msg);if(!t)return;
-  const r=await post('/api/settings',{...t,statue:b.dataset.k},{'x-admin':token||''});if(r.status===401){needLogin();return}
-  if(!r.ok){msg.textContent=r.status===404?OLD_SRV:'O\'zgartirib bo\'lmadi.';return}
-  if(t.all||t.room===room)setStatue(b.dataset.k);msg.textContent=`${b.querySelector('span').textContent} — ${targetName(t)} zaliga qo'yildi.`;markStatue();schedule(50)};
-$('musUp').onclick=async()=>{const msg=$('musMsg'),f=$('musIn').files[0],t=adminTarget(msg);if(!t)return;
-  if(!f){msg.textContent='Avval MP3 fayl tanlang.';return}
-  if(f.size>20*1024*1024){msg.textContent='Fayl 20 MB dan katta. Kichikroq MP3 tanlang.';return}
-  const P=3*1024*1024,of=Math.max(1,Math.ceil(f.size/P)),id=[...crypto.getRandomValues(new Uint8Array(8))].map(b=>b.toString(16).padStart(2,'0')).join('');
-  $('musUp').disabled=true;let err='';
-  for(let n=0;n<of&&!err;n++){msg.textContent=`Yuklanmoqda: ${Math.round(n/of*100)}%`;
-    let r=null;try{r=await fetch('/api/music?'+new URLSearchParams({...t,id,n,of,name:f.name.replace(/\.[^.]+$/,''),...($('musJuke').checked?{juke:'1'}:{})}),{method:'POST',headers:{'x-admin':token||'','content-type':'audio/mpeg'},body:f.slice(n*P,(n+1)*P)})}catch(e){}
-    if(r?.status===401){$('musUp').disabled=false;needLogin();return}
-    if(!r?.ok){err='Yuklab bo\'lmadi. Qayta urinib ko\'ring.';if(r?.status===404)err=OLD_SRV;else try{err=(await r.json()).error||err}catch(e){}}}
-  $('musUp').disabled=false;if(err){msg.textContent=err;return}
-  $('musIn').value='';msg.textContent=($('musJuke').checked?'Kafe avtomatiga qo\'shildi: ':'Musiqa qo\'yildi: ')+targetName(t)+'.';schedule(50)};
-function markCine(){const to=$('upAll').checked?'*':cleanRoom($('upRoom').value);$('cineList').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.room===to))}
-async function loadCines(){
-  let r=null;try{const q=await fetch('/api/cines',{headers:{'x-admin':token||''},cache:'no-store'});if(q.status===401){needLogin();return}
-    if(q.status===404){$('cineList').textContent=OLD_SRV;return}if(q.ok)r=await q.json()}catch(e){}
-  if(!r){$('cineList').textContent='Ro\'yxat ochilmadi. Ulanishni tekshiring.';return}
-  const g=r.groups;if(!g.some(x=>x.room===room))g.unshift({room,vid:r.all,all:!!r.all,n:0});
-  $('roomList').replaceChildren(...g.map(x=>new Option(x.room,x.room)));
-  const row=(id,name,vid,txt)=>{const b=document.createElement('button');b.type='button';b.dataset.room=id;
-    const im=document.createElement(vid?'img':'i');if(vid){im.src='https://i.ytimg.com/vi/'+vid+'/mqdefault.jpg';im.alt=''}
-    const s=document.createElement('span'),t=document.createElement('b');t.textContent=name;s.append(t,txt);b.append(im,s);return b};
-  $('cineList').replaceChildren(row('*','Hamma guruhlar',r.all,r.all?'Umumiy kino':'Umumiy kino yo\'q'),
-    ...g.map(x=>row(x.room,x.room+(x.room===room?' (shu guruh)':''),x.vid,(x.vid?x.all?'Umumiy kino':'O\'z kinosi':'Kino yo\'q')+(x.n?` · hozir ${x.n} kishi`:''))));markCine()}
-$('cineList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const all=b.dataset.room==='*';
-  $('upAll').checked=all;$('upRoom').disabled=all;if(!all)$('upRoom').value=b.dataset.room;markStatue();markCine();
-  $('vidMsg').textContent=(all?'Hamma guruhlar':`“${b.dataset.room}” guruhi`)+' tanlandi. YouTube havolasini qo\'ying.';$('vidIn').focus()};
-async function cineAdmin(act,vid){
-  const msg=$('vidMsg'),t=adminTarget(msg);if(!t)return;
-  const r=await post('/api/cine',{...t,act,vid},{'x-admin':token||''});
-  if(r.status===401){needLogin();return}
-  if(!r.ok){msg.textContent=r.status===409?'Bu yerda hozir kino yo\'q.':r.status===404?OLD_SRV:'Bajarib bo\'lmadi. Ulanishni tekshiring.';return}
-  if(act==='set')$('vidIn').value='';
-  msg.textContent=(act==='stop'?'Kino olib tashlandi: ':act==='restart'?'Kino boshidan boshlandi: ':'Kino qo\'yildi: ')+targetName(t)+'.'+(t.all?' O\'z kinosi bor guruhlarda o\'ziniki qoladi.':'');
-  loadCines();if(inCine){if(t.room===room){srvOff=r.now-Date.now();applyCine(r.cine)}else schedule(50)}}
-$('tabCine').addEventListener('submit',e=>{e.preventDefault();const id=ytId($('vidIn').value);if(!id){$('vidMsg').textContent='Bu YouTube havolasi emas. Masalan: https://youtu.be/…';return}cineAdmin('set',id)});
-$('vidRe').onclick=()=>cineAdmin('restart');$('vidStop').onclick=()=>cineAdmin('stop');
-$('musDel').onclick=async()=>{if(!music)return;const r=await post('/api/settings',{...(music.all?{all:'1'}:{room}),music:null},{'x-admin':token||''});
-  if(r.status===401)needLogin();else{$('musMsg').textContent=r.ok?'Musiqa olib tashlandi.':'O\'chirib bo\'lmadi.';schedule(50)}};
+function openAdmin(tab,slot){const q=new URLSearchParams();if(room)q.set('room',room);if(slot!=null)q.set('slot',slot);window.open('/admin?'+q+'#'+tab,'pm-admin')}
+$('adminBtn').onclick=()=>openAdmin('guruhlar');
+function setToken(t){token=t;nearK=-2;showCine()}
+function needLogin(){store.set('pm_admin',null);setToken(null);toast('Admin sifatida qaytadan kiring: '+location.host+'/admin',7000)}
+// boshqa oynada /admin ga kirilsa yoki chiqilsa, muzey ham biladi
+addEventListener('storage',e=>{if(e.key==='pm_admin'){setToken(e.newValue);if($('invite').open)$('inviteBtn').click()}});
 
 /* ---------- fasllar: admin tanlaydi, hovli, tepalik, zallar, derazalar va kiyimga ta'sir qiladi ---------- */
 // winter — eski ko'rinish (tun, qor, muz). Qolganlarida kunduz, o't-o'lan, suvli ko'l

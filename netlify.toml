@@ -11,3 +11,9 @@
   for = "/vendor/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# admin sayti: /admin
+[[redirects]]
+  from = "/admin"
+  to = "/admin.html"
+  status = 200

@@ -49,15 +49,29 @@ export function imageExt(b) {
  *   getJSON(key) -> value|null, setJSON(key, value), del(key), list(prefix) -> [keys],
  *   getBin(key) -> {data, type}|null, setBin(key, bytes, type), delBin(key)
  * }
- * opts: { password: () => string|undefined, urls?: (request) => [string] }
+ * opts: { password: () => string|undefined, login?: () => string|undefined, urls?: (request) => [string] }
  */
 export function createMuseum(store, opts) {
   const secret = () => opts.password() || 'pingvin-no-password';
   const sign = (what) => crypto.createHmac('sha256', secret()).update(what).digest('hex');
   const peerKey = (room, id) => sign('peer:' + room + ':' + id).slice(0, 32);
-  const adminToken = () => sign('admin:v1');
+  const adminLogin = () => String(opts.login?.() || 'admin').trim().toLowerCase();
+  const adminToken = () => sign('admin:v2:' + adminLogin());
   const isAdmin = req => !!opts.password() && safeEq(req.headers.get('x-admin') || '', adminToken());
   const okPeer = b => !!roomOf(b.room) && typeof b.id === 'string' && /^[a-f0-9]{16}$/.test(b.id) && safeEq(String(b.key || ''), peerKey(roomOf(b.room), b.id));
+
+  // guruhga ruxsat: gr/<guruh> = { open, owner, name, at }. Yangi guruhga birinchi kirgan odam (owner) yolg'iz
+  // yuradi, qolganlar admin ochgandan keyingina kira oladi. Hamma tekshiruv shu yerda — brauzerga ishonilmaydi.
+  const gateOf = room => store.getJSON('gr/' + room);
+  const mayEnter = (g, uid, req) => !!g?.open || isAdmin(req) || !!g?.owner && okUid(uid) && g.owner === uid;
+  // guruh yopilsa, ichida qolib ketgan mehmonning eski kaliti ham ishlamaydi
+  async function inRoom(b) {
+    if (!okPeer(b)) return false;
+    const room = roomOf(b.room), g = await gateOf(room);
+    if (g?.open) return true;
+    const p = await store.getJSON(`p/${room}/${b.id}`);
+    return !!p && (!!p.ad || !!g?.owner && p.u === g.owner);
+  }
 
   async function loadArts() {
     const a = await store.getJSON('arts');
@@ -68,7 +82,7 @@ export function createMuseum(store, opts) {
   const visible = (list, room) => list.filter(a => !a.room || a.room === room);
   // guruh sozlamalari: haykal va musiqa. '*' — hamma guruhlar uchun
   function setFor(arts, room) {
-    const all = arts.sets?.['*'] || {}, own = arts.sets?.[room] || {};
+    const all = arts.sets?.['*'] || {}, own = room === '*' ? {} : arts.sets?.[room] || {};
     const m = own.music || all.music;
     const song = (x, a) => ({ id: x.id, of: x.of, name: x.name, all: a });
     const juke = [...(own.juke || []).map(x => song(x, false)), ...(all.juke || []).map(x => song(x, true))];
@@ -267,27 +281,35 @@ export function createMuseum(store, opts) {
         const b = await body();
         const room = roomOf(b.room);
         if (!room) return json({ error: 'room' }, 400);
+        const gate = await lock('gr/' + room, async () => {
+          const g = await gateOf(room);
+          if (g || !okUid(b.uid)) return g;
+          const ng = { open: false, owner: b.uid, name: clean(b.name, 24) || 'Mehmon', at: now };
+          await store.setJSON('gr/' + room, ng); return ng;
+        });
+        if (!mayEnter(gate, b.uid, req)) return json({ error: 'closed' }, 403);
         const id = rid();
-        const me = { id, name: clean(b.name, 24) || 'Mehmon', color: okColor(b.color), ch: okChar(b.ch), g: b.g ? 1 : 0, x: coord(b.x, 0), z: coord(b.z, 0), r: 0, w: 0, s: -1, pl: placeOf(b.pl), it: b.it & 15, look: null, t: now };
+        const me = { id, name: clean(b.name, 24) || 'Mehmon', color: okColor(b.color), ch: okChar(b.ch), g: b.g ? 1 : 0, x: coord(b.x, 0), z: coord(b.z, 0), r: 0, w: 0, s: -1, pl: placeOf(b.pl), it: b.it & 15, u: okUid(b.uid) ? b.uid : '', ad: isAdmin(req) ? 1 : 0, look: null, t: now };
         await store.setJSON(`p/${room}/${id}`, me);
         const [peers, chat, arts, { snow }] = await Promise.all([peersExcept(room, id, now), chatSince(room, 0), loadArts(), fxSince(room, now)]);
-        return json({ id, key: peerKey(room, id), peers, chat, arts: visible(arts.list, room), artsV: arts.v, set: setFor(arts, room), snow, now });
+        return json({ id, key: peerKey(room, id), peers, chat, arts: visible(arts.list, room), artsV: arts.v, set: setFor(arts, room), snow, open: !!gate?.open, now });
       }
 
       if (route === 'POST poll') {
         const b = await body();
         if (!okPeer(b)) return json({ error: 'gone' }, 403);
         const room = roomOf(b.room);
-        const old = (await store.getJSON(`p/${room}/${b.id}`)) || {};
+        const [was, gate] = await Promise.all([store.getJSON(`p/${room}/${b.id}`), gateOf(room)]), old = was || {};
+        if (!mayEnter(gate, b.uid, req)) { if (was) await store.del(`p/${room}/${b.id}`); return json({ error: 'closed' }, 403); }
         const me = {
           id: b.id, name: clean(b.name, 24) || old.name || 'Mehmon', color: okColor(b.color || old.color), ch: okChar(b.ch || old.ch), g: b.g ? 1 : 0,
           x: coord(b.x, old.x || 0), z: coord(b.z, old.z || 0),
           r: Number.isFinite(+b.r) ? Math.max(-7, Math.min(7, Math.round(+b.r * 1000) / 1000)) : 0,
-          w: b.w ? 1 : 0, s: seatNo(b.s), pl: placeOf(b.pl), it: b.it & 15, em: int(b.em, 8000), sc: int(b.sc, 9999), wr: int(b.wr, 127), od: orderOf(b.od), br: int(b.br, 100), sd: int(b.sd, 3), on: hexId(b.on), vx: coord(b.vx, 0), vz: coord(b.vz, 0), vc: hexId(b.vc), vm: b.vm ? 1 : 0, u: okUid(b.uid) ? b.uid : '', look: typeof b.look === 'string' ? b.look.slice(0, 32) : null, t: now,
+          w: b.w ? 1 : 0, s: seatNo(b.s), pl: placeOf(b.pl), it: b.it & 15, em: int(b.em, 8000), sc: int(b.sc, 9999), wr: int(b.wr, 127), od: orderOf(b.od), br: int(b.br, 100), sd: int(b.sd, 3), on: hexId(b.on), vx: coord(b.vx, 0), vz: coord(b.vz, 0), vc: hexId(b.vc), vm: b.vm ? 1 : 0, u: okUid(b.uid) ? b.uid : '', ad: isAdmin(req) ? 1 : 0, look: typeof b.look === 'string' ? b.look.slice(0, 32) : null, t: now,
         };
         if (me.pl === 'c') await cineSeen(room, b.id, old.pl !== 'c', now);
         const [, peers, chat, arts, { fx, snow }, cine, rd, game] = await Promise.all([store.setJSON(`p/${room}/${b.id}`, me), peersExcept(room, b.id, now), chatSince(room, b.since), loadArts(), fxSince(room, b.fxSince), me.pl === 'c' ? cineOf(room) : null, loadRoom(room), tableOf(me.s) >= 0 ? store.getJSON(`gm/${room}/${tableOf(me.s)}`) : null]);
-        const out = { peers, chat, fx, snow, artsV: arts.v, now };
+        const out = { peers, chat, fx, snow, open: !!gate?.open, artsV: arts.v, now };
         if (me.pl === 'c') out.cine = cine;
         if (me.vc) out.vox = await voiceFor(room, b.id, b.vt, now);
         if (b.rv !== rd.v) out.rs = roomView(rd, b.uid);
@@ -305,7 +327,7 @@ export function createMuseum(store, opts) {
 
       if (route === 'POST voice') {
         const b = await body();
-        if (!okPeer(b)) return json({ error: 'gone' }, 403);
+        if (!(await inRoom(b))) return json({ error: 'gone' }, 403);
         const room = roomOf(b.room), to = hexId(b.to);
         if (!to || to === b.id || !['o', 'a'].includes(b.k) || !hexId(b.n) || !hexId(b.vc) || typeof b.sdp !== 'string' || !b.sdp.startsWith('v=0') || b.sdp.length > 16000) return json({ error: 'voice' }, 400);
         const [me, q] = await Promise.all([store.getJSON(`p/${room}/${b.id}`), store.getJSON(`p/${room}/${to}`)]);
@@ -316,7 +338,7 @@ export function createMuseum(store, opts) {
 
       if (route === 'POST chat') {
         const b = await body();
-        if (!okPeer(b)) return json({ error: 'gone' }, 403);
+        if (!(await inRoom(b))) return json({ error: 'gone' }, 403);
         const room = roomOf(b.room);
         const text = clean(b.text, 200);
         if (!text) return json({ error: 'empty' }, 400);
@@ -332,18 +354,38 @@ export function createMuseum(store, opts) {
         return json({ ok: true, t: now });
       }
 
-      // admin uchun: qaysi guruhda qaysi kino turibdi
-      if (route === 'GET cines') {
+      // admin sayti uchun: hamma guruhlar, ruxsati, ichidagilar va kinosi
+      if (route === 'GET groups') {
         if (!isAdmin(req)) return json({ error: 'admin' }, 401);
-        const [ck, pk, arts] = await Promise.all([store.list('cine/'), store.list('p/'), loadArts()]);
-        const live = new Set(pk.map(k => k.split('/')[1]));
-        const known = new Set([...ck.map(k => k.slice(5)), ...Object.keys(arts.sets || {}), ...arts.list.map(a => a.room)].filter(roomOf));
-        const rows = await Promise.all([...new Set([...known, ...live])].slice(0, 200).map(async r => {
-          const [c, ps] = await Promise.all([cineOf(r), live.has(r) ? peersExcept(r, '', now) : []]);
-          return { room: r, vid: c.vid, all: !!c.all, n: ps.length };
+        const [gk, ck, pk, rk, arts, allCine] = await Promise.all([store.list('gr/'), store.list('cine/'), store.list('p/'), store.list('rm/'), loadArts(), cineOf('*')]);
+        const gates = new Map(await Promise.all(gk.map(async k => [k.slice(3), await store.getJSON(k)])));
+        const live = new Set(pk.map(k => k.split('/')[1])), films = new Set(ck.map(k => k.slice(5)));
+        const known = new Set([...films, ...rk.map(k => k.slice(3)), ...Object.keys(arts.sets || {}), ...arts.list.map(a => a.room)].filter(roomOf));
+        const wait = r => { const g = gates.get(r); return !!g && !g.open && !!g.owner && !g.off; };
+        const names = [...new Set([...gates.keys(), ...known, ...live])].filter(roomOf).sort((a, b) => wait(b) - wait(a) || (gates.get(b)?.at || 0) - (gates.get(a)?.at || 0));
+        const rows = await Promise.all(names.slice(0, 300).map(async r => {
+          const g = gates.get(r), [c, ps] = await Promise.all([films.has(r) ? cineOf(r) : allCine, live.has(r) ? peersExcept(r, '', now) : []]);
+          return { room: r, open: !!g?.open, wait: wait(r), by: g?.name || '', at: g?.at || 0, who: ps.map(p => p.name), del: !!g && !g.open && !known.has(r), vid: c.vid, all: !!c.all };
         }));
-        const groups = rows.filter(r => r.n || known.has(r.room)).sort((a, b) => b.n - a.n || a.room.localeCompare(b.room));
-        return json({ groups, all: (await cineOf('*')).vid });
+        return json({ groups: rows.filter(r => r.who.length || gates.has(r.room) || known.has(r.room)), all: allCine.vid });
+      }
+
+      // guruhni ochish (do'stlar kira oladi), yopish va ro'yxatdan olib tashlash
+      if (route === 'POST group') {
+        if (!isAdmin(req)) return json({ error: 'admin' }, 401);
+        const b = await body(), room = roomOf(b.room);
+        if (!room) return json({ error: 'room' }, 400);
+        if (!['open', 'close', 'del'].includes(b.act)) return json({ error: 'act' }, 400);
+        return lock('gr/' + room, async () => {
+          const g = (await gateOf(room)) || { owner: '', name: '', at: now };
+          if (b.act === 'del') await store.del('gr/' + room);
+          else await store.setJSON('gr/' + room, { ...g, open: b.act === 'open', off: b.act === 'close' });
+          if (b.act !== 'open') for (const k of await store.list(`p/${room}/`)) {
+            const p = await store.getJSON(k);
+            if (p && !p.ad && (b.act === 'del' || !g.owner || p.u !== g.owner)) { await store.del(k); await dropVoice(room, p.id); }
+          }
+          return json({ ok: true });
+        });
       }
 
       // kinoteatr ekrani: start — video 0-soniyasi to'g'ri keladigan server vaqti, shunda hamma bir joyni ko'radi
@@ -351,7 +393,7 @@ export function createMuseum(store, opts) {
         const b = await body();
         // kino qo'yish, olib tashlash va boshidan boshlash — faqat admin; pauza — guruhdagi har kim
         const adminAct = ['set', 'stop', 'restart'].includes(b.act);
-        if (adminAct ? !isAdmin(req) : !okPeer(b)) return json({ error: adminAct ? 'admin' : 'gone' }, adminAct ? 401 : 403);
+        if (adminAct ? !isAdmin(req) : !(await inRoom(b))) return json({ error: adminAct ? 'admin' : 'gone' }, adminAct ? 401 : 403);
         const room = adminAct && b.all ? '*' : roomOf(b.room);
         if (!room) return json({ error: 'room' }, 400);
         let c = await cineOf(room);
@@ -373,7 +415,7 @@ export function createMuseum(store, opts) {
       // effektlar (masalan, Y tugmasi bilan chiqadigan sharlar) — hamma ko'rishi uchun
       if (route === 'POST fx') {
         const b = await body();
-        if (!okPeer(b)) return json({ error: 'gone' }, 403);
+        if (!(await inRoom(b))) return json({ error: 'gone' }, 403);
         const room = roomOf(b.room);
         if (!['balloons', 'pop', 'snow', 'ball', 'photo', 'fire', 'gold', 'feed', 'push', 'sea'].includes(b.type)) return json({ error: 'type' }, 400);
         const f = ((await store.getJSON('fx/' + room)) || []).filter(e => now - e.t < 120000 || e.type === 'snow');
@@ -389,7 +431,7 @@ export function createMuseum(store, opts) {
       // guruh holatini o'zgartiradigan amallar
       if (route === 'POST act') {
         const b = await body();
-        if (!okPeer(b) || !okUid(b.uid)) return json({ error: 'gone' }, 403);
+        if (!(await inRoom(b)) || !okUid(b.uid)) return json({ error: 'gone' }, 403);
         const room = roomOf(b.room), n = ((await store.getJSON(`p/${room}/${b.id}`)) || {}).name || 'Mehmon';
         const u = b.uid;
         let fn = null;
@@ -428,7 +470,7 @@ export function createMuseum(store, opts) {
 
       if (route === 'POST mafia') {
         const b = await body();
-        if (!okPeer(b) || !okUid(b.uid)) return json({ error: 'gone' }, 403);
+        if (!(await inRoom(b)) || !okUid(b.uid)) return json({ error: 'gone' }, 403);
         const room = roomOf(b.room);
         if (b.act === 'start') { const r = await mfStart(room, b.id, now); return r.err ? json({ error: r.err }, 409) : json({ ok: true, mf: mfView(r.g, b.uid) }); }
         const r = await editMf(room, g => {
@@ -449,7 +491,7 @@ export function createMuseum(store, opts) {
       // kafe stolidagi o'yinlar: xo — X va O, sh — shashka
       if (route === 'POST game') {
         const b = await body();
-        if (!okPeer(b)) return json({ error: 'gone' }, 403);
+        if (!(await inRoom(b))) return json({ error: 'gone' }, 403);
         const room = roomOf(b.room), tb = tableOf(b.s);
         if (tb < 0) return json({ error: 'table' }, 400);
         const key = `gm/${room}/${tb}`;
@@ -482,7 +524,7 @@ export function createMuseum(store, opts) {
       // mehmon chizgan rasm: admin tasdiqlamaguncha faqat admin ro'yxatida turadi
       if (route === 'POST draw') {
         const b = await body();
-        if (!okPeer(b) || !okUid(b.uid)) return json({ error: 'gone' }, 403);
+        if (!(await inRoom(b)) || !okUid(b.uid)) return json({ error: 'gone' }, 403);
         const room = roomOf(b.room), m = /^data:image\/(?:jpeg|png);base64,([A-Za-z0-9+/=]+)$/.exec(b.img || '');
         const buf = m ? new Uint8Array(Buffer.from(m[1], 'base64')) : null, ext = buf && imageExt(buf);
         if (!['png', 'jpg'].includes(ext) || buf.length > 2 * 1024 * 1024) return json({ error: 'Rasm noto\'g\'ri yoki juda katta' }, 400);
@@ -526,7 +568,8 @@ export function createMuseum(store, opts) {
       if (route === 'POST login') {
         if (!opts.password()) return json({ error: 'no_password' }, 503);
         const b = await body();
-        if (!safeEq(String(b.password || ''), opts.password())) return json({ error: 'wrong' }, 401);
+        const okLogin = safeEq(String(b.login || '').trim().toLowerCase(), adminLogin()), okPass = safeEq(String(b.password || ''), opts.password());
+        if (!okLogin || !okPass) { await new Promise(q => setTimeout(q, 700)); return json({ error: 'wrong' }, 401); } // parolni tez-tez terib topish qiyinlashsin
         return json({ token: adminToken() });
       }
 
@@ -569,13 +612,13 @@ export function createMuseum(store, opts) {
         return json({ ok: true });
       }
 
-      // admin oynasi uchun: tanlangan guruhning Yangi yil bezagi
-      if (route === 'GET ny') {
+      // admin sayti uchun: tanlangan guruhning (yoki '*' — hammaning) rasmlari va sozlamalari
+      if (route === 'GET room') {
         if (!isAdmin(req)) return json({ error: 'admin' }, 401);
         const q = url.searchParams.get('room'), key = q === '*' ? '*' : roomOf(q);
         if (!key) return json({ error: 'room' }, 400);
-        const { ny, sea } = setFor(await loadArts(), key);
-        return json({ ny, sea });
+        const arts = await loadArts();
+        return json({ arts: visible(arts.list, key).map(({ source, ...a }) => a), set: setFor(arts, key) });
       }
 
       if (route === 'POST settings') {
