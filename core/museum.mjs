@@ -1,6 +1,8 @@
 // Pingvin muzeyi — umumiy API yadrosi.
 // Bir xil kod kompyuterdagi serverda (server.mjs) ham, Netlify funksiyasida ham ishlaydi.
 // "store" — saqlash joyi: lokalda papka/xotira, Netlify'da Netlify Blobs.
+import http from 'node:http';
+import https from 'node:https';
 import crypto from 'node:crypto';
 
 const MAX_UPLOAD = 6 * 1024 * 1024; // Netlify funksiyasi 6 MB dan katta so'rov qabul qilmaydi
@@ -58,7 +60,7 @@ export function imageExt(b) {
  *   getJSON(key) -> value|null, setJSON(key, value), del(key), list(prefix) -> [keys],
  *   getBin(key) -> {data, type}|null, setBin(key, bytes, type), delBin(key)
  * }
- * opts: { password: () => string|undefined, login?: () => string|undefined, tgApi?: string, urls?: (request) => [string] }
+ * opts: { password: () => string|undefined, login?: () => string|undefined, tgApi?: string, tgIps?: string[], urls?: (request) => [string] }
  */
 export function createMuseum(store, opts) {
   const secret = () => opts.password() || 'pingvin-no-password';
@@ -203,20 +205,31 @@ export function createMuseum(store, opts) {
   }).catch(e => console.error('statistika', e.message));
 
   /* ---------- Telegram: ruxsat so'ralganda adminning botiga xabar ---------- */
+  // api.telegram.org ning asosiy manzili ba'zi hostinglardan ochilmaydi, shuning uchun zaxira manzillari ham sinaladi.
+  // Sertifikat baribir api.telegram.org nomiga tekshiriladi: token begona serverga ketmaydi
+  let tgGood = '';
+  const tgOnce = (ip, token, method, data) => new Promise((done, fail) => {
+    const u = new URL(`${opts.tgApi || 'https://api.telegram.org'}/bot${token}/${method}`), body = JSON.stringify(data || {});
+    const q = (u.protocol === 'http:' ? http : https).request(u, {
+      method: 'POST', agent: false, headers: { 'content-type': 'application/json', 'content-length': Buffer.byteLength(body) },
+      ...(ip ? { lookup: (h, o, cb) => (o.all ? cb(null, [{ address: ip, family: 4 }]) : cb(null, ip, 4)) } : {}),
+    });
+    let sent = false;
+    const stop = why => { clearTimeout(t); q.destroy(); fail(Object.assign(new Error(why), { why, sent })); };
+    let t = setTimeout(stop, 3500, 'ulanmadi'); // ulanishga 3,5 soniya, javobga yana 8 soniya
+    q.on('socket', k => k.once(u.protocol === 'http:' ? 'connect' : 'secureConnect', () => { sent = true; clearTimeout(t); t = setTimeout(stop, 8000, 'javob yo\'q'); q.end(body); }));
+    q.on('error', e => stop(e.code || 'uzildi'));
+    q.on('response', r => { const a = []; r.on('data', x => a.push(x)); r.on('error', e => stop(e.code || 'uzildi')); r.on('end', () => { clearTimeout(t); try { done(JSON.parse(Buffer.concat(a).toString('utf8'))); } catch { stop(`noto'g'ri javob ${r.statusCode}`); } }); });
+  });
   async function tgCall(token, method, data) {
-    for (let i = 0; ; i++) {
-      try {
-        const r = await fetch(`${opts.tgApi || 'https://api.telegram.org'}/bot${token}/${method}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data || {}), signal: AbortSignal.timeout(8000) });
-        return await r.json();
-      } catch (e) {
-        const why = e.cause?.code || e.name; // faqat kod: xato matnida token bo'lishi mumkin
-        console.error('telegram', method, why);
-        // ulanish umuman ochilmagan bo'lsa qayta uriniladi; javob kutib qolgan xabar esa ikki marta ketmasin
-        const again = ['ENOTFOUND', 'EAI_AGAIN', 'ETIMEDOUT', 'ECONNREFUSED', 'ENETUNREACH', 'EHOSTUNREACH', 'UND_ERR_CONNECT_TIMEOUT'].includes(why) || method !== 'sendMessage';
-        if (i >= 2 || !again) return { ok: false, error_code: 0, why };
-        await new Promise(r => setTimeout(r, 400 * (i + 1)));
+    const all = opts.tgApi ? ['', ''] : ['', ...(opts.tgIps || ['149.154.167.220', '149.154.167.99'])], log = [];
+    for (const ip of [...new Set([tgGood, ...all]), ...(opts.tgApi ? [''] : [])]) {
+      try { const r = await tgOnce(ip, token, method, data); tgGood = ip; return r; } catch (e) {
+        log.push(`${ip || 'asosiy'}: ${e.why || 'xato'}`); console.error('telegram', method, log.at(-1)); // token yozilmaydi
+        if (e.sent && method === 'sendMessage') break; // xabar ketgan bo'lishi mumkin: ikki marta yuborilmasin
       }
     }
+    return { ok: false, error_code: 0, why: log.join(', ') };
   }
   const knocked = new Map(); let tgLog = [];
   async function knock(room, text, origin) {
@@ -226,7 +239,8 @@ export function createMuseum(store, opts) {
     const c = await store.getJSON('cfg/tg'); if (!c?.chat) return;
     if (knocked.size > 500) knocked.clear();
     knocked.set(room, now); tgLog.push(now);
-    await tgCall(c.token, 'sendMessage', { chat_id: c.chat, text: `🔔 ${text}\nGuruh: ${room}\n\nRuxsat berish: ${origin}/admin?room=${room}`, disable_web_page_preview: true });
+    // Telegram sekin bo'lsa, mehmon eshik oldida uzoq kutib qolmasin
+    await Promise.race([tgCall(c.token, 'sendMessage', { chat_id: c.chat, text: `🔔 ${text}\nGuruh: ${room}\n\nRuxsat berish: ${origin}/admin?room=${room}`, disable_web_page_preview: true }), new Promise(r => setTimeout(r, 4000))]);
   }
 
   // guruhning doimiy holati: yurakcha va izohlar, natijalar, qorbobo, musiqa avtomati
@@ -544,7 +558,7 @@ export function createMuseum(store, opts) {
         const b = await body(), old = await store.getJSON('cfg/tg');
         const say = (c, text) => tgCall(c.token, 'sendMessage', { chat_id: c.chat, text });
         if (b.act === 'off') { await store.del('cfg/tg'); return json({ ok: true }); }
-        if (b.act === 'test') { const r = old?.chat ? await say(old, 'Sinov xabari: Pingvin muzeyi bilan aloqa bor ✅') : {}; return r.ok ? json({ ok: true }) : json({ error: 'send' }, 502); }
+        if (b.act === 'test') { const r = old?.chat ? await say(old, 'Sinov xabari: Pingvin muzeyi bilan aloqa bor ✅') : {}; return r.ok ? json({ ok: true }) : json({ error: 'send', why: r.why }, 502); }
         const token = String(b.token || '').trim();
         if (!/^\d{5,15}:[\w-]{30,60}$/.test(token)) return json({ error: 'token' }, 400);
         const hello = 'Pingvin muzeyi ulandi ✅ Guruhga ruxsat so\'ralganda shu yerga xabar keladi.';
