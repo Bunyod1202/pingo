@@ -18,7 +18,7 @@
 --panel:light-dark(#ffffff,#1f1115);--line:light-dark(#e7dcdf,#3a2127);--ice:#2f9fdc;--ice2:light-dark(#1d7fb5,#7cc6ee)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html,body{height:100%}
+html,body{height:100%}html{overscroll-behavior:none}
 body{margin:0;background:#1c0609;color:var(--ink);font:14px/1.45 Nunito,system-ui,sans-serif;overflow:hidden}
 button,input{font:inherit}
 button{cursor:pointer;border:0;border-radius:9px;min-height:36px;padding:0 13px;font-weight:800}
@@ -2955,6 +2955,21 @@ const joy={x:0,y:0,on:false,id:null};
   J.addEventListener('pointermove',e=>{if(e.pointerId===joy.id)move(e)});
   for(const ev of['pointerup','pointercancel','lostpointercapture'])J.addEventListener(ev,end)}
 const mobQ=matchMedia('(pointer:coarse),(max-width:760px)');
+/* Telefonda ekran chetidan surish "orqaga" deb tushuniladi va saytdan chiqarib yuborardi.
+   Shuning uchun tarixga zaxira qadamlar qo'yiladi: "orqaga" sahifani emas, shu qadamni yopadi.
+   Chrome foydalanuvchi tegmasdan qo'shilgan qadamni sanamaydi, shu sabab zaxira ekranga tekkanda to'ldiriladi. */
+const BACKS=5;
+function armBack(){if(!room||!mobQ.matches||navigator.userActivation?.isActive===false)return;
+  try{for(let d=history.state?.pm||0;d<BACKS;)history.pushState({pm:++d},'',location.href)}catch(e){}}
+for(const ev of['pointerup','touchend','click'])addEventListener(ev,armBack,true);
+addEventListener('popstate',e=>{if(!room||!mobQ.matches)return;
+  const u=new URL(location.href);if(u.searchParams.get('id')!==room){u.searchParams.set('id',room);history.replaceState(e.state,'',u)} // eski qadamda guruh ID si yo'q bo'lishi mumkin
+  const x=[...document.querySelectorAll('dialog[open] .x[data-close]:not([hidden])')].pop();
+  if(x){x.click();return}
+  if(POPS.some(([,p])=>!$(p).hidden)){closePops();return}
+  toast('Muzeydan chiqish uchun "orqaga" ni ketma-ket bosing.',2500)});
+// iPhone (Safari): chetdan boshlangan surishni brauzerga bermaymiz
+for(const i of['stage','joy','teV','arcC','dCan'])$(i).addEventListener('touchstart',e=>{const x=e.changedTouches[0].clientX;if(e.cancelable&&(x<32||x>innerWidth-32))e.preventDefault()},{passive:false});
 let vox=null,voxWait=false; // ovozli suhbat holati
 const TRAY=['wearBtn','fireBtn','cineBtn','yardBtn','cafeBtn','hallBtn','sledBtn','photoBtn','voxBtn','micBtn','emoBtn','balloonBtn','popBtn','snowBtn','musBtn','charBtn','adminBtn','helpBtn','fullBtn'].map(i=>[$(i),$(i).parentNode]);
 function setMob(){const m=mobQ.matches;document.body.classList.toggle('mob',m);closePops();
@@ -3055,7 +3070,7 @@ function enterRoom(id){
   $('log').textContent='';helloOnce=false;unread=0;$('unread').hidden=true;
   if($('view').open)$('view').close();
   room=id;store.set('pm_room',id);arts=[];artsV=-1;me.sc=0;buildArts();resetRoom();setSnow(false);snowHold=0;setMusic(null);cine={vid:null,t:0};syncVideo();showCine();
-  const u=new URL(location.href);u.searchParams.set('id',id);history.replaceState(null,'',u);
+  const u=new URL(location.href);u.searchParams.set('id',id);history.replaceState(history.state,'',u);armBack();
   $('roomTag').textContent='ID: '+id;$('roomTag').hidden=false;$('roomName').textContent=' · '+id;$('inviteId').textContent=id}
 async function join(){
   const n=++joinN;if(!$('conn').textContent)$('conn').textContent='Guruhga ulanmoqda…';

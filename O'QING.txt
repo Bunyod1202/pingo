@@ -126,6 +126,8 @@ I) YANGI ZALLAR
 J) TELEFONDA
    Joystik bilan yuriladi, ekranni surib atrofga qaraladi. Boshqa hamma
    tugmalar o'ng pastdagi menyuda, suhbat uning tepasidagi tugmada.
+   Ekran chetidan surilsa yoki "orqaga" bosilsa, muzeydan chiqib ketmaydi.
+   Chiqish uchun "orqaga" ketma-ket bosiladi yoki sahifa yopiladi.
 
 PERSONAJLAR VA TEZLIK
    - Kirishda "O'g'il bola" yoki "Qiz bola" tanlanadi. O'g'il bolada kepka va
