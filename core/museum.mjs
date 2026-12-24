@@ -22,6 +22,15 @@ const seatNo = v => (Number.isInteger(v) && v >= 0 && v < 200 ? v : -1); // o'ri
 // guruh ID si: har bir guruhning mehmonlari, suhbati va effektlari alohida saqlanadi
 export const roomOf = v => { const s = String(v ?? '').trim().toLowerCase(); return /^[a-z0-9-]{3,20}$/.test(s) ? s : null; };
 const placeOf = v => (['c', 'h', 'k', 'f', 'l', 'g', 'a', 'o', 's'].includes(v) ? v : 'm'); // m — muzey, c — kinoteatr, h — hovli, k — kafe, f — foye, l — kutubxona, g — Game zone, a — akvarium, o — kulgi xonasi, s — chana tepaligi
+const DOORS = ['c', 'h', 's', 'k', 'f', 'l', 'g', 'a', 'o']; // admin bloklashi mumkin bo'lgan xonalar (muzeyning o'zi doim ochiq)
+// hovli yopiq bo'lsa tepalikka, foye yopiq bo'lsa undagi zallarga ham yo'l yo'q
+const isShut = (shut, p) => shut.includes(p) || p === 's' && shut.includes('h') || ['l', 'g', 'a', 'o'].includes(p) && shut.includes('f');
+// jadval va statistika Toshkent vaqti bilan yuradi (UTC+5, yozgi vaqt yo'q)
+const TZ = 5 * 3600000, dayOf = t => new Date(t + TZ).toISOString().slice(0, 10);
+const HHMM = /^([01]\d|2[0-3]):[0-5]\d$/, mins = s => +s.slice(0, 2) * 60 + +s.slice(3);
+const offHours = (h, now) => { if (!h) return false; const t = Math.floor((now + TZ) / 60000) % 1440, a = mins(h[0]), b = mins(h[1]); return a < b ? t < a || t >= b : t < a && t >= b; }; // 22:00–02:00 ham bo'ladi
+const shutNow = (set, now) => DOORS.filter(p => set.shut.includes(p) || offHours(set.hours[p], now));
+const KICK_MS = 300000; // chiqarilgan odam shuncha vaqt qayta kira olmaydi
 const orderOf = v => (typeof v === 'string' && /^\d{13}:\d{1,2}(,\d{1,2}){0,3}$/.test(v) ? v : ''); // kafe buyurtmasi: vaqt:taom raqamlari
 const hexId = v => (typeof v === 'string' && /^[a-f0-9]{16}$/.test(v) ? v : '');
 const ARCADE = ['ilon', 'sakra', 'gisht', 'ikki']; // Game zone avtomatlari
@@ -49,7 +58,7 @@ export function imageExt(b) {
  *   getJSON(key) -> value|null, setJSON(key, value), del(key), list(prefix) -> [keys],
  *   getBin(key) -> {data, type}|null, setBin(key, bytes, type), delBin(key)
  * }
- * opts: { password: () => string|undefined, login?: () => string|undefined, urls?: (request) => [string] }
+ * opts: { password: () => string|undefined, login?: () => string|undefined, tgApi?: string, urls?: (request) => [string] }
  */
 export function createMuseum(store, opts) {
   const secret = () => opts.password() || 'pingvin-no-password';
@@ -60,17 +69,35 @@ export function createMuseum(store, opts) {
   const isAdmin = req => !!opts.password() && safeEq(req.headers.get('x-admin') || '', adminToken());
   const okPeer = b => !!roomOf(b.room) && typeof b.id === 'string' && /^[a-f0-9]{16}$/.test(b.id) && safeEq(String(b.key || ''), peerKey(roomOf(b.room), b.id));
 
-  // guruhga ruxsat: gr/<guruh> = { open, owner, name, at }. Yangi guruhga birinchi kirgan odam (owner) yolg'iz
+  // guruhga ruxsat: gr/<guruh> = { open, block, owner, name, at, ban, mute }. Yangi guruhga birinchi kirgan odam (owner) yolg'iz
   // yuradi, qolganlar admin ochgandan keyingina kira oladi. Hamma tekshiruv shu yerda — brauzerga ishonilmaydi.
   const gateOf = room => store.getJSON('gr/' + room);
-  const mayEnter = (g, uid, req) => !!g?.open || isAdmin(req) || !!g?.owner && okUid(uid) && g.owner === uid;
+  // odam admin saytida pid bilan yuritiladi: uid ning o'zi hech qayerga chiqmaydi (u birinchi kirgan odamning "kaliti")
+  const pidOf = uid => (okUid(uid) ? sign('u:' + uid).slice(0, 16) : '');
+  const live = x => (x && (!x.till || x.till > Date.now()) ? x : null); // till: 0 — muddatsiz
+  // guruhda chiqarilganlar bo'lsa, o'zini tanitmagan brauzer ham kiritilmaydi
+  const banOf = (g, uid) => { const b = g?.ban; if (!b || !Object.values(b).some(live)) return null; return okUid(uid) ? live(b[pidOf(uid)]) : { till: 0 }; };
+  const muteOf = (g, uid) => live(g?.mute?.[pidOf(uid)]);
+  const mayEnter = (g, uid, req) => isAdmin(req) || !g?.block && !banOf(g, uid) && (!!g?.open || !!g?.owner && okUid(uid) && g.owner === uid);
+  const shut = (g, uid) => { const ban = !g?.block && banOf(g, uid); return json(ban ? { error: 'banned', till: ban.till } : { error: g?.block ? 'blocked' : 'closed' }, 403); }; // bloklangan guruhga birinchi kirgan odam ham kira olmaydi
   // guruh yopilsa, ichida qolib ketgan mehmonning eski kaliti ham ishlamaydi
   async function inRoom(b) {
     if (!okPeer(b)) return false;
     const room = roomOf(b.room), g = await gateOf(room);
-    if (g?.open) return true;
+    if (g?.open && !g.block && !g.ban) return true;
     const p = await store.getJSON(`p/${room}/${b.id}`);
-    return !!p && (!!p.ad || !!g?.owner && p.u === g.owner);
+    return !!p && (!!p.ad || !g?.block && !banOf(g, p.u) && (!!g?.open || !!g?.owner && p.u === g.owner));
+  }
+
+  // guruhni butunlay o'chirish: ruxsati, rasmlari, chizmalari, musiqasi, kinosi, suhbati va natijalari
+  async function dropRoom(room) {
+    for (const k of ['gr/', 'rm/', 'cine/', 'cs/', 'fx/', 'chat/', 'mf/', 'st/']) await store.del(k + room);
+    for (const k of ['p/', 'v/', 'gm/']) for (const x of await store.list(`${k}${room}/`)) await store.del(x);
+    for (const x of (await store.getJSON('dr/' + room)) || []) await store.delBin('img/' + x.file).catch(() => {});
+    await store.del('dr/' + room);
+    for (const a of await removeArt(a => a.room === room)) if (opts.onDelete) await opts.onDelete(a);
+    const arts = await loadArts(), s = arts.sets?.[room];
+    if (s) { delete arts.sets[room]; await saveArts(arts); await dropMusic(s.music); for (const m of s.juke || []) await dropMusic(m); }
   }
 
   async function loadArts() {
@@ -86,7 +113,7 @@ export function createMuseum(store, opts) {
     const m = own.music || all.music;
     const song = (x, a) => ({ id: x.id, of: x.of, name: x.name, all: a });
     const juke = [...(own.juke || []).map(x => song(x, false)), ...(all.juke || []).map(x => song(x, true))];
-    return { juke, ny: own.ny || all.ny || NY, sea: own.sea || all.sea || 'winter', statue: own.statue || all.statue || 'penguin', music: m ? { ...m, all: !own.music } : null };
+    return { juke, shut: own.shut || all.shut || [], hours: own.hours || all.hours || {}, bday: live(own.bday) || live(all.bday), ny: own.ny || all.ny || NY, sea: own.sea || all.sea || 'winter', statue: own.statue || all.statue || 'penguin', music: m ? { ...m, all: !own.music } : null };
   }
   async function dropMusic(m) { if (m) for (let i = 0; i < m.of; i++) await store.delBin(`img/${m.id}.${i}.mp3`).catch(() => {}); }
   function freeSlot(list, want, room) {
@@ -164,7 +191,33 @@ export function createMuseum(store, opts) {
   }
   async function chatSince(room, since) {
     const c = (await store.getJSON('chat/' + room)) || [];
-    return c.filter(m => m.t > (+since || 0));
+    return c.filter(m => m.t > (+since || 0)).map(({ p, ...m }) => m); // p — yozgan odam, faqat adminga
+  }
+
+  // statistika: st/<guruh> = { d: { kun: { u: [odamlar], p: { xona: nechta kirish } } } }, 31 kun saqlanadi
+  const count = (room, fn) => lock('st/' + room, async () => {
+    const s = (await store.getJSON('st/' + room)) || { d: {} }, k = dayOf(Date.now()), d = (s.d[k] ||= { u: [], p: {} });
+    if (fn(d) === false) return;
+    for (const x of Object.keys(s.d).sort().slice(0, -31)) delete s.d[x];
+    await store.setJSON('st/' + room, s);
+  }).catch(e => console.error('statistika', e.message));
+
+  /* ---------- Telegram: ruxsat so'ralganda adminning botiga xabar ---------- */
+  async function tgCall(token, method, data) {
+    try {
+      const r = await fetch(`${opts.tgApi || 'https://api.telegram.org'}/bot${token}/${method}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data || {}), signal: AbortSignal.timeout(6000) });
+      return await r.json();
+    } catch { return { ok: false, error_code: 0 }; } // xato matnida token bo'lishi mumkin — yozib qo'yilmaydi
+  }
+  const knocked = new Map(); let tgLog = [];
+  async function knock(room, text, origin) {
+    const now = Date.now();
+    tgLog = tgLog.filter(t => now - t < 3600000);
+    if (tgLog.length >= 30 || now - (knocked.get(room) || 0) < 600000) return; // telefonni xabarga ko'mib tashlamasin
+    const c = await store.getJSON('cfg/tg'); if (!c?.chat) return;
+    if (knocked.size > 500) knocked.clear();
+    knocked.set(room, now); tgLog.push(now);
+    await tgCall(c.token, 'sendMessage', { chat_id: c.chat, text: `🔔 ${text}\nGuruh: ${room}\n\nRuxsat berish: ${origin}/admin?room=${room}`, disable_web_page_preview: true });
   }
 
   // guruhning doimiy holati: yurakcha va izohlar, natijalar, qorbobo, musiqa avtomati
@@ -281,35 +334,45 @@ export function createMuseum(store, opts) {
         const b = await body();
         const room = roomOf(b.room);
         if (!room) return json({ error: 'room' }, 400);
+        let fresh = false;
         const gate = await lock('gr/' + room, async () => {
           const g = await gateOf(room);
-          if (g || !okUid(b.uid)) return g;
+          if (g || !okUid(b.uid) || b.wait) return g; // b.wait — ochilishini kutayotgan odam o'chirilgan guruhni qayta yaratmasin
           const ng = { open: false, owner: b.uid, name: clean(b.name, 24) || 'Mehmon', at: now };
-          await store.setJSON('gr/' + room, ng); return ng;
+          await store.setJSON('gr/' + room, ng); fresh = true; return ng;
         });
-        if (!mayEnter(gate, b.uid, req)) return json({ error: 'closed' }, 403);
+        if (!gate && b.wait) return json({ error: 'deleted' }, 403);
+        const who = clean(b.name, 24) || 'Mehmon';
+        if (!mayEnter(gate, b.uid, req)) {
+          if (!b.wait && !gate?.block && !banOf(gate, b.uid)) await knock(room, `${who} yopiq guruhga kirmoqchi`, url.origin);
+          return shut(gate, b.uid);
+        }
+        if (fresh && !isAdmin(req)) await knock(room, `${who} yangi guruh ochdi va ruxsat so'rayapti`, url.origin);
         const id = rid();
         const me = { id, name: clean(b.name, 24) || 'Mehmon', color: okColor(b.color), ch: okChar(b.ch), g: b.g ? 1 : 0, x: coord(b.x, 0), z: coord(b.z, 0), r: 0, w: 0, s: -1, pl: placeOf(b.pl), it: b.it & 15, u: okUid(b.uid) ? b.uid : '', ad: isAdmin(req) ? 1 : 0, look: null, t: now };
         await store.setJSON(`p/${room}/${id}`, me);
-        const [peers, chat, arts, { snow }] = await Promise.all([peersExcept(room, id, now), chatSince(room, 0), loadArts(), fxSince(room, now)]);
-        return json({ id, key: peerKey(room, id), peers, chat, arts: visible(arts.list, room), artsV: arts.v, set: setFor(arts, room), snow, open: !!gate?.open, now });
+        const [peers, chat, arts, { snow }] = await Promise.all([peersExcept(room, id, now), chatSince(room, 0), loadArts(), fxSince(room, now), okUid(b.uid) ? count(room, d => { const u = pidOf(b.uid).slice(0, 8); if (d.u.includes(u) || d.u.length >= 2000) return false; d.u.push(u); }) : null]);
+        const set = setFor(arts, room);
+        return json({ id, key: peerKey(room, id), peers, chat, arts: visible(arts.list, room), artsV: arts.v, set, shut: shutNow(set, now), snow, open: !!gate?.open, now });
       }
 
       if (route === 'POST poll') {
         const b = await body();
         if (!okPeer(b)) return json({ error: 'gone' }, 403);
         const room = roomOf(b.room);
-        const [was, gate] = await Promise.all([store.getJSON(`p/${room}/${b.id}`), gateOf(room)]), old = was || {};
-        if (!mayEnter(gate, b.uid, req)) { if (was) await store.del(`p/${room}/${b.id}`); return json({ error: 'closed' }, 403); }
+        const [was, gate, arts] = await Promise.all([store.getJSON(`p/${room}/${b.id}`), gateOf(room), loadArts()]), old = was || {};
+        if (!mayEnter(gate, b.uid, req)) { if (was) await store.del(`p/${room}/${b.id}`); return gate ? shut(gate, b.uid) : json({ error: 'deleted' }, 403); }
         const me = {
           id: b.id, name: clean(b.name, 24) || old.name || 'Mehmon', color: okColor(b.color || old.color), ch: okChar(b.ch || old.ch), g: b.g ? 1 : 0,
           x: coord(b.x, old.x || 0), z: coord(b.z, old.z || 0),
           r: Number.isFinite(+b.r) ? Math.max(-7, Math.min(7, Math.round(+b.r * 1000) / 1000)) : 0,
           w: b.w ? 1 : 0, s: seatNo(b.s), pl: placeOf(b.pl), it: b.it & 15, em: int(b.em, 8000), sc: int(b.sc, 9999), wr: int(b.wr, 127), od: orderOf(b.od), br: int(b.br, 100), sd: int(b.sd, 3), on: hexId(b.on), vx: coord(b.vx, 0), vz: coord(b.vz, 0), vc: hexId(b.vc), vm: b.vm ? 1 : 0, u: okUid(b.uid) ? b.uid : '', ad: isAdmin(req) ? 1 : 0, look: typeof b.look === 'string' ? b.look.slice(0, 32) : null, t: now,
         };
+        const closed = shutNow(setFor(arts, room), now);
+        if (isShut(closed, me.pl)) me.pl = 'm'; // bloklangan xonadagi kino, o'yin va boshqalar berilmaydi
         if (me.pl === 'c') await cineSeen(room, b.id, old.pl !== 'c', now);
-        const [, peers, chat, arts, { fx, snow }, cine, rd, game] = await Promise.all([store.setJSON(`p/${room}/${b.id}`, me), peersExcept(room, b.id, now), chatSince(room, b.since), loadArts(), fxSince(room, b.fxSince), me.pl === 'c' ? cineOf(room) : null, loadRoom(room), tableOf(me.s) >= 0 ? store.getJSON(`gm/${room}/${tableOf(me.s)}`) : null]);
-        const out = { peers, chat, fx, snow, open: !!gate?.open, artsV: arts.v, now };
+        const [, peers, chat, { fx, snow }, cine, rd, game] = await Promise.all([store.setJSON(`p/${room}/${b.id}`, me), peersExcept(room, b.id, now), chatSince(room, b.since), fxSince(room, b.fxSince), me.pl === 'c' ? cineOf(room) : null, loadRoom(room), tableOf(me.s) >= 0 ? store.getJSON(`gm/${room}/${tableOf(me.s)}`) : null, was && was.pl !== me.pl && me.pl !== 'm' ? count(room, d => { d.p[me.pl] = (d.p[me.pl] || 0) + 1; }) : null]);
+        const out = { peers, chat, fx, snow, shut: closed, open: !!gate?.open, artsV: arts.v, now };
         if (me.pl === 'c') out.cine = cine;
         if (me.vc) out.vox = await voiceFor(room, b.id, b.vt, now);
         if (b.rv !== rd.v) out.rs = roomView(rd, b.uid);
@@ -342,16 +405,21 @@ export function createMuseum(store, opts) {
         const room = roomOf(b.room);
         const text = clean(b.text, 200);
         if (!text) return json({ error: 'empty' }, 400);
-        const p = (await store.getJSON(`p/${room}/${b.id}`)) || {};
+        const [p, gate] = await Promise.all([store.getJSON(`p/${room}/${b.id}`), gateOf(room)]);
+        if (!p) return json({ error: 'gone' }, 403);
+        const mute = !p.ad && muteOf(gate, p.u);
+        if (mute) return json({ error: 'muted', till: mute.till }, 403);
         if (p.pl === 'g') { // mafiyada: tunda hamma uxlaydi, o'yindan chiqqanlar gapirmaydi
           const g = await store.getJSON('mf/' + room), q = mfOn(g) && g.P.find(x => x.u === p.u);
           if (q && (!q.a || g.ph === 'night')) return json({ error: 'mafiya' }, 409);
         }
-        const m = { id: b.id, name: p.name || 'Mehmon', color: p.color || '#2f9fdc', text, t: now };
-        const c = (await store.getJSON('chat/' + room)) || [];
-        c.push(m); while (c.length > 60) c.shift();
-        await store.setJSON('chat/' + room, c);
-        return json({ ok: true, t: now });
+        const m = { i: rid(4), id: b.id, name: p.name || 'Mehmon', color: p.color || '#2f9fdc', text, t: now, p: pidOf(p.u) };
+        await lock('chat/' + room, async () => {
+          const c = (await store.getJSON('chat/' + room)) || [];
+          c.push(m); while (c.length > 60) c.shift();
+          await store.setJSON('chat/' + room, c);
+        });
+        return json({ ok: true, t: now, i: m.i });
       }
 
       // admin sayti uchun: hamma guruhlar, ruxsati, ichidagilar va kinosi
@@ -361,31 +429,124 @@ export function createMuseum(store, opts) {
         const gates = new Map(await Promise.all(gk.map(async k => [k.slice(3), await store.getJSON(k)])));
         const live = new Set(pk.map(k => k.split('/')[1])), films = new Set(ck.map(k => k.slice(5)));
         const known = new Set([...films, ...rk.map(k => k.slice(3)), ...Object.keys(arts.sets || {}), ...arts.list.map(a => a.room)].filter(roomOf));
-        const wait = r => { const g = gates.get(r); return !!g && !g.open && !!g.owner && !g.off; };
+        const wait = r => { const g = gates.get(r); return !!g && !g.open && !!g.owner && !g.off && !g.block; };
         const names = [...new Set([...gates.keys(), ...known, ...live])].filter(roomOf).sort((a, b) => wait(b) - wait(a) || (gates.get(b)?.at || 0) - (gates.get(a)?.at || 0));
         const rows = await Promise.all(names.slice(0, 300).map(async r => {
           const g = gates.get(r), [c, ps] = await Promise.all([films.has(r) ? cineOf(r) : allCine, live.has(r) ? peersExcept(r, '', now) : []]);
-          return { room: r, open: !!g?.open, wait: wait(r), by: g?.name || '', at: g?.at || 0, who: ps.map(p => p.name), del: !!g && !g.open && !known.has(r), vid: c.vid, all: !!c.all };
+          return { room: r, open: !!g?.open, block: !!g?.block, wait: wait(r), by: g?.name || '', at: g?.at || 0, who: ps.map(p => p.name), vid: c.vid, all: !!c.all };
         }));
         return json({ groups: rows.filter(r => r.who.length || gates.has(r.room) || known.has(r.room)), all: allCine.vid });
       }
 
-      // guruhni ochish (do'stlar kira oladi), yopish va ro'yxatdan olib tashlash
+      // guruhni ochish (do'stlar kira oladi), yopish, bloklash (hech kim kira olmaydi) va butunlay o'chirish
       if (route === 'POST group') {
         if (!isAdmin(req)) return json({ error: 'admin' }, 401);
         const b = await body(), room = roomOf(b.room);
         if (!room) return json({ error: 'room' }, 400);
-        if (!['open', 'close', 'del'].includes(b.act)) return json({ error: 'act' }, 400);
+        if (!['open', 'close', 'block', 'unblock', 'del'].includes(b.act)) return json({ error: 'act' }, 400);
         return lock('gr/' + room, async () => {
           const g = (await gateOf(room)) || { owner: '', name: '', at: now };
-          if (b.act === 'del') await store.del('gr/' + room);
-          else await store.setJSON('gr/' + room, { ...g, open: b.act === 'open', off: b.act === 'close' });
-          if (b.act !== 'open') for (const k of await store.list(`p/${room}/`)) {
+          if (b.act === 'del') { await dropRoom(room); return json({ ok: true }); }
+          if (b.act === 'block' || b.act === 'unblock') g.block = b.act === 'block'; // ochiq-yopiqligi eslab qolinadi
+          else { g.open = b.act === 'open'; g.off = !g.open; if (g.open) g.block = false; }
+          await store.setJSON('gr/' + room, g);
+          if (b.act === 'close' || b.act === 'block') for (const k of await store.list(`p/${room}/`)) {
             const p = await store.getJSON(k);
-            if (p && !p.ad && (b.act === 'del' || !g.owner || p.u !== g.owner)) { await store.del(k); await dropVoice(room, p.id); }
+            if (p && !p.ad && (g.block || !g.owner || p.u !== g.owner)) { await store.del(k); await dropVoice(room, p.id); }
           }
           return json({ ok: true });
         });
+      }
+
+      // bitta guruhning odamlari: hozir ichidagilar, chiqarilganlar va yozishi taqiqlanganlar
+      if (route === 'GET people') {
+        if (!isAdmin(req)) return json({ error: 'admin' }, 401);
+        const room = roomOf(url.searchParams.get('room'));
+        if (!room) return json({ error: 'room' }, 400);
+        const [g, ps] = await Promise.all([gateOf(room), Promise.all((await store.list(`p/${room}/`)).map(k => store.getJSON(k).catch(() => null)))]);
+        const list = o => Object.entries(o || {}).filter(([, x]) => live(x)).map(([pid, x]) => ({ pid, name: x.name, till: x.till }));
+        return json({ in: ps.filter(p => p && now - p.t < FRESH_MS).map(p => ({ pid: pidOf(p.u), name: p.name, pl: placeOf(p.pl), ad: !!p.ad, first: !!g?.owner && p.u === g.owner })), ban: list(g?.ban), mute: list(g?.mute) });
+      }
+      // kick — 5 daqiqaga chiqarish, ban — butunlay, mute — yozishni vaqtincha taqiqlash
+      if (route === 'POST person') {
+        if (!isAdmin(req)) return json({ error: 'admin' }, 401);
+        const b = await body(), room = roomOf(b.room), pid = hexId(b.pid);
+        if (!room || !pid) return json({ error: 'person' }, 400);
+        if (!['kick', 'ban', 'unban', 'mute', 'unmute'].includes(b.act) || b.act === 'mute' && ![10, 60, 1440].includes(b.min)) return json({ error: 'act' }, 400);
+        return lock('gr/' + room, async () => {
+          const g = await gateOf(room); if (!g) return json({ error: 'not_found' }, 404);
+          const k = b.act.includes('mute') ? 'mute' : 'ban', o = Object.fromEntries(Object.entries(g[k] || {}).filter(([, x]) => live(x)));
+          if (b.act.startsWith('un')) delete o[pid];
+          else o[pid] = { name: clean(b.name, 24) || 'Mehmon', till: b.act === 'ban' ? 0 : now + (b.act === 'kick' ? KICK_MS : b.min * 60000) };
+          if (Object.keys(o).length) g[k] = o; else delete g[k];
+          await store.setJSON('gr/' + room, g);
+          if (b.act === 'kick' || b.act === 'ban') for (const x of await store.list(`p/${room}/`)) {
+            const p = await store.getJSON(x);
+            if (p && !p.ad && pidOf(p.u) === pid) { await store.del(x); await dropVoice(room, p.id); }
+          }
+          return json({ ok: true });
+        });
+      }
+
+      // suhbatni ko'rish va xabarni o'chirish
+      if (route === 'GET chat') {
+        if (!isAdmin(req)) return json({ error: 'admin' }, 401);
+        const room = roomOf(url.searchParams.get('room'));
+        if (!room) return json({ error: 'room' }, 400);
+        return json({ list: ((await store.getJSON('chat/' + room)) || []).map(m => ({ i: m.i || String(m.t), t: m.t, name: m.name, text: m.text, pid: m.p || '' })) });
+      }
+      if (route === 'POST unchat') {
+        if (!isAdmin(req)) return json({ error: 'admin' }, 401);
+        const b = await body(), room = roomOf(b.room);
+        if (!room) return json({ error: 'room' }, 400);
+        const ok = await lock('chat/' + room, async () => {
+          const c = (await store.getJSON('chat/' + room)) || [], rest = c.filter(m => (m.i || String(m.t)) !== b.i);
+          if (rest.length === c.length) return false;
+          await store.setJSON('chat/' + room, rest); return true;
+        });
+        if (!ok) return json({ error: 'not_found' }, 404);
+        // ekranida turganlarda ham yo'qolsin
+        const f = ((await store.getJSON('fx/' + room)) || []).filter(e => now - e.t < 120000 || e.type === 'snow');
+        f.push({ id: '', type: 'unchat', i: b.i, t: now }); await store.setJSON('fx/' + room, f);
+        return json({ ok: true });
+      }
+
+      if (route === 'GET stats') {
+        if (!isAdmin(req)) return json({ error: 'admin' }, 401);
+        const q = url.searchParams.get('room'), one = q ? roomOf(q) : null, n = url.searchParams.get('days') === '30' ? 30 : 7;
+        if (q && !one) return json({ error: 'room' }, 400);
+        const days = Array.from({ length: n }, (_, i) => dayOf(now - (n - 1 - i) * 86400000)), per = days.map(() => new Set()), all = new Set(), places = {}, groups = [];
+        await Promise.all((one ? ['st/' + one] : await store.list('st/')).map(async k => {
+          const s = await store.getJSON(k), mine = new Set(); if (!s) return;
+          let ent = 0;
+          days.forEach((d, i) => { const x = s.d[d]; if (!x) return; for (const u of x.u) { per[i].add(u); all.add(u); mine.add(u); } for (const [p, c] of Object.entries(x.p)) { places[p] = (places[p] || 0) + c; ent += c; } });
+          if (mine.size || ent) groups.push({ room: k.slice(3), n: mine.size, ent });
+        }));
+        return json({ days: days.map((d, i) => ({ d, n: per[i].size })), people: all.size, places, groups: groups.sort((a, b) => b.n - a.n || b.ent - a.ent) });
+      }
+
+      // Telegram botini ulash. Token faqat serverda turadi, saytga qaytarilmaydi
+      if (route === 'GET tg') {
+        if (!isAdmin(req)) return json({ error: 'admin' }, 401);
+        const c = await store.getJSON('cfg/tg'); return json({ on: !!c?.chat, bot: c?.bot || '', name: c?.name || '' });
+      }
+      if (route === 'POST tg') {
+        if (!isAdmin(req)) return json({ error: 'admin' }, 401);
+        const b = await body(), old = await store.getJSON('cfg/tg');
+        const say = (c, text) => tgCall(c.token, 'sendMessage', { chat_id: c.chat, text });
+        if (b.act === 'off') { await store.del('cfg/tg'); return json({ ok: true }); }
+        if (b.act === 'test') { const r = old?.chat ? await say(old, 'Sinov xabari: Pingvin muzeyi bilan aloqa bor ✅') : {}; return r.ok ? json({ ok: true }) : json({ error: 'send' }, 502); }
+        const token = String(b.token || '').trim();
+        if (!/^\d{5,15}:[\w-]{30,60}$/.test(token)) return json({ error: 'token' }, 400);
+        if (!/^\d{6}$/.test(b.code || '')) return json({ error: 'code' }, 400);
+        const bot = await tgCall(token, 'getMe'); if (!bot.ok) return json({ error: bot.error_code ? 'token' : 'net' }, 400);
+        const up = await tgCall(token, 'getUpdates', { allowed_updates: ['message'] }); if (!up.ok) return json({ error: up.error_code === 409 ? 'busy' : 'net' }, 400);
+        // chat ID ni kod bo'yicha topamiz: botga boshqa odam yozgan bo'lsa ham adashmaydi
+        const m = up.result.map(x => x.message).filter(x => x?.chat?.type === 'private' && String(x.text || '').trim() === b.code).pop();
+        if (!m) return json({ error: 'code', bot: bot.result.username }, 404);
+        const c = { token, chat: m.chat.id, bot: bot.result.username, name: clean([m.chat.first_name, m.chat.last_name].filter(Boolean).join(' '), 60) };
+        if (!(await say(c, 'Pingvin muzeyi ulandi ✅ Guruhga ruxsat so\'ralganda shu yerga xabar keladi.')).ok) return json({ error: 'send' }, 502);
+        await store.setJSON('cfg/tg', c); return json({ ok: true, bot: c.bot, name: c.name });
       }
 
       // kinoteatr ekrani: start — video 0-soniyasi to'g'ri keladigan server vaqti, shunda hamma bir joyni ko'radi
@@ -417,7 +578,7 @@ export function createMuseum(store, opts) {
         const b = await body();
         if (!(await inRoom(b))) return json({ error: 'gone' }, 403);
         const room = roomOf(b.room);
-        if (!['balloons', 'pop', 'snow', 'ball', 'photo', 'fire', 'gold', 'feed', 'push', 'sea'].includes(b.type)) return json({ error: 'type' }, 400);
+        if (!['balloons', 'pop', 'snow', 'ball', 'photo', 'fire', 'gold', 'feed', 'push', 'sea', 'bday'].includes(b.type)) return json({ error: 'type' }, 400);
         const f = ((await store.getJSON('fx/' + room)) || []).filter(e => now - e.t < 120000 || e.type === 'snow');
         if (f.some(e => e.id === b.id && e.type === b.type && now - e.t < (b.type === 'ball' ? 500 : 1000))) return json({ error: 'too_fast' }, 429);
         const e = { id: b.id, type: b.type, pl: placeOf(b.pl), x: coord(b.x, 0), z: coord(b.z, 0), seed: (+b.seed >>> 0) || 1, t: now };
@@ -439,7 +600,8 @@ export function createMuseum(store, opts) {
           if (b.act === 'uncomment' && !isAdmin(req)) return json({ error: 'admin' }, 401);
           const list = visible((await loadArts()).list, room);
           if (!list.some(a => a.id === b.art)) return json({ error: 'not_found' }, 404);
-          const x = clean(b.text, 140);
+          const x = clean(b.text, 140), mute = b.act === 'comment' && !isAdmin(req) && muteOf(await gateOf(room), u);
+          if (mute) return json({ error: 'muted', till: mute.till }, 403);
           if (b.act === 'comment' && !x) return json({ error: 'empty' }, 400);
           fn = d => {
             const f = ((d.fb ||= {})[b.art] ||= {}); f.l ||= []; f.c ||= [];
@@ -618,7 +780,8 @@ export function createMuseum(store, opts) {
         const q = url.searchParams.get('room'), key = q === '*' ? '*' : roomOf(q);
         if (!key) return json({ error: 'room' }, 400);
         const arts = await loadArts();
-        return json({ arts: visible(arts.list, key).map(({ source, ...a }) => a), set: setFor(arts, key) });
+        const set = setFor(arts, key);
+        return json({ arts: visible(arts.list, key).map(({ source, ...a }) => a), set, shut: shutNow(set, now) });
       }
 
       if (route === 'POST settings') {
@@ -628,12 +791,19 @@ export function createMuseum(store, opts) {
         if (b.statue !== undefined && !STATUES.includes(b.statue)) return json({ error: 'statue' }, 400);
         if (b.sea !== undefined && !SEASONS.includes(b.sea)) return json({ error: 'sea' }, 400);
         if (b.ny !== undefined && !(b.ny && ['auto', 'on', 'off'].includes(b.ny.m) && Number.isInteger(b.ny.p) && b.ny.p >= 0 && b.ny.p < 16)) return json({ error: 'ny' }, 400);
+        if (b.shut !== undefined && !(Array.isArray(b.shut) && b.shut.every(x => DOORS.includes(x)))) return json({ error: 'shut' }, 400);
+        const hours = b.hours && typeof b.hours === 'object' ? Object.entries(b.hours) : [];
+        if (b.hours !== undefined && (!b.hours || hours.some(([k, h]) => !DOORS.includes(k) || !Array.isArray(h) || h.length !== 2 || !h.every(x => HHMM.test(x)) || h[0] === h[1]))) return json({ error: 'hours' }, 400);
+        if (b.bday && !(clean(b.bday.n, 24) && Number.isInteger(b.bday.a) && b.bday.a >= 1 && b.bday.a <= 120 && [3, 24, 72].includes(b.bday.h))) return json({ error: 'bday' }, 400);
         const arts = await loadArts(), sets = (arts.sets ||= {});
         const s = (sets[key] ||= {});
         let old = null;
         if (b.statue) { if (key === '*') for (const x of Object.values(sets)) delete x.statue; s.statue = b.statue; }
         if (b.ny) { if (key === '*') for (const x of Object.values(sets)) delete x.ny; s.ny = { m: b.ny.m, p: b.ny.p }; }
         if (b.sea) { if (key === '*') for (const x of Object.values(sets)) delete x.sea; s.sea = b.sea; }
+        if (b.shut) { if (key === '*') for (const x of Object.values(sets)) delete x.shut; s.shut = DOORS.filter(x => b.shut.includes(x)); }
+        if (b.hours) { if (key === '*') for (const x of Object.values(sets)) delete x.hours; s.hours = Object.fromEntries(hours); }
+        if (b.bday !== undefined) { if (key === '*') for (const x of Object.values(sets)) delete x.bday; if (b.bday) s.bday = { n: clean(b.bday.n, 24), a: b.bday.a, at: now, till: now + b.bday.h * 3600000 }; else delete s.bday; }
         if (b.music === null) { old = s.music; delete s.music; }
         if (b.jukeDel) { old = (s.juke || []).find(x => x.id === b.jukeDel) || null; s.juke = (s.juke || []).filter(x => x !== old); }
         await saveArts(arts);
