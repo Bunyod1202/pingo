@@ -154,6 +154,21 @@ I) YANGI ZALLAR
    - Akvarium: oyna oldida F — baliqlarga yem berish, hamma ko'radi.
    - Kulgi xonasi (foyening burchagidagi eshik): 9 ta bukilgan ko'zgu —
      semiz, tirriq, qiyshiq, katta bosh va boshqalar. Oldida F — qarash.
+   - Karaoke (foyening burchagi): mikrofon oldida F — 5 ta qo'shiqdan
+     tanlanadi, so'zlari katta ekranda rangga kiradi, kuy hammada bir
+     vaqtda chalinadi. 4 — qarsak. Ovoz eshitilishi uchun M (ovozli
+     suhbat) yoqiladi. Qo'shiqlar shu muzey uchun yozilgan.
+   - Kosmos zali (foyening burchagi): oyda Space — baland sakrash,
+     havodagi 8 ta yulduz yig'iladi. Raketaga 4 kishi o'tirib uchadi.
+   - Attraksionlar bog'i (foyening burchagi): charxpalak (16 kishi),
+     karusel (8 kishi), arg'imchoq (4 kishi). F — minish va tushish.
+
+   BEKINMACHOQ (butun muzeyda): "Bekinmachoq" tugmasi bosiladi, kamida
+   2 kishi yig'ilgach "O'yinni boshlash". Bir kishi qidiradi (7 kishidan
+   boshlab ikki kishi), qolganlar 30 soniyada istalgan xonaga yashirinib,
+   haykalcha, guldon, archa kabi 8 xil buyumga aylana oladi. Qidiruvchi
+   buyum oldida "Tekshirish"ni (Z) bosadi. Topilgan odam ham qidiradi.
+   3 daqiqada kimdir topilmay qolsa, yashiringanlar yutadi.
 
 J) TELEFONDA
    Joystik bilan yuriladi, ekranni surib atrofga qaraladi. Boshqa hamma
