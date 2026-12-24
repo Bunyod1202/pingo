@@ -547,15 +547,19 @@ export function createMuseum(store, opts) {
         if (b.act === 'test') { const r = old?.chat ? await say(old, 'Sinov xabari: Pingvin muzeyi bilan aloqa bor ✅') : {}; return r.ok ? json({ ok: true }) : json({ error: 'send' }, 502); }
         const token = String(b.token || '').trim();
         if (!/^\d{5,15}:[\w-]{30,60}$/.test(token)) return json({ error: 'token' }, 400);
+        const hello = 'Pingvin muzeyi ulandi ✅ Guruhga ruxsat so\'ralganda shu yerga xabar keladi.';
+        // eng oson yo'l: token va chat ID. Bitta xabar yuboriladi — yetib borsa, hammasi to'g'ri
+        if (b.chat) {
+          if (!/^-?\d{4,16}$/.test(b.chat)) return json({ error: 'chat' }, 400);
+          const c = { token, chat: +b.chat, bot: '', name: '' }, r = await say(c, hello);
+          if (r.ok) { const t = r.result?.chat || {}; c.bot = r.result?.from?.username || ''; c.name = clean(t.title || [t.first_name, t.last_name].filter(Boolean).join(' '), 60); }
+          else if (r.error_code) return json({ error: r.error_code === 401 || r.error_code === 404 ? 'token' : 'chat' }, 400);
+          await store.setJSON('cfg/tg', c); // aloqa uzilgan bo'lsa ham saqlanadi: keyin "Sinov xabari" bilan tekshiriladi
+          return json({ ok: true, sent: !!r.ok, why: r.why, bot: c.bot, name: c.name });
+        }
         if (!/^\d{6}$/.test(b.code || '')) return json({ error: 'code' }, 400);
         const bot = await tgCall(token, 'getMe'); if (!bot.ok) return json(bot.error_code ? { error: 'token' } : { error: 'net', why: bot.why }, 400);
         let chat = null, seen = 0;
-        if (b.chat) { // zaxira yo'l: xabarlarni boshqa dastur o'qib qo'ysa, odam o'z Telegram ID sini yozadi
-          if (!/^\d{4,15}$/.test(b.chat)) return json({ error: 'chat' }, 400);
-          const r = await tgCall(token, 'getChat', { chat_id: +b.chat });
-          if (!r.ok || r.result.type !== 'private') return json(r.error_code === 0 ? { error: 'net', why: r.why } : { error: 'chat', bot: bot.result.username }, 400);
-          chat = r.result;
-        }
         // xabar biroz kechikishi mumkin: har safar 3 soniyagacha kutiladi. offset -100 — eng oxirgi xabarlar
         for (let i = 0; !chat && i < 2; i++) {
           const up = await tgCall(token, 'getUpdates', { offset: -100, timeout: 3, allowed_updates: ['message'] }); if (!up.ok) return json(up.error_code === 409 ? { error: 'busy' } : { error: 'net', why: up.why || 'getUpdates ' + up.error_code }, 400);
@@ -566,7 +570,7 @@ export function createMuseum(store, opts) {
         }
         if (!chat) return json({ error: 'code', bot: bot.result.username, seen }, 404);
         const c = { token, chat: chat.id, bot: bot.result.username, name: clean([chat.first_name, chat.last_name].filter(Boolean).join(' '), 60) };
-        if (!(await say(c, 'Pingvin muzeyi ulandi ✅ Guruhga ruxsat so\'ralganda shu yerga xabar keladi.')).ok) return json({ error: 'send' }, 502);
+        if (!(await say(c, hello)).ok) return json({ error: 'send' }, 502);
         await store.setJSON('cfg/tg', c); return json({ ok: true, bot: c.bot, name: c.name });
       }
 
