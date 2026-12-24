@@ -51,7 +51,7 @@ ADMIN SAYTI (muzey manzili oxiriga /admin qo'shiladi)
    - "Boshqarish" tugmasi guruhning o'z sahifasini ochadi: ruxsat, rasmlar,
      chizmalar, haykal, Yangi yil, fasl, musiqa va kino faqat shu guruhga
      ta'sir qiladi. Bosh sahifadagi bo'limlar esa hamma guruhlar uchun.
-   - "Xonalar": kinoteatr, kafe, hovli, chana tepaligi va boshqa zallarni
+   - "Xonalar": kinoteatr, kafe, hovli, fasllar bog'i va boshqa zallarni
      bloklash. Bitta guruhda yoki hammasida. Ichidagilar muzeyga qaytariladi.
      Muzeyning o'zi doim ochiq.
      Har bir xonaga vaqt ham belgilanadi, masalan kinoteatr 18:00-21:00
@@ -154,6 +154,21 @@ I) YANGI ZALLAR
    - Akvarium: oyna oldida F — baliqlarga yem berish, hamma ko'radi.
    - Kulgi xonasi (foyening burchagidagi eshik): 9 ta bukilgan ko'zgu —
      semiz, tirriq, qiyshiq, katta bosh va boshqalar. Oldida F — qarash.
+   - Karaoke (foyening burchagi): mikrofon oldida F — 5 ta qo'shiqdan
+     tanlanadi, so'zlari katta ekranda rangga kiradi, kuy hammada bir
+     vaqtda chalinadi. 4 — qarsak. Ovoz eshitilishi uchun M (ovozli
+     suhbat) yoqiladi. Qo'shiqlar shu muzey uchun yozilgan.
+   - Kosmos zali (foyening burchagi): oyda Space — baland sakrash,
+     havodagi 8 ta yulduz yig'iladi. Raketaga 4 kishi o'tirib uchadi.
+   - Attraksionlar bog'i (foyening burchagi): charxpalak (16 kishi),
+     karusel (8 kishi), arg'imchoq (4 kishi). F — minish va tushish.
+
+   BEKINMACHOQ (butun muzeyda): "Bekinmachoq" tugmasi bosiladi, kamida
+   2 kishi yig'ilgach "O'yinni boshlash". Bir kishi qidiradi (7 kishidan
+   boshlab ikki kishi), qolganlar 30 soniyada istalgan xonaga yashirinib,
+   haykalcha, guldon, archa kabi 8 xil buyumga aylana oladi. Qidiruvchi
+   buyum oldida "Tekshirish"ni (Z) bosadi. Topilgan odam ham qidiradi.
+   3 daqiqada kimdir topilmay qolsa, yashiringanlar yutadi.
 
 J) TELEFONDA
    Joystik bilan yuriladi, ekranni surib atrofga qaraladi. Boshqa hamma
@@ -181,8 +196,15 @@ FASLLAR (Admin -> Fasl)
      derazalari, personajning ko'chadagi bosh kiyimi o'zgaradi.
    - Konki, qor to'pi va qorbobo faqat qishda. Boshqa fasllarda ko'lda suzish,
      gul, qum yoki barg sochish bor.
-   - Yozda tepalikda chana o'rnida velosiped: tepaga strelka - pedal, chap-o'ng -
-     burish, pastga - tormoz. Orqaga bitta do'stingiz o'tira oladi.
+   - Fasllar bog'i (hovli oxiridagi darvoza) har faslda boshqacha:
+     Qish  - chana uchish.
+     Bahor - velosiped: tepaga strelka - pedal, chap-o'ng - burish, pastga -
+             tormoz. Orqaga bitta do'stingiz o'tira oladi.
+     Yoz   - ko'lda cho'milish: ko'prikcha oxirida F - suvga sakrash, suvda F -
+             suv sepish.
+     Kuz   - yomg'ir yog'adi. Eshik oldidagi ustundan F bilan zontik oling.
+   - Bog'da yo'lak, skameykalar, daraxtlar va qahva vagoni bor. Vagon oldida
+     F - qahva, V - kakao, C - choy. Skameykaga o'tirsangiz, ichasiz.
    - Yangi yil bezagi "Avtomatik" bo'lsa, faqat qish faslida ko'rinadi.
 
 OVOZLI SUHBAT
