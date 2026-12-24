@@ -22,7 +22,10 @@ fs.mkdirSync(DROP, { recursive: true });
 
 const readJSON = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
 const cfg = readJSON(CFG, {});
-if (!cfg.password) { cfg.password = crypto.randomBytes(4).toString('hex'); fs.writeFileSync(CFG, JSON.stringify(cfg, null, 2)); }
+if (!cfg.password || !cfg.login) {
+  cfg.login ||= 'admin'; cfg.password ||= crypto.randomBytes(4).toString('hex');
+  fs.writeFileSync(CFG, JSON.stringify(cfg, null, 2));
+}
 
 // --- lokal saqlash: muzey rasmlari diskda, pingvinlar va chat xotirada ---
 const mem = new Map();
@@ -32,14 +35,14 @@ if (oldArts) mem.set('arts', Array.isArray(oldArts) ? { v: 1, list: oldArts.map(
 const CINE = path.join(path.dirname(ARTS), 'cine.json');
 for (const [k, v] of Object.entries(readJSON(CINE, {}))) if (k.startsWith('cine/')) mem.set(k, v);
 const saveCine = () => fs.writeFileSync(CINE, JSON.stringify(Object.fromEntries([...mem].filter(([k]) => k.startsWith('cine/'))), null, 2));
-// guruhlarning yurakcha, izoh, natija va tasdiqlanmagan chizmalari
-const ROOMS = path.join(DATA, 'rooms.json'), isRoom = k => k.startsWith('rm/') || k.startsWith('dr/');
+// guruhlarning yurakcha, izoh, natija, tasdiqlanmagan chizmalari va kirish ruxsati
+const ROOMS = path.join(DATA, 'rooms.json'), isRoom = k => /^(rm|dr|gr)\//.test(k);
 for (const [k, v] of Object.entries(readJSON(ROOMS, {}))) if (isRoom(k)) mem.set(k, v);
 const saveRooms = () => { fs.writeFileSync(ROOMS + '.tmp', JSON.stringify(Object.fromEntries([...mem].filter(([k]) => isRoom(k))))); fs.renameSync(ROOMS + '.tmp', ROOMS); };
 const store = {
   async getJSON(k) { return mem.has(k) ? structuredClone(mem.get(k)) : null; },
   async setJSON(k, v) { mem.set(k, structuredClone(v)); if (k === 'arts') fs.writeFileSync(ARTS, JSON.stringify(v, null, 2)); else if (k.startsWith('cine/')) saveCine(); else if (isRoom(k)) saveRooms(); },
-  async del(k) { mem.delete(k); },
+  async del(k) { mem.delete(k); if (isRoom(k)) saveRooms(); },
   async list(prefix) { return [...mem.keys()].filter(k => k.startsWith(prefix)); },
   async getBin(k) {
     const f = path.join(UP, path.basename(k));
@@ -62,6 +65,7 @@ function lanUrls() {
 }
 const museum = createMuseum(store, {
   password: () => cfg.password,
+  login: () => cfg.login,
   urls: () => lanUrls(),
   onDelete: a => { if (a.source && !ignored.includes(a.source)) { ignored.push(a.source); fs.writeFileSync(IGN, JSON.stringify(ignored, null, 2)); } },
 });
@@ -104,6 +108,10 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
     return fs.createReadStream(path.join(PUB, 'index.html')).pipe(res);
   }
+  if (req.method === 'GET' && /^\/admin(\/|\.html)?$/.test(url.pathname)) { // admin sayti
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+    return fs.createReadStream(path.join(PUB, 'admin.html')).pipe(res);
+  }
   if (req.method === 'GET' && url.pathname === '/books.json') { // kutubxona kitoblari
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache' });
     return fs.createReadStream(path.join(PUB, 'books.json')).pipe(res);
@@ -128,7 +136,9 @@ server.listen(PORT, '0.0.0.0', () => {
   console.log(`  Siz uchun:            http://localhost:${PORT}`);
   for (const u of lanUrls()) console.log(`  Do'stlaringiz uchun:  ${u}`);
   console.log('');
-  console.log(`  Admin paroli:         ${cfg.password}   (data/config.json da o'zgartirish mumkin)`);
+  console.log(`  Admin sayti:          http://localhost:${PORT}/admin`);
+  console.log(`  Login:                ${cfg.login}`);
+  console.log(`  Parol:                ${cfg.password}   (login va parolni data/config.json da o'zgartirish mumkin)`);
   console.log('');
   console.log(`  Rasm qo'shishning oson yo'li — rasmlarni shu papkaga tashlang:`);
   console.log(`    ${DROP}`);
