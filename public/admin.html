@@ -61,7 +61,17 @@ aside .cap{padding:10px 12px 4px;font-size:13px;color:#c9a9b0;overflow-wrap:anyw
 .g:first-child{border-top:0;padding-top:0}.g:last-child{padding-bottom:0}
 .g strong{font-size:16px;overflow-wrap:anywhere;margin-right:8px}
 .g p{font-size:14px;overflow-wrap:anywhere}
-.st{display:inline-block;font-size:13px;font-weight:800;color:var(--muted)}.st.on{color:var(--green)}.st.wait{color:var(--amber)}
+.st{display:inline-block;font-size:13px;font-weight:800;color:var(--muted)}.st.on{color:var(--green)}.st.wait{color:var(--amber)}.st.blk{color:var(--red)}
+details summary{cursor:pointer;font-size:14px;color:var(--bluet);font-weight:600;padding:4px 0}details .row{justify-content:flex-start;padding-top:4px}input[type=time]{width:auto!important;flex:0 0 auto!important}
+.nums{display:flex;flex-wrap:wrap;gap:10px 36px}.nums div{color:var(--muted)}.nums b{display:block;font-size:30px;line-height:1.15;color:var(--ink)}
+.cols{display:flex;align-items:flex-end;gap:2px;height:170px;border-bottom:1px solid var(--line);margin-top:26px}
+.cols>div{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;position:relative}.cols i{display:block;width:100%;max-width:24px;background:var(--blue);border-radius:4px 4px 0 0}
+.cols>div:hover,.cols>div:focus-visible{background:color-mix(in srgb,var(--ink) 7%,transparent)}.cols span{display:none;position:absolute;bottom:calc(100% + 2px);left:50%;translate:-50% 0;white-space:nowrap;font-size:13px;font-weight:800;background:var(--ink);color:var(--bg);padding:2px 8px;border-radius:6px;z-index:1}
+.cols>div:hover span,.cols>div:focus-visible span,.cols:not(:hover):not(:focus-within) .top span{display:block}.cols>div:first-child span{left:0;translate:0 0}.cols>div:last-child span{left:auto;right:0;translate:0 0}
+.xs{display:flex;gap:2px;font-size:12px;color:var(--muted);margin-top:4px}.xs span{flex:1;text-align:center;white-space:nowrap}
+.bars{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:9px 14px;align-items:center}.bars div{display:flex;align-items:center;gap:8px}.bars i{display:block;height:18px;min-width:2px;background:var(--blue);border-radius:0 4px 4px 0}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px 8px 0;border-top:1px solid var(--line)}th{border:0;font-size:14px;color:var(--muted)}td:not(:first-child),th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+ol{padding-left:20px;margin:0}ol li{margin:8px 0}
 .g .row{justify-content:flex-end}
 
 .pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
@@ -78,6 +88,7 @@ aside .cap{padding:10px 12px 4px;font-size:13px;color:#c9a9b0;overflow-wrap:anyw
 .li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}.li span{overflow-wrap:anywhere}
 .film{display:flex;gap:14px;align-items:center}.film img{width:160px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none}
 
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);padding:22px;width:min(440px,calc(100vw - 32px))}dialog::backdrop{background:#0009}dialog p{margin:10px 0 18px;overflow-wrap:anywhere}
 @media(max-width:820px){
   #site{display:block}
   aside{position:sticky;z-index:2;height:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:8px 10px;gap:4px}
@@ -114,6 +125,31 @@ aside .cap{padding:10px 12px 4px;font-size:13px;color:#c9a9b0;overflow-wrap:anyw
       <div class="box"><h2>Kirish ruxsati</h2><div id="gOne"></div><p id="oneMsg" class="msg" role="status"></p></div>
       <div class="box"><h2>Bu guruhda hozir</h2><div id="gSum" class="sum"></div></div>
     </section>
+
+    <section id="s-xonalar" hidden><div class="box"><div id="rooms"></div><p id="rmMsg" class="msg" role="status"></p></div></section>
+
+    <section id="s-odamlar" hidden><div class="box"><h2>Hozir ichida</h2><div id="pIn"></div><p id="pMsg" class="msg" role="status"></p></div>
+      <div class="box" id="pOutBox"><h2>Cheklanganlar</h2><div id="pOut"></div></div>
+      <p class="mut">Odam shu brauzeri bo'yicha taniladi: boshqa telefondan yoki brauzer ma'lumotini tozalab kirsa, yangi odam hisoblanadi.</p></section>
+
+    <section id="s-suhbat" hidden><div class="box"><div id="msgs"></div><p id="cMsg" class="msg" role="status"></p></div></section>
+
+    <section id="s-bayram" hidden><div class="box" id="bNow"></div>
+      <form id="bForm" class="box"><h2>Bayram boshlash</h2><div class="two"><div><label for="bName">Ismi</label><input id="bName" type="text" maxlength="24" required placeholder="Masalan: Laylo"></div>
+        <div><label for="bAge">Necha yoshga to'ldi</label><input id="bAge" type="number" min="1" max="120" required></div></div>
+        <label for="bH">Qancha davom etsin</label><select id="bH"><option value="3">3 soat</option><option value="24" selected>1 kun</option><option value="72">3 kun</option></select>
+        <div class="row" style="margin-top:16px"><button class="pri" type="submit">Bayramni boshlash</button></div><p id="bMsg" class="msg" role="status"></p></form></section>
+
+    <section id="s-statistika" hidden><div class="row" style="margin-bottom:14px"><button id="d7" type="button" aria-pressed="true" class="pri">7 kun</button><button id="d30" type="button" aria-pressed="false">30 kun</button></div>
+      <div class="box"><div id="stNum" class="nums"></div></div>
+      <div class="box"><h2>Kuniga necha kishi kirgan</h2><div id="stDays"></div></div>
+      <div class="box"><h2>Xonalarga necha marta kirilgan</h2><div id="stRooms"></div></div>
+      <div class="box" id="stGBox"><h2>Guruhlar</h2><div id="stG"></div></div></section>
+
+    <section id="s-telegram" hidden><div class="box" id="tgOn" hidden><h2>Ulangan</h2><p id="tgWho"></p><div class="row" style="margin-top:14px"><button id="tgTest" type="button">Sinov xabari yuborish</button><span id="tgOffBox"></span></div></div>
+      <form id="tgForm" class="box" autocomplete="off"><h2>Botni ulash</h2><ol style="margin-top:12px"><li>Telegram'da <b>@BotFather</b> ga <b>/newbot</b> deb yozing va bot oching. U sizga token beradi.</li><li>Tokenni shu yerga qo'ying:<input id="tgTok" type="password" autocomplete="off" required aria-label="Bot tokeni" style="margin-top:6px"></li><li>Yangi botingizga shu kodni yuboring: <b id="tgCode" style="font-size:20px"></b></li><li>Keyin "Ulash" ni bosing.</li></ol>
+        <div class="row" style="margin-top:14px"><button class="pri" type="submit">Ulash</button></div><p id="tgMsg" class="msg" role="status"></p><p class="mut">Tokenni hech kimga bermang. U faqat muzey serverida saqlanadi.</p></form>
+      <p id="tgMsg2" class="msg" role="status"></p></section>
 
     <section id="s-rasmlar" hidden>
       <form id="up" class="box"><h2>Rasm qo'shish</h2>
@@ -152,6 +188,9 @@ aside .cap{padding:10px 12px 4px;font-size:13px;color:#c9a9b0;overflow-wrap:anyw
   </main>
 </div>
 
+<dialog id="delDlg"><h2 id="delT"></h2><p>Guruhning rasmlari, chizmalari, suhbati, izohlari, rekordlari, musiqasi, kinosi va sozlamalari butunlay o'chadi. Ichidagilar chiqariladi. Buni qaytarib bo'lmaydi.</p>
+  <div class="row"><button id="delYes" class="sure" type="button">Butunlay o'chirish</button><button id="delNo" type="button">Bekor qilish</button></div></dialog>
+
 <script>
 const $=i=>document.getElementById(i);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
@@ -171,16 +210,23 @@ async function api(method,path,body,type){
 
 /* ---------- bo'limlar ---------- */
 const TABS={guruhlar:['🔑','Guruhlar','Guruhni alohida boshqarish uchun “Boshqarish” ni bosing. Siz ruxsat bermaguningizcha guruhda faqat birinchi kirgan odam bo\'ladi va u do\'stlarini taklif qila olmaydi.'],
+  odamlar:['👥','Odamlar','Odamni guruhdan chiqarish, bloklash yoki yozishini vaqtincha taqiqlash.'],
+  suhbat:['💬','Suhbat','Guruhdagi oxirgi 60 ta xabar.'],
+  xonalar:['🚪','Xonalar','Bloklangan yoki vaqti kelmagan xonaga hech kim kira olmaydi, ichida turganlar muzeyga qaytariladi. Vaqt Toshkent bo\'yicha.'],
+  bayram:['🎂','Tug\'ilgan kun','Zal bezaladi, tort va mushak chiqadi, kirganlarga tabrik ko\'rinadi.'],
   rasmlar:['🖼️','Rasmlar','Muzey devoridagi asarlar.'],chizmalar:['🎨','Chizmalar','Mehmonlar chizgan rasmlar. Tasdiqlangani o\'sha guruh devoriga ilinadi.'],
   haykal:['🗿','Haykal','Zal o\'rtasida turadigan haykal.'],yangiyil:['🎄','Yangi yil','Bayram bezaklari.'],
   fasl:['🍂','Fasl','Hovli, chana tepaligi, zallar bezagi, derazalar va kiyimlar shu faslga moslashadi.'],
-  musiqa:['🎵','Musiqa','Guruhning o\'z musiqasi umumiysidan ustun turadi.'],kino:['🎬','Kino','Guruhning o\'z kinosi umumiysidan ustun turadi.']};
+  musiqa:['🎵','Musiqa','Guruhning o\'z musiqasi umumiysidan ustun turadi.'],kino:['🎬','Kino','Guruhning o\'z kinosi umumiysidan ustun turadi.'],
+  statistika:['📊','Statistika','Kunlar Toshkent vaqti bilan. Oxirgi 30 kun saqlanadi.'],telegram:['🔔','Telegram','Kimdir ruxsat so\'rasa, telefoningizga xabar keladi.']};
 const url=new URL(location.href);
 let tab='guruhlar',target=/^[a-z0-9-]{3,20}$/.test(url.searchParams.get('room')||'')?url.searchParams.get('room'):'*';
 let slot=/^\d{1,3}$/.test(url.searchParams.get('slot')||'')?+url.searchParams.get('slot'):null;
 let groups=[],allVid=null,R=null,draws=[];
 // har bir guruhning o'z sahifasi bor: /admin?room=<guruh>. room bo'lmasa — hamma guruhlar uchun umumiy sozlamalar
 const one=target!=='*',pageOf=(r,h='')=>'/admin?room='+encodeURIComponent(r)+h;
+for(const k of one?['telegram']:['odamlar','suhbat'])delete TABS[k];
+const PLAIN=['guruhlar','chizmalar','odamlar','suhbat','statistika','telegram']; // sozlama emas, shuning uchun "ta'sir qiladi" deb yozilmaydi
 const cap=(t,b)=>el('div',{className:'cap'},el('span',{textContent:t}),b?el('strong',{textContent:b}):null);
 if(one)$('nav').append(el('a',{href:'/admin'},'← Hamma guruhlar'),cap('Boshqarilayotgan guruh',target));
 for(const[k,[i,n]]of Object.entries(TABS)){const a=el('a',{href:'#'+k},el('i',{className:'em',textContent:one&&k==='guruhlar'?'🏠':i}),one&&k==='guruhlar'?'Guruh haqida':n,el('b',{hidden:true}));a.dataset.k=k;$('nav').append(a);
@@ -190,14 +236,15 @@ const badge=(k,n)=>{const b=$('nav').querySelector(`[data-k=${k}] b`);b.textCont
 const where=()=>target==='*'?'hamma guruhlar':`“${target}” guruhi`;
 const to=()=>target==='*'?{all:'1'}:{room:target};
 function route(){const h=location.hash.slice(1);tab=TABS[h]?h:'guruhlar';
-  const sec=one&&tab==='guruhlar'?'guruh':tab;for(const k of['guruh',...Object.keys(TABS)])$('s-'+k).hidden=k!==sec;
+  const sec=one&&tab==='guruhlar'?'guruh':tab;for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!=='s-'+sec;
   $('nav').querySelectorAll('a').forEach(a=>a.dataset.k===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  const about=tab==='guruhlar',own=tab!=='chizmalar'&&!about;
+  const about=tab==='guruhlar',own=!PLAIN.includes(tab);
   $('title').textContent=one?about?target:`${target}: ${TABS[tab][1].toLowerCase()}`:TABS[tab][1];
   $('sub').textContent=one&&about?'Bu yerdagi hamma o\'zgarish faqat shu guruhga ta\'sir qiladi.':TABS[tab][2]+(!own?'':one?' O\'zgarish faqat shu guruhga ta\'sir qiladi.':' Bu yerdagi o\'zgarish hamma guruhlarga ta\'sir qiladi.');
   document.querySelectorAll('main .msg').forEach(m=>{m.textContent='';m.classList.remove('err')});refresh()}
 addEventListener('hashchange',route);
-function refresh(){if(!token)return;loadGroups();loadDraws();if(one||tab!=='guruhlar'&&tab!=='chizmalar')loadRoom()}
+function refresh(){if(!token)return;loadGroups();loadDraws();if(one||!PLAIN.includes(tab))loadRoom();LOAD[tab]?.()}
+const LOAD={}; // bo'lim ochilganda yuklanadigan narsalar
 function clearSlot(){slot=null;const u=new URL(location.href);u.searchParams.delete('slot');history.replaceState(null,'',u)}
 
 /* ---------- guruhlar ---------- */
@@ -207,21 +254,27 @@ const linkOf=r=>base+'/?id='+encodeURIComponent(r);
 async function copyLink(r){const l=linkOf(r);let ok=false;try{await navigator.clipboard.writeText(l);ok=true}catch(e){const i=el('input',{value:l});document.body.append(i);i.select();try{ok=document.execCommand('copy')}catch(x){}i.remove()}
   say(MSG,ok?`Havola nusxalandi: ${l}`:`Havola: ${l}`)}
 async function setGroup(room,act){const r=await api('POST','group',{room,act});
-  say(MSG,!r.ok?FAIL:act==='open'?`“${room}” ochildi. Endi do'stlar shu havola bilan kiradi: ${linkOf(room)}`:act==='close'?`“${room}” yopildi.`:`“${room}” ro'yxatdan olindi.`,!r.ok);
+  say(MSG,!r.ok?FAIL:act==='open'?`“${room}” ochildi. Endi do'stlar shu havola bilan kiradi: ${linkOf(room)}`:{close:`“${room}” yopildi.`,block:`“${room}” bloklandi. Unga endi hech kim kira olmaydi.`,unblock:`“${room}” blokdan chiqarildi.`,del:`“${room}” o'chirildi.`}[act],!r.ok);
   gSeen=oneSeen='';await loadGroups();return r.ok}
+let delRoom='';
+function askDel(r){delRoom=r;$('delT').textContent=`“${r}” guruhi o'chirilsinmi?`;$('delDlg').showModal();$('delNo').focus()}
+$('delNo').onclick=()=>$('delDlg').close();
+$('delYes').onclick=async()=>{const b=$('delYes');b.disabled=true;const ok=await setGroup(delRoom,'del');b.disabled=false;$('delDlg').close();if(ok&&one)location.href='/admin'};
 function groupRow(g){
   const when=g.at?new Date(g.at).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
   const act=el('div',{className:'row'});if(!one)act.append(el('a',{className:'go',href:pageOf(g.room),textContent:'Boshqarish'}));
-  if(g.open)act.append(btn('Havolani nusxalash','',()=>copyLink(g.room)),sureBtn('Yopish',()=>setGroup(g.room,'close')));
+  if(g.block)act.append(btn('Blokdan chiqarish','pri',e=>{e.currentTarget.disabled=true;setGroup(g.room,'unblock')}));
+  else if(g.open)act.append(btn('Havolani nusxalash','',()=>copyLink(g.room)),one?sureBtn('Yopish',()=>setGroup(g.room,'close')):'');
   else{act.append(btn('Ruxsat berish','pri',e=>{e.currentTarget.disabled=true;setGroup(g.room,'open')}));
-    if(g.wait)act.append(sureBtn('Rad etish',()=>setGroup(g.room,'close')));else if(g.del&&!g.who.length)act.append(sureBtn('Ro\'yxatdan olish',()=>setGroup(g.room,'del')))}
-  return el('div',{className:'g'},el('div',{},el('strong',{textContent:g.room}),el('span',{className:'st '+(g.open?'on':g.wait?'wait':''),textContent:g.open?'Ochiq':g.wait?'Ruxsat kutmoqda':'Yopiq'}),
+    if(one&&g.wait)act.append(sureBtn('Rad etish',()=>setGroup(g.room,'close')))}
+  if(!g.block)act.append(sureBtn('Bloklash',()=>setGroup(g.room,'block')));act.append(btn('O\'chirish','bad',()=>askDel(g.room)));
+  return el('div',{className:'g'},el('div',{},el('strong',{textContent:g.room}),el('span',{className:'st '+(g.block?'blk':g.open?'on':g.wait?'wait':''),textContent:g.block?'Bloklangan':g.open?'Ochiq':g.wait?'Ruxsat kutmoqda':'Yopiq'}),
     el('p',{className:'mut',textContent:[g.by&&`Birinchi kirgan: ${g.by}${when?', '+when:''}`,g.who.length?`Hozir ichida ${g.who.length} kishi: ${g.who.join(', ')}`:'Hozir hech kim yo\'q'].filter(Boolean).join('. ')})),act)}
 function renderOne(){if(!one)return;const g=groups.find(x=>x.room===target)||{room:target,who:[],vid:allVid,all:true},S=R?.set,name=(L,k)=>(L.find(x=>x[0]===k)||[])[1]||'';
   const key=JSON.stringify([g,S,R?.arts.length,base,draws.length]);if(key===oneSeen||oneSeen&&$('gOne').querySelector('.sure'))return;oneSeen=key;
-  $('gOne').replaceChildren(groupRow(g),el('p',{className:'mut',style:'margin-top:12px;overflow-wrap:anywhere',textContent:g.open?'Havola: '+linkOf(target):'Guruh yopiq: havola do\'stlarda ochilmaydi.'}));
+  $('gOne').replaceChildren(groupRow(g),el('p',{className:'mut',style:'margin-top:12px;overflow-wrap:anywhere',textContent:g.block?'Guruh bloklangan: unga hech kim kira olmaydi.':g.open?'Havola: '+linkOf(target):'Guruh yopiq: havola do\'stlarda ochilmaydi.'}));
   if(!S)return;const c=(k,t,v)=>el('a',{href:'#'+k},el('small',{textContent:t}),v);
-  $('gSum').replaceChildren(c('rasmlar','Rasmlar',R.arts.length+' ta'),c('chizmalar','Yangi chizmalar',mine().length+' ta'),c('haykal','Haykal',name(STATUES,S.statue)),c('yangiyil','Yangi yil bezagi',{on:'Yoqilgan',off:'O\'chirilgan',auto:'Avtomatik'}[S.ny.m]),
+  $('gSum').replaceChildren(c('xonalar','Xonalar',S.shut.length?`${S.shut.length} ta bloklangan`:Object.keys(S.hours).length?'Jadval bo\'yicha':'Hammasi ochiq'),c('bayram','Tug\'ilgan kun',S.bday?`${S.bday.n}, ${S.bday.a} yosh`:'Yo\'q'),c('rasmlar','Rasmlar',R.arts.length+' ta'),c('chizmalar','Yangi chizmalar',mine().length+' ta'),c('haykal','Haykal',name(STATUES,S.statue)),c('yangiyil','Yangi yil bezagi',{on:'Yoqilgan',off:'O\'chirilgan',auto:'Avtomatik'}[S.ny.m]),
     c('fasl','Fasl',name(SEAS,S.sea)),c('musiqa','Fon musiqasi',S.music?S.music.name:'Yo\'q'),c('kino','Kino',!g.vid?'Yo\'q':g.all?'Umumiy kino':'O\'z kinosi'))}
 async function loadGroups(){const r=await api('GET','groups');
   if(!r.ok){if(!groups.length&&token)$(one?'gOne':'gAll').replaceChildren(el('p',{className:'mut',textContent:r.status===404?'Muzey serveri eski versiyada ishlayapti. Qora oynani yopib, muzeyni qayta ishga tushiring.':'Ro\'yxat ochilmadi. Ulanishni tekshiring.'}));return}
@@ -236,12 +289,21 @@ $('newG').onsubmit=async e=>{e.preventDefault();const id=$('newId').value.trim()
 /* ---------- tanlangan guruh: rasmlar va sozlamalar ---------- */
 const STATUES=[['penguin','Pingvin','🐧'],['tree','Archa','🎄'],['gifts','Sovg\'alar','🎁'],['snowman','Qorbola','⛄'],['globe','Qorli shar','🔮'],['igloo','Iglu','🧊']];
 const SEAS=[['spring','Bahor','🌷'],['summer','Yoz','☀️'],['autumn','Kuz','🍂'],['winter','Qish','❄️'],['auto','Kalendar bo\'yicha','📅']];
+const ROOMS=[['c','Kinoteatr','🎬'],['k','Kafe','☕'],['h','Hovli','⛸️','Bloklansa, chana tepaligi ham yopiladi'],['s','Chana tepaligi','🛷','','h'],['f','Yangi zallar (foye)','🏛️','Bloklansa, quyidagi to\'rt xona ham yopiladi'],['l','Kutubxona','📚','','f'],['g','Game zone','🎮','','f'],['a','Akvarium','🐠','','f'],['o','Kulgi xonasi','🪞','','f']];
+function hoursBox(k,n){const H=R.set.hours,h=H[k],a=el('input',{type:'time',value:h?h[0]:'18:00'}),z=el('input',{type:'time',value:h?h[1]:'21:00'});a.setAttribute('aria-label',n+': ochilish vaqti');z.setAttribute('aria-label',n+': yopilish vaqti');
+  return el('details',{},el('summary',{textContent:h?`Har kuni ${h[0]}–${h[1]} da ochiq`:'Vaqt belgilash'}),el('div',{className:'row'},a,'dan',z,'gacha',btn('Saqlash','pri',()=>{if(!a.value||!z.value||a.value===z.value){say('rmMsg','Ochilish va yopilish vaqtini to\'g\'ri yozing.',true);return}save({hours:{...H,[k]:[a.value,z.value]}},'rmMsg',`${n}: har kuni ${a.value}–${z.value} da ochiq`)}),
+    h?btn('Vaqtni olib tashlash','',()=>{const o={...H};delete o[k];save({hours:o},'rmMsg',`${n}: vaqt cheklovi olib tashlandi`)}):null))}
+function roomRow([k,n,i,note,up]){const S=R.set.shut,late=!S.includes(k)&&!!R.set.hours[k]&&(R.shut||[]).includes(k),off=S.includes(k),upOff=!!up&&S.includes(up),upName=up&&ROOMS.find(x=>x[0]===up)[1];
+  const b=btn(off?'Ochish':'Bloklash',off?'pri':'bad',()=>save({shut:off?S.filter(x=>x!==k):[...S,k]},'rmMsg',`${n} ${off?'ochildi':'bloklandi'}`));b.disabled=upOff;b.setAttribute('aria-label',`${n}: ${b.textContent}`);
+  return el('div',{className:'g',style:'grid-template-columns:minmax(0,1fr) auto'+(up?';padding-left:28px':'')},el('div',{},el('strong',{},el('i',{className:'em',textContent:i+' '}),n),el('span',{className:'st '+(off||upOff?'blk':late?'wait':'on'),textContent:off||upOff?'Bloklangan':late?'Hozir yopiq, vaqti emas':'Ochiq'}),upOff||note?el('p',{className:'mut',textContent:upOff?`${upName} bloklangani uchun yopiq`:note}):null,hoursBox(k,n)),b)}
 const tiles=L=>L.map(([k,n,i])=>{const b=el('button',{type:'button'},el('i',{className:'em',textContent:i}),n);b.dataset.k=k;return b});
 $('statues').append(...tiles(STATUES));$('seas').append(...tiles(SEAS));
 let roomN=0;
 async function loadRoom(){const n=++roomN,r=await api('GET','room?room='+encodeURIComponent(target));if(n!==roomN)return;if(r.ok){R=r;renderRoom()}else if(token)$('pics').replaceChildren(el('p',{className:'mut',textContent:FAIL}))}
 function renderRoom(){const S=R?.set,press=(box,f)=>$(box).querySelectorAll('button').forEach(b=>{b.disabled=!S;b.setAttribute('aria-pressed',!!S&&!!f(b.dataset))});
   renderOne();press('statues',d=>d.k===S.statue);press('seas',d=>d.k===S.sea);press('nyMode',d=>d.m===S.ny.m);press('nyParts',d=>S.ny.p&+d.p);
+  $('rooms').replaceChildren(...(S?ROOMS.map(roomRow):[el('p',{className:'mut',textContent:'Yuklanmoqda…'})]));
+  renderBday();
   $('slotInfo').hidden=slot==null;if(slot!=null)$('slotTxt').textContent=`Birinchi rasm ${slot+1}-joyga ilinadi.`;
   const none=t=>[el('p',{className:'mut',textContent:R?t:'Yuklanmoqda…'})];
   $('pics').replaceChildren(...(R?.arts.length?[...R.arts].sort((a,b)=>a.slot-b.slot).map(picCard):none('Hali rasm yo\'q.')));
@@ -252,7 +314,7 @@ function picCard(a){const mv=a.room?btn('Hammaga ko\'rsatish','',()=>move(null))
   return el('div',{className:'pic'},el('img',{src:'/uploads/'+encodeURIComponent(a.file),alt:a.title||'',loading:'lazy'}),el('div',{},el('span',{},el('b',{textContent:a.title||'Nomsiz asar'}),el('small',{textContent:`${a.slot+1}-joy, ${a.room?'faqat shu guruh':'hamma guruhlar'}`})),
     el('span',{style:'display:grid;gap:6px'},mv,sureBtn(!a.room&&one?'Hamma guruhlardan olish':'Olib tashlash',async()=>{const r=await api('POST','delete',{id:a.id});if(!r.ok)say('upMsg',FAIL,true);loadRoom()}))))}
 async function delMus(all,o){const r=await api('POST','settings',{...(all?{all:'1'}:{room:target}),...o});say('musMsg',r.ok?'Olib tashlandi.':FAIL,!r.ok);loadRoom()}
-async function save(o,msg,text){const n=++roomN,w=where();Object.assign(R.set,o);renderRoom();const r=await api('POST','settings',{...to(),...o});say(msg,r.ok?`${text}: ${w}.`:FAIL,!r.ok);if(!r.ok&&n===roomN)loadRoom()}
+async function save(o,msg,text){const n=++roomN,w=where();Object.assign(R.set,o);renderRoom();const r=await api('POST','settings',{...to(),...o});say(msg,r.ok?`${text}: ${w}.`:FAIL,!r.ok);if((!r.ok||o.hours||o.shut||o.bday!==undefined)&&n===roomN)loadRoom();return r.ok}
 const onTile=(box,fn)=>$(box).onclick=e=>{const b=e.target.closest('button');if(b&&R)fn(b.dataset,b.lastChild.textContent)};
 onTile('statues',(d,n)=>save({statue:d.k},'stMsg',`${n} qo'yildi`));
 onTile('seas',(d,n)=>save({sea:d.k},'seaMsg',`${n} yoqildi`));
@@ -303,6 +365,46 @@ async function film(act,vid){const w=where(),r=await api('POST','cine',{...to(),
   say('vidMsg',r.ok?`${act==='stop'?'Kino olib tashlandi':act==='restart'?'Kino boshidan boshlandi':'Kino qo\'yildi'}: ${w}.`:FAIL,!r.ok);if(r.ok&&act==='set')$('vidIn').value='';filmSeen='';loadGroups()}
 $('cine').onsubmit=e=>{e.preventDefault();const id=ytId($('vidIn').value);if(!id){say('vidMsg','Bu YouTube havolasi emas. Masalan: https://youtu.be/…',true);return}film('set',id)};
 
+/* ---------- odamlar va suhbat ---------- */
+const time=t=>new Date(t).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const redraw=(box,key)=>{if(box.dataset.key===key||box.dataset.key&&box.querySelector('.sure,details[open]'))return false;box.dataset.key=key;return true}; // bosilayotgan tugma almashib ketmasin
+const none1=t=>el('p',{className:'mut',textContent:t});
+async function person(p,act,min){const r=await api('POST','person',{room:target,pid:p.pid,name:p.name,act,min}),id=tab==='suhbat'?'cMsg':'pMsg';
+  say(id,r.ok?{kick:`${p.name} chiqarildi. 5 daqiqadan keyin qayta kira oladi.`,ban:`${p.name} bloklandi. Bu guruhga endi kira olmaydi.`,unban:`${p.name} yana kira oladi.`,mute:`${p.name} ${min===10?'10 daqiqa':min===60?'1 soat':'1 kun'} yoza olmaydi.`,unmute:`${p.name} yana yoza oladi.`}[act]:FAIL,!r.ok);for(const b of['pIn','pOut','msgs'])$(b).dataset.key='';LOAD[tab]?.()}
+const muteBox=p=>{const d=el('details',{},el('summary',{textContent:'Yozishni taqiqlash'}),el('div',{className:'row'},...[[10,'10 daqiqa'],[60,'1 soat'],[1440,'1 kun']].map(([m,t])=>btn(t,'',()=>{d.open=false;person(p,'mute',m)}))));return d};
+const placeName=p=>(ROOMS.find(x=>x[0]===p)||[0,'Muzey'])[1];
+LOAD.odamlar=async()=>{const r=await api('GET','people?room='+encodeURIComponent(target));if(!r.ok)return;const mu=new Set(r.mute.map(x=>x.pid));
+  if(redraw($('pIn'),JSON.stringify([r.in,r.mute])))$('pIn').replaceChildren(...(r.in.length?r.in.map(p=>el('div',{className:'g'},el('div',{},el('strong',{textContent:p.name}),el('span',{className:'st',textContent:[p.ad?'Admin':'',p.first?'Birinchi kirgan':'',mu.has(p.pid)?'Yoza olmaydi':''].filter(Boolean).join(', ')}),el('p',{className:'mut',textContent:'Hozir: '+placeName(p.pl)}),p.pid&&!p.ad&&!mu.has(p.pid)?muteBox(p):null),
+    p.pid&&!p.ad?el('div',{className:'row'},sureBtn('Chiqarish',()=>person(p,'kick')),sureBtn('Bloklash',()=>person(p,'ban'))):'')):[none1('Hozir hech kim yo\'q.')]));
+  const O=[...r.ban.map(p=>[p,p.till?`Chiqarilgan, ${time(p.till)} gacha`:'Bloklangan','unban',p.till?'Hozir kiritish':'Blokdan chiqarish']),...r.mute.map(p=>[p,`Yoza olmaydi, ${time(p.till)} gacha`,'unmute','Yozishga ruxsat berish'])];
+  $('pOutBox').hidden=!O.length;if(redraw($('pOut'),JSON.stringify(O)))$('pOut').replaceChildren(...O.map(([p,t,a,b])=>el('div',{className:'g'},el('div',{},el('strong',{textContent:p.name}),el('p',{className:'mut',textContent:t})),btn(b,'',e=>{e.currentTarget.disabled=true;person(p,a)}))))};
+LOAD.suhbat=async()=>{const r=await api('GET','chat?room='+encodeURIComponent(target));if(!r.ok||!redraw($('msgs'),JSON.stringify(r.list)))return;
+  $('msgs').replaceChildren(...(r.list.length?[...r.list].reverse().map(m=>el('div',{className:'g'},el('div',{},el('strong',{textContent:m.name}),el('span',{className:'mut',style:'font-size:13px',textContent:time(m.t)}),el('p',{style:'font-size:15px',textContent:m.text}),m.pid?muteBox(m):null),
+    sureBtn('O\'chirish',async()=>{const q=await api('POST','unchat',{room:target,i:m.i});say('cMsg',q.ok?'Xabar o\'chirildi.':FAIL,!q.ok);$('msgs').dataset.key='';LOAD.suhbat()}))):[none1('Hali xabar yo\'q.')]))};
+
+/* ---------- tug'ilgan kun ---------- */
+function renderBday(){const b=R?.set.bday;$('bNow').hidden=!b;if(b)$('bNow').replaceChildren(el('h2',{textContent:`Hozir: ${b.n}, ${b.a} yosh`}),el('p',{className:'mut',textContent:`${time(b.till)} gacha davom etadi.`}),el('div',{className:'row',style:'margin-top:12px'},sureBtn('Bayramni tugatish',()=>save({bday:null},'bMsg','Bayram tugatildi'))))}
+$('bForm').onsubmit=async e=>{e.preventDefault();const n=$('bName').value.trim(),a=+$('bAge').value,w=where();if(!n)return;const r=await api('POST','settings',{...to(),bday:{n,a,h:+$('bH').value}});say('bMsg',r.ok?`Bayram boshlandi: ${n}, ${a} yosh. ${w}.`:FAIL,!r.ok);if(r.ok)$('bForm').reset();loadRoom()};
+
+/* ---------- statistika ---------- */
+let sDays=7;
+for(const d of[7,30])$('d'+d).onclick=()=>{sDays=d;for(const x of[7,30]){$('d'+x).setAttribute('aria-pressed',x===d);$('d'+x).classList.toggle('pri',x===d)}LOAD.statistika()};
+LOAD.statistika=async()=>{const n=sDays,r=await api('GET',`stats?days=${n}${one?'&room='+encodeURIComponent(target):''}`);if(n!==sDays)return;if(!r.ok){$('stNum').replaceChildren(none1(FAIL));return}
+  const P=ROOMS.map(([k,t])=>[t,r.places[k]||0]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),num=(v,t)=>el('div',{},el('b',{textContent:v}),t),today=r.days.at(-1).n,mx=Math.max(1,...r.days.map(d=>d.n)),top=r.days.findLastIndex(d=>d.n===mx),dm=d=>d.slice(8)+'.'+d.slice(5,7);
+  $('stNum').replaceChildren(num(r.people,`kishi, ${n} kunda`),num(today,'kishi bugun'),P.length?num(P[0][0],'eng ko\'p kirilgan xona'):'');
+  $('stDays').replaceChildren(...(r.people?[el('div',{className:'cols'},...r.days.map((d,i)=>{const c=el('div',{tabIndex:0,className:i===top?'top':''},el('i',{style:`height:${d.n/mx*100}%`}),el('span',{textContent:`${dm(d.d)}: ${d.n} kishi`}));c.setAttribute('role','img');c.setAttribute('aria-label',`${dm(d.d)}: ${d.n} kishi`);return c})),
+    el('div',{className:'xs'},...r.days.map((d,i)=>el('span',{textContent:n===7||(n-1-i)%7===0?dm(d.d):''})))]:[none1('Hali hech kim kirmagan.')]));
+  const mp=P[0]?.[1]||1;$('stRooms').replaceChildren(P.length?el('div',{className:'bars'},...P.flatMap(([t,v])=>[el('span',{textContent:t}),el('div',{},el('i',{style:`width:calc((100% - 56px) * ${v/mp})`}),String(v))])):none1('Hali xonalarga kirilmagan.'));
+  $('stGBox').hidden=one;if(!one)$('stG').replaceChildren(r.groups.length?el('table',{},el('thead',{},el('tr',{},el('th',{textContent:'Guruh'}),el('th',{textContent:'Kishi'}),el('th',{textContent:'Xonalarga kirish'}))),el('tbody',{},...r.groups.slice(0,100).map(g=>el('tr',{},el('td',{},el('a',{href:pageOf(g.room,'#statistika'),textContent:g.room,style:'color:var(--bluet)'})),el('td',{textContent:g.n}),el('td',{textContent:g.ent}))))):none1('Hali ma\'lumot yo\'q.'))};
+
+/* ---------- Telegram ---------- */
+const code=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);$('tgCode').textContent=code;
+LOAD.telegram=async()=>{const r=await api('GET','tg');if(!r.ok)return;$('tgOn').hidden=!r.on;$('tgForm').hidden=r.on;$('tgWho').textContent=`Xabarlar @${r.bot} botidan ${r.name||'sizga'} ga keladi.`;$('tgOffBox').replaceChildren(sureBtn('Uzish',async()=>{await api('POST','tg',{act:'off'});say('tgMsg2','Bot uzildi.');LOAD.telegram()}))};
+$('tgTest').onclick=async()=>{const b=$('tgTest');b.disabled=true;const r=await api('POST','tg',{act:'test'});b.disabled=false;say('tgMsg2',r.ok?'Yuborildi. Telegram\'ni tekshiring.':'Yuborilmadi. Botni bloklamaganingizni tekshiring yoki qayta ulang.',!r.ok)};
+$('tgForm').onsubmit=async e=>{e.preventDefault();const b=e.submitter;if(b)b.disabled=true;say('tgMsg','Tekshirilmoqda…');const r=await api('POST','tg',{token:$('tgTok').value.trim(),code});if(b)b.disabled=false;
+  if(r.ok){$('tgTok').value='';say('tgMsg','');say('tgMsg2','Ulandi. Telegram\'ga birinchi xabar yuborildi.');LOAD.telegram();return}
+  say('tgMsg',{token:'Token noto\'g\'ri. BotFather bergan matnni to\'liq nusxalang.',code:`Kod hali kelmadi. ${r.bot?'@'+r.bot:'Botingiz'} ga ${code} deb yozing, keyin yana "Ulash" ni bosing.`,busy:'Bu bot boshqa dasturda ishlatilyapti. Muzey uchun yangi bot oching.',send:'Bot sizga yoza olmadi. Unga /start yuboring.'}[r.error]||'Telegram bilan aloqa yo\'q. Birozdan keyin urinib ko\'ring.',true)};
+
 /* ---------- kirish va chiqish ---------- */
 function show(){$('login').hidden=!!token;$('site').hidden=!token;if(token){renderRoom();route()}else $('logIn').focus()}
 function signOut(msg=''){token=null;store.set('pm_admin',null);groups=[];draws=[];R=null;gSeen=oneSeen=dSeen=filmSeen='';$('loginMsg').textContent=msg;show()}
@@ -312,7 +414,7 @@ $('loginForm').onsubmit=async e=>{e.preventDefault();const b=e.submitter||$('log
   if(r.ok&&r.token){token=r.token;store.set('pm_admin',token);$('passIn').value='';show();return}
   $('loginMsg').textContent=r.status===401?'Login yoki parol noto\'g\'ri.':r.error==='no_password'?'Admin paroli o\'rnatilmagan: Netlify\'da ADMIN_PASSWORD o\'zgaruvchisini qo\'shing.':r.status===404||r.status===405?'Sayt serversiz yuklangan. Uni "Netlifyga yuklash.bat" orqali yuklang.':r.status?`Serverda xato (${r.status}). Birozdan keyin urinib ko'ring.`:'Server bilan aloqa yo\'q.'};
 addEventListener('storage',e=>{if(e.key==='pm_admin'&&e.newValue!==token){token=e.newValue;show()}});
-setInterval(()=>{if(token&&!document.hidden){loadGroups();loadDraws()}},8000);
+setInterval(()=>{if(token&&!document.hidden){loadGroups();loadDraws();if(tab==='odamlar'||tab==='suhbat')LOAD[tab]()}},8000);
 show();
 </script>
 </body>

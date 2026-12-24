@@ -42,11 +42,29 @@ ADMIN SAYTI (muzey manzili oxiriga /admin qo'shiladi)
    - Login va parol bilan kiriladi. Login: admin. Kompyuterda ikkalasi qora
      oynada yoziladi (data/config.json da o'zgartiriladi). Netlify'da parol —
      ADMIN_PASSWORD, boshqa login kerak bo'lsa — ADMIN_LOGIN o'zgaruvchisi.
-   - "Guruhlar": ruxsat berish, rad etish, yopish, havolani nusxalash. Yopilgan
-     guruhda faqat birinchi kirgan odam qoladi, boshqalar chiqariladi.
+   - "Guruhlar": ruxsat berish, havolani nusxalash, bloklash va o'chirish.
+     Bloklangan guruhga hech kim kira olmaydi, ma'lumotlari saqlanib turadi,
+     "Blokdan chiqarish" bilan qaytariladi. O'chirilgan guruhning hamma
+     ma'lumoti yo'qoladi, qaytarib bo'lmaydi.
+   - "Yopish" guruh sahifasida ("Boshqarish"): ichida faqat birinchi kirgan
+     odam qoladi, boshqalar chiqariladi.
    - "Boshqarish" tugmasi guruhning o'z sahifasini ochadi: ruxsat, rasmlar,
      chizmalar, haykal, Yangi yil, fasl, musiqa va kino faqat shu guruhga
      ta'sir qiladi. Bosh sahifadagi bo'limlar esa hamma guruhlar uchun.
+   - "Xonalar": kinoteatr, kafe, hovli, chana tepaligi va boshqa zallarni
+     bloklash. Bitta guruhda yoki hammasida. Ichidagilar muzeyga qaytariladi.
+     Muzeyning o'zi doim ochiq.
+     Har bir xonaga vaqt ham belgilanadi, masalan kinoteatr 18:00-21:00
+     (Toshkent vaqti). Vaqti tugasa, xona o'zi yopiladi. Yopiq eshikda
+     qulf va "Eshik yopiq" yozuvi turadi.
+   - "Odamlar" (guruh sahifasida): odamni 5 daqiqaga chiqarish, bloklash yoki
+     yozishini 10 daqiqa, 1 soat, 1 kun taqiqlash.
+   - "Suhbat" (guruh sahifasida): oxirgi 60 xabar, yomonini o'chirish.
+   - "Tug'ilgan kun": ism va yosh yoziladi, zal bezaladi, tort chiqadi. Tort
+     oldida F - mushak. Belgilangan vaqtdan keyin o'zi tugaydi.
+   - "Statistika": kuniga necha kishi kirgani va qaysi xona ko'p ishlatilishi.
+   - "Telegram": o'z botingizni ulang, ruxsat so'ralsa xabar keladi. Bot
+     tokenini hech kimga bermang.
    - Kirgan admin muzey ichida ham "Admin" tugmasini ko'radi, u saytni ochadi.
 
 D) HAR BIR GURUHNING O'Z RASMLARI (faqat admin qo'shadi)

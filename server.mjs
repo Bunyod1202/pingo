@@ -35,14 +35,14 @@ if (oldArts) mem.set('arts', Array.isArray(oldArts) ? { v: 1, list: oldArts.map(
 const CINE = path.join(path.dirname(ARTS), 'cine.json');
 for (const [k, v] of Object.entries(readJSON(CINE, {}))) if (k.startsWith('cine/')) mem.set(k, v);
 const saveCine = () => fs.writeFileSync(CINE, JSON.stringify(Object.fromEntries([...mem].filter(([k]) => k.startsWith('cine/'))), null, 2));
-// guruhlarning yurakcha, izoh, natija, tasdiqlanmagan chizmalari va kirish ruxsati
-const ROOMS = path.join(DATA, 'rooms.json'), isRoom = k => /^(rm|dr|gr)\//.test(k);
+// guruhlarning yurakcha, izoh, natija, tasdiqlanmagan chizmalari, kirish ruxsati, statistikasi va Telegram sozlamasi
+const ROOMS = path.join(DATA, 'rooms.json'), isRoom = k => /^(rm|dr|gr|st|cfg)\//.test(k);
 for (const [k, v] of Object.entries(readJSON(ROOMS, {}))) if (isRoom(k)) mem.set(k, v);
 const saveRooms = () => { fs.writeFileSync(ROOMS + '.tmp', JSON.stringify(Object.fromEntries([...mem].filter(([k]) => isRoom(k))))); fs.renameSync(ROOMS + '.tmp', ROOMS); };
 const store = {
   async getJSON(k) { return mem.has(k) ? structuredClone(mem.get(k)) : null; },
   async setJSON(k, v) { mem.set(k, structuredClone(v)); if (k === 'arts') fs.writeFileSync(ARTS, JSON.stringify(v, null, 2)); else if (k.startsWith('cine/')) saveCine(); else if (isRoom(k)) saveRooms(); },
-  async del(k) { mem.delete(k); if (isRoom(k)) saveRooms(); },
+  async del(k) { const had = mem.delete(k); if (had && isRoom(k)) saveRooms(); else if (had && k.startsWith('cine/')) saveCine(); },
   async list(prefix) { return [...mem.keys()].filter(k => k.startsWith(prefix)); },
   async getBin(k) {
     const f = path.join(UP, path.basename(k));
@@ -66,6 +66,7 @@ function lanUrls() {
 const museum = createMuseum(store, {
   password: () => cfg.password,
   login: () => cfg.login,
+  tgApi: process.env.PM_TG_API, // faqat sinov uchun
   urls: () => lanUrls(),
   onDelete: a => { if (a.source && !ignored.includes(a.source)) { ignored.push(a.source); fs.writeFileSync(IGN, JSON.stringify(ignored, null, 2)); } },
 });
