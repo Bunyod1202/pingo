@@ -73,6 +73,7 @@ const museum = createMuseum(store, {
   password: () => cfg.password,
   login: () => cfg.login,
   tgApi: process.env.PM_TG_API, // faqat sinov uchun
+  tgIps: process.env.PM_TG_IPS?.split(','), // Telegram'ning zaxira manzillari (bo'lmasa — tayyor ro'yxat)
   urls: () => lanUrls(),
   onDelete: a => { if (a.source && !ignored.includes(a.source)) { ignored.push(a.source); fs.writeFileSync(IGN, JSON.stringify(ignored, null, 2)); } },
 });
