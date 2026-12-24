@@ -155,13 +155,26 @@ I) YANGI ZALLAR
    - Kulgi xonasi (foyening burchagidagi eshik): 9 ta bukilgan ko'zgu —
      semiz, tirriq, qiyshiq, katta bosh va boshqalar. Oldida F — qarash.
    - Karaoke (foyening burchagi): mikrofon oldida F bosiladi. YouTube
-     videosining havolasi qo'yiladi (nomi yozilsa, YouTube qidiruvi
-     ochiladi) yoki 5 ta tayyor qo'shiqdan biri tanlanadi. Hammada bir
+     videosining havolasi qo'yiladi yoki qo'shiq nomi yozib qidiriladi.
+     Natijalar shu oynada chiqishi uchun Admin -> YouTube qidiruvi
+     bo'limiga bepul Google kaliti qo'yiladi (qadamlari o'sha yerda;
+     kuniga 100 ta qidiruv). Kalitsiz YouTube yangi oynada ochiladi. Yoki 5 ta tayyor qo'shiqdan biri tanlanadi. Hammada bir
      vaqtda chalinadi, aytilganlari ro'yxatda qoladi. So'zi chiqishi
      uchun "karaoke" yozuvli video tanlang. 4 — qarsak. Ovoz eshitilishi
      uchun M (ovozli suhbat) yoqiladi.
    - Kosmos zali (foyening burchagi): oyda Space — baland sakrash,
-     havodagi 8 ta yulduz yig'iladi. Raketaga 4 kishi o'tirib uchadi.
+     havodagi 8 ta yulduz yig'iladi. Raketaga 4 kishi o'tirib uchadi:
+     u Yer, Merkuriy, Venera, Mars, Yupiter, Saturn, Uran va Neptun
+     atrofini bir martadan aylanib, Oyga qaytadi (taxminan 100 soniya).
+     "Oyga qaytish" bilan ertaroq tushsa ham bo'ladi.
+   - Karting (hovlidagi eshik yoki "Karting" tugmasi): mashina yonida F,
+     4 xil mashina, rangi avval personajning rangi. Kaska o'zi kiyiladi.
+     W — gaz, S — tormoz, A va D — burilish. "Poygani boshlash":
+     mashinada o'tirganlar (8 tagacha) 3 aylanish poyga qiladi. Eng tez
+     5 aylanish taxtada turadi. Hovli bloklansa, karting ham yopiladi.
+   - Til: kirish oynasida O'zbekcha, Русский, English. Tarjimalar
+     public/lang.txt faylida: o'zbekcha|ruscha|inglizcha. Kitoblar va
+     karaoke qo'shiqlari o'zbekcha qoladi.
    - Attraksionlar bog'i (foyening burchagi): charxpalak (16 kishi),
      karusel (8 kishi), arg'imchoq (4 kishi). F — minish va tushish.
 

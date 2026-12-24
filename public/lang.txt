@@ -1,0 +1,898 @@
+Pingvin muzeyi|Музей пингвина|Penguin Museum
+Yuklanmoqda…|Загрузка…|Loading…
+Qayta yuklash|Перезагрузить|Reload
+Taklif|Пригласить|Invite
+Kiyim|Одежда|Outfit
+Personaj|Персонаж|Character
+Admin|Админ|Admin
+Yordam|Помощь|Help
+To'liq ekran|Во весь экран|Full screen
+Guruhingiz|Ваша группа|Your group
+Boshqaruv|Управление|Controls
+yurish (yoki W, S)|ходьба (или W, S)|walk (or W, S)
+burilish (yoki A, D)|поворот (или A, D)|turn (or A, D)
+o'tirish, turish; eshik oldida — kirish; kafeda — olish; javon, avtomat va akvarium oldida — ishlatish|сесть, встать; у двери — войти; в кафе — взять; у полки, автомата и аквариума — использовать|sit, stand; at a door — enter; in the café — take; at a shelf, machine or aquarium — use
+rasmni yaqindan ko'rish|рассмотреть картину|look closely at a picture
+do'stlarga yozish|написать друзьям|write to friends
+ovozli suhbat: kirish, mikrofonni o'chirish va yoqish|голосовой чат: войти, выключить и включить микрофон|voice chat: join, mute and unmute
+sharlar, yorish|шарики, лопнуть|balloons, pop
+salom, raqs, sakrash, qarsak|привет, танец, прыжок, хлопки|wave, dance, jump, clap
+birga suratga tushish|фото вместе|take a group photo
+qor to'pi (qor yog'ganda yoki hovlida)|снежок (в снегопад или во дворе)|snowball (when it snows or in the yard)
+mushak (hovlida)|фейерверк (во дворе)|fireworks (in the yard)
+qarmoq tashlash va tortish|забросить и вытянуть удочку|cast and pull the fishing rod
+kafe stolida — menyu; turish uchun ↑|за столиком кафе — меню; встать — ↑|at a café table — menu; press ↑ to stand
+stol o'yini (kafeda)|настольная игра (в кафе)|board game (in the café)
+qor, shapka va qo'lqop|снег, шапки и варежки|snow, hats and mittens
+Polga, rasmga yoki o'rindiqqa bossangiz, pingvin o'zi boradi. Atrofga qarash uchun suring.|Нажмите на пол, картину или сиденье — пингвин дойдёт сам. Чтобы осмотреться, потяните экран.|Click the floor, a picture or a seat and the penguin walks there. Drag to look around.
+Joystik|Джойстик|Joystick
+— yurish va burilish.|— ходьба и повороты.|— walk and turn.
+Ekranni suring|Проведите по экрану|Swipe the screen
+— atrofga qarash.|— осмотреться.|— look around.
+Polga, rasmga, o'rindiqqa yoki eshikka bosing|Нажмите на пол, картину, сиденье или дверь|Tap the floor, a picture, a seat or a door
+— personaj o'zi boradi.|— персонаж дойдёт сам.|— your character walks there.
+O'ng pastdagi menyu|Меню справа внизу|Menu at the bottom right
+— kino, hovli, kafe, yangi zallar, surat, harakatlar va boshqalar.|— кино, двор, кафе, новые залы, фото, движения и другое.|— cinema, yard, café, new halls, photo, moves and more.
+Salom|Привет|Wave
+Raqs|Танец|Dance
+Sakrash|Прыжок|Jump
+Qarsak|Хлопать|Clap
+Tabassum qiling!|Улыбнитесь!|Smile!
+Joy tanlash|Выбрать место|Choose a seat
+Kino qo'yish|Включить кино|Play a film
+Stol o'yini|Настольная игра|Board game
+Surat tayyor — ko'rish|Фото готово — открыть|Photo ready — view
+3D muzey yuklanmoqda…|3D-музей загружается…|Loading the 3D museum…
+Do'stlaringiz yashirinyapti. Ko'zingizni yumib turing!|Друзья прячутся. Не подглядывайте!|Your friends are hiding. No peeking!
+🏁 Poygani boshlash|🏁 Начать гонку|🏁 Start the race
+Yaqindan ko'rish|Рассмотреть|Look closer
+Suhbat|Чат|Chat
+Kino|Кино|Cinema
+Hovli|Двор|Yard
+Kafe|Кафе|Café
+Zallar|Залы|Halls
+Chana|Санки|Sled
+Karting|Картинг|Karting
+Surat|Фото|Photo
+Bekinmachoq|Прятки|Hide & seek
+Ovozdan chiqish|Выйти из чата|Leave voice
+Ovozli suhbat|Голосовой чат|Voice chat
+Harakat|Движения|Moves
+Qor to'pi|Снежок|Snowball
+Sharlar|Шарики|Balloons
+Yorish|Лопнуть|Pop
+Mushak|Салют|Fireworks
+Qor|Снег|Snow
+Musiqa|Музыка|Music
+Muzeyga xush kelibsiz!|Добро пожаловать в музей!|Welcome to the museum!
+Ismingiz|Ваше имя|Your name
+Guruh ID si|ID группы|Group ID
+Yangi ID|Новый ID|New ID
+Do'stingiz ID bergan bo'lsa, o'shani yozing. Yangi guruhga avval faqat o'zingiz kirasiz, do'stlaringiz esa admin ruxsat bergandan keyin. Suhbatni admin ham ko'ra oladi.|Если друг дал вам ID, введите его. В новую группу сначала входите только вы, а друзья — после разрешения админа. Чат видит и админ.|If a friend gave you an ID, enter it. In a new group you are alone at first; friends can join once the admin allows it. The admin can also see the chat.
+Kim bo'lib kirasiz?|Кем вы будете?|Who will you be?
+O'g'il bola|Мальчик|Boy
+Qiz bola|Девочка|Girl
+Personajingiz|Ваш персонаж|Your character
+Rangi (kiyim, robotda — chiroqlar)|Цвет (одежда, у робота — огни)|Colour (clothes; lights for the robot)
+Muzeyga kirish|Войти в музей|Enter the museum
+← Oldingi|← Назад|← Previous
+Keyingi →|Далее →|Next →
+Yuborish|Отправить|Send
+Kiyimlar|Одежда|Outfits
+Rasm chizish|Рисование|Drawing
+Qalinligi|Толщина|Thickness
+Orqaga|Назад|Undo
+Tozalash|Очистить|Clear
+Pingvin kafe menyusi|Меню кафе «Пингвин»|Penguin Café menu
+Buyurtma berish|Заказать|Order
+Kutubxona|Библиотека|Library
+Boshqa kitob|Другая книга|Another book
+Musiqa avtomati|Музыкальный автомат|Jukebox
+To'xtatish|Остановить|Stop
+Mashina tanlang|Выберите машину|Choose a car
+Mashina va kaska rangi|Цвет машины и шлема|Car and helmet colour
+Hamma mashina bir xil tez, g'olibni mahorat hal qiladi. Ko'k yo'lakchalar ustidan o'tsangiz, tezlashasiz.|Все машины одинаково быстрые — всё решает мастерство. Синие дорожки дают ускорение.|All cars are equally fast, so skill decides. Drive over the blue strips for a boost.
+Qo'shiq tanlang|Выберите песню|Choose a song
+YouTube'dan qo'shiq|Песня с YouTube|Song from YouTube
+Qo'yish|Включить|Play
+Guruhda aytilganlar|Уже пели в группе|Sung in this group
+Tayyor qo'shiqlar|Готовые песни|Built-in songs
+So'zi ekranda chiqishi uchun YouTube'dan "karaoke" yozuvli videoni tanlang. Do'stlaringiz ovozingizni eshitishi uchun avval "Ovozli suhbat"ni yoqing.|Чтобы на экране были слова, выбирайте видео с пометкой «караоке». Чтобы друзья вас слышали, сначала включите «Голосовой чат».|Pick a video marked "karaoke" to see the lyrics. Turn on "Voice chat" first so your friends can hear you.
+Yangi X va O|Новые крестики-нолики|New tic-tac-toe
+Yangi shashka|Новые шашки|New checkers
+Taslim|Сдаться|Give up
+Do'stlarni taklif qilish|Пригласить друзей|Invite friends
+Do'stlarni taklif qilish hali yopiq. Admin ruxsat berishi bilan havola shu yerda chiqadi.|Приглашать друзей пока нельзя. Ссылка появится здесь, как только админ разрешит.|Inviting is not open yet. The link appears here once the admin allows it.
+Admin so'rasa, guruh ID si:|Если админ спросит, ID группы:|If the admin asks, the group ID is:
+Guruhni hamma uchun ochish|Открыть группу для всех|Open the group to everyone
+Do'stlaringiz siz bilan|Друзья должны быть с вами в|Your friends must be on
+bitta Wi-Fi|одной сети Wi-Fi|the same Wi-Fi
+tarmog'ida bo'lsin.|.|network.
+Quyidagi manzilni ularga yuboring — ular telefon yoki kompyuter brauzerida ochadi.|Отправьте им этот адрес — его открывают в браузере телефона или компьютера.|Send them this address to open in a phone or computer browser.
+Ism yozib kirishadi va pingvini sizning guruhingizda paydo bo'ladi. Xohlagancha do'st kira oladi.|Они введут имя, и их пингвин появится в вашей группе. Друзей может быть сколько угодно.|They enter a name and their penguin appears in your group. Any number of friends can join.
+Guruh ID si:|ID группы:|Group ID:
+Agar ochilmasa: Windows Firewall so'raganda|Если не открывается: когда спросит Windows Firewall, нажмите|If it does not open: when Windows Firewall asks, press
+Ruxsat berish|Разрешить|Allow
+ni bosing. Kompyuteringiz yoniq va muzey oynasi ochiq turishi kerak.|. Компьютер должен быть включён, а окно музея открыто.|. Keep your computer on and the museum window open.
+Joy tanlang|Выберите место|Choose a seat
+Ekran|Экран|Screen
+Xira joylar band. Joyni bossangiz, personajingiz borib o'tiradi.|Тусклые места заняты. Нажмите на место, и персонаж сядет.|Dim seats are taken. Tap a seat and your character sits down.
+Birga surat|Общее фото|Group photo
+Yuklab olish|Скачать|Download
+Guruh hali yopiq|Группа ещё закрыта|The group is not open yet
+Ruxsat berilishi bilan o'zingiz kirib qolasiz, sahifani yopmang.|Вы войдёте сами, как только дадут разрешение. Не закрывайте страницу.|You will enter automatically once allowed. Keep this page open.
+Boshqa ID bilan kirish|Войти с другим ID|Enter with another ID
+3D muzey zali|Зал 3D-музея|3D museum hall
+Hozir muzeyda|Сейчас в музее|In the museum now
+Guruh ID si — do'stlarni taklif qilish|ID группы — пригласить друзей|Group ID — invite friends
+Do'st taklif qilish|Пригласить друга|Invite a friend
+Personaj, ism va guruh|Персонаж, имя и группа|Character, name and group
+Admin sayti|Сайт админа|Admin site
+Mafiya o'yini|Игра «Мафия»|Mafia game
+Xabar yozing…|Напишите сообщение…|Write a message…
+Xabar|Сообщение|Message
+Yurish joystigi|Джойстик ходьбы|Walking joystick
+Menyu|Меню|Menu
+Muzli hovliga chiqish|Выйти в ледяной двор|Go to the icy yard
+Kafega kirish|Войти в кафе|Enter the café
+Kutubxona, Game zone, akvarium va kulgi xonasi|Библиотека, Game zone, аквариум и комната смеха|Library, Game zone, aquarium and mirror room
+Kartingga chiqish|Выйти на картинг|Go karting
+Birga suratga tushish (K)|Фото вместе (K)|Group photo (K)
+Bekinmachoq o'ynash|Играть в прятки|Play hide & seek
+Ovozli suhbatdan chiqish|Выйти из голосового чата|Leave voice chat
+Ovozli suhbat (M)|Голосовой чат (M)|Voice chat (M)
+Harakatlar (1–4)|Движения (1–4)|Moves (1–4)
+Qor to'pi otish (G)|Бросить снежок (G)|Throw a snowball (G)
+Sharlar (Y)|Шарики (Y)|Balloons (Y)
+Yorish (R)|Лопнуть (R)|Pop (R)
+Mushak otish (X)|Запустить салют (X)|Launch fireworks (X)
+Qor (U)|Снег (U)|Snow (U)
+Yopish|Закрыть|Close
+Masalan: Bunyod|Например: Анна|For example: Anna
+Masalan: sinf-7a|Например: klass-7a|For example: class-7a
+Izoh yozing…|Напишите комментарий…|Write a comment…
+Izoh|Комментарий|Comment
+Rasm chizish maydoni|Поле для рисования|Drawing area
+Rasm nomi|Название рисунка|Picture title
+Teleskop|Телескоп|Telescope
+Yaqinlashtirish|Приблизить|Zoom in
+Uzoqlashtirish|Отдалить|Zoom out
+Oldingisi|Предыдущая|Previous
+Keyingisi|Следующая|Next
+O'yin maydoni|Игровое поле|Game board
+Qo'shiq nomi yoki havolasi|Название песни или ссылка|Song title or link
+Guruh surati|Фото группы|Group picture
+Zallar bezatilmoqda…|Украшаем залы…|Decorating the halls…
+Deyarli tayyor…|Почти готово…|Almost ready…
+Xato yuz berdi. Sahifani qayta yuklab ko'ring.|Произошла ошибка. Перезагрузите страницу.|Something went wrong. Try reloading the page.
+Yuklab bo'lmadi. Internetni tekshirib, qayta yuklang.|Не удалось загрузить. Проверьте интернет и перезагрузите.|Could not load. Check your internet and reload.
+Tez orada|Скоро|Coming soon
+O'rindiq|Сиденье|Seat
+Gulxan yonida|У костра|By the campfire
+Kinoteatr|Кинотеатр|Cinema
+Muzli hovli|Ледяной двор|Icy yard
+Yangi zallar|Новые залы|New halls
+Kinoni admin qo'yadi|Кино включает админ|The admin picks the film
+Pingvin kinoteatri|Кинотеатр «Пингвин»|Penguin Cinema
+Muzeyga chiqish|Выход в музей|Back to the museum
+Popkorn va kola|Попкорн и кола|Popcorn and cola
+Kafedan olib keling|Возьмите в кафе|Get it from the café
+Bugun kinoda|Сегодня в кино|Showing today
+Joyingizni egallang|Займите своё место|Take your seat
+Pingvinlar oqshomi|Вечер пингвинов|Penguin night
+Do'stlar bilan birga|Вместе с друзьями|Together with friends
+Jimgina tomosha|Смотрим тихо|Quiet, please
+Yozishuv — chatda|Переписка — в чате|Talk in the chat
+Kinoteatrga o'tish|Перейти в кинотеатр|Go to the cinema
+Hovliga qaytish|Вернуться во двор|Back to the yard
+Foyega qaytish|Вернуться в фойе|Back to the foyer
+Muzeyga qaytish|Вернуться в музей|Back to the museum
+Foye|Фойе|Foyer
+Muzey|Музей|Museum
+Tayyorlanmoqda…|Готовится…|Getting ready…
+Bu videoni egasi boshqa saytlarda ko'rsatishga ruxsat bermagan. Boshqasini tanlang.|Автор запретил показ этого видео на других сайтах. Выберите другое.|The owner does not allow this video on other sites. Choose another one.
+Video topilmadi yoki o'chirilgan.|Видео не найдено или удалено.|Video not found or deleted.
+YouTube'ga ulanib bo'lmadi. Internetni tekshiring.|Нет связи с YouTube. Проверьте интернет.|Could not reach YouTube. Check your internet.
+Davom|Дальше|Resume
+Pauza|Пауза|Pause
+Ovozni yoqish|Включить звук|Unmute
+Ovozsiz|Без звука|Mute
+Admin yangi kino qo'ydi|Админ включил новое кино|The admin started a new film
+Zalga qaytish|Вернуться в зал|Back to the hall
+Katta ekran|Большой экран|Big screen
+Nomsiz asar|Без названия|Untitled
+Bo'sh|Пусто|Empty
+Devorlar hozircha bo'sh — admin rasm yuklasa, shu yerda paydo bo'ladi.|Стены пока пусты — картины появятся, когда админ их загрузит.|The walls are empty for now — pictures appear when the admin uploads them.
+Pingvin|Пингвин|Penguin
+Ayiqcha|Мишка|Bear
+Mushuk|Кот|Cat
+Robot|Робот|Robot
+Bola|Ребёнок|Kid
+Siz|Вы|You
+Musiqani yoqish|Включить музыку|Music on
+Musiqani o'chirish|Выключить музыку|Music off
+Qor to'pi otish uchun qorni yoqing (U) yoki muzli hovliga chiqing.|Чтобы бросать снежки, включите снег (U) или выйдите в ледяной двор.|To throw snowballs, turn on the snow (U) or go to the icy yard.
+Akvarium|Аквариум|Aquarium
+Kulgi xonasi|Комната смеха|Mirror room
+Chana tepaligi|Горка для санок|Sledding hill
+Karaoke|Караоке|Karaoke
+Kosmos zali|Зал космоса|Space hall
+Attraksionlar bog'i|Парк аттракционов|Amusement park
+Attraksionlar|Аттракционы|Rides
+Do'stlaringizga xabar ketmadi, birozdan keyin qayta urinib ko'ring.|Друзья не получили сигнал, попробуйте чуть позже.|Your friends were not notified. Try again in a moment.
+Popkorn|Попкорн|Popcorn
+Kola|Кола|Cola
+Pingvin kafe|Кафе «Пингвин»|Penguin Café
+Oshxona|Кухня|Kitchen
+Burger · Lavash · Pitsa · Shashlik|Бургер · Лаваш · Пицца · Шашлык|Burger · Wrap · Pizza · Kebab
+Osh · Somsa · Manti|Плов · Самса · Манты|Plov · Samsa · Manti
+Choy · Kofe · Limonad · Kola|Чай · Кофе · Лимонад · Кола|Tea · Coffee · Lemonade · Cola
+Muzqaymoq · Ponchik · Paxlava|Мороженое · Пончик · Пахлава|Ice cream · Donut · Baklava
+Tortlar: 4 xil|Торты: 4 вида|Cakes: 4 kinds
+Stolga o'tiring — ofitsiant o'zi keladi|Садитесь за стол — официант подойдёт сам|Sit at a table — the waiter will come
+Burger|Бургер|Burger
+Lavash|Лаваш|Wrap
+Pitsa|Пицца|Pizza
+Shashlik|Шашлык|Kebab
+Osh|Плов|Plov
+Somsa|Самса|Samsa
+Fri kartoshka|Картофель фри|French fries
+Ko'k choy|Зелёный чай|Green tea
+Kofe|Кофе|Coffee
+Limonad|Лимонад|Lemonade
+Apelsin sharbati|Апельсиновый сок|Orange juice
+Issiq shokolad|Горячий шоколад|Hot chocolate
+Muzqaymoq|Мороженое|Ice cream
+Ponchik|Пончик|Donut
+Paxlava|Пахлава|Baklava
+Keks|Кекс|Muffin
+Shokoladli tort|Шоколадный торт|Chocolate cake
+Qulupnayli tort|Клубничный торт|Strawberry cake
+Asalli tort|Медовик|Honey cake
+Napoleon|Наполеон|Napoleon cake
+Manti|Манты|Manti
+Taomlar|Блюда|Food
+Ichimliklar|Напитки|Drinks
+Shirinliklar|Сладости|Sweets
+Tortlar|Торты|Cakes
+Buyurtmangiz tayyorlanyapti, ofitsiant hozir olib keladi.|Заказ готовится, официант сейчас принесёт.|Your order is being made; the waiter will bring it soon.
+4 tagacha taom, ichimlik va shirinlik tanlang.|Выберите до 4 блюд, напитков и сладостей.|Choose up to 4 dishes, drinks and sweets.
+Buyurtma qabul qilindi! Birozdan keyin olib kelinadi.|Заказ принят! Скоро принесут.|Order received! It will arrive shortly.
+Yoqimli ishtaha!|Приятного аппетита!|Enjoy your meal!
+Hammasi yeb bo'lindi! Yana buyurtma qilish uchun F ni bosing.|Всё съедено! Чтобы заказать ещё, нажмите F.|All eaten! Press F to order again.
+Katta qorbobo tayyor bo'ldi!|Большой снеговик готов!|The big snowman is ready!
+Izohni o'chirish|Удалить комментарий|Delete comment
+Biroz sekinroq yozing.|Пишите чуть медленнее.|Slow down a little.
+Izoh yuborilmadi.|Комментарий не отправлен.|Comment not sent.
+Do'ppi|Тюбетейка|Doppi cap
+Qorbobo qalpog'i|Шапка Деда Мороза|Santa hat
+Silindr|Цилиндр|Top hat
+Kafedagi stol o'yinida yuting|Выиграйте настольную игру в кафе|Win a board game in the café
+Oltin toj|Золотая корона|Golden crown
+Baliq ovida 15 ta baliq tuting|Поймайте 15 рыб|Catch 15 fish
+Baliqchi shlyapasi|Шляпа рыбака|Fisher hat
+Baliq ovida 5 ta baliq tuting|Поймайте 5 рыб|Catch 5 fish
+Ko'zoynak|Очки|Glasses
+Quyosh ko'zoynagi|Солнечные очки|Sunglasses
+Hovlida mushak oting|Запустите салют во дворе|Launch fireworks in the yard
+Yulduz ko'zoynak|Очки-звёзды|Star glasses
+Rasm chizib, adminga yuboring|Нарисуйте и отправьте админу|Draw a picture and send it to the admin
+Qanotcha|Крылышки|Wings
+Oltin baliq tuting|Поймайте золотую рыбку|Catch a goldfish
+Qahramon plashi|Плащ героя|Hero cape
+Baliq ovida 10 ta baliq tuting|Поймайте 10 рыб|Catch 10 fish
+Sovg'a qopi|Мешок с подарками|Gift sack
+Qorbobo uchun 3 ta dumaloq dumalating|Скатайте 3 кома для снеговика|Roll 3 balls for the snowman
+Qulflangan kiyimlar o'yinlar orqali ochiladi — shartlari tagida yozilgan.|Закрытая одежда открывается в играх — условия указаны под ней.|Locked outfits are won in games — see the note under each one.
+Eshik yopiq|Дверь закрыта|Door closed
+Muzeyda bayram!|В музее праздник!|Party in the museum!
+Yangi yilingiz bilan!|С Новым годом!|Happy New Year!
+Yangi yilingiz bilan! 🎉|С Новым годом! 🎉|Happy New Year! 🎉
+Yangi yilga 10 daqiqa qoldi — hovliga chiqing, mushak bo'ladi!|До Нового года 10 минут — выходите во двор, будет салют!|10 minutes to New Year — come to the yard for fireworks!
+Yangi yilga!|До Нового года!|To New Year!
+Mushak faqat hovlida otiladi.|Салют запускают только во дворе.|Fireworks work only in the yard.
+Rasm burchagi|Уголок рисования|Drawing corner
+Chizish|Рисовать|Draw
+Mushak otish|Запустить салют|Launch fireworks
+Osmonga qarash|Посмотреть на небо|Look at the sky
+Qor dumalog'i|Снежный ком|Snow ball
+Qor uyumi|Сугроб|Snow pile
+Tashlab ketish|Бросить|Drop it
+Dumaloq yasash|Слепить ком|Make a ball
+Qorbobo tayyor|Снеговик готов|Snowman is ready
+Ustiga qo'yish|Поставить сверху|Put on top
+Ajoyib!|Отлично!|Great!
+Dumaloq kerak|Нужен ком|Needs a ball
+Qo'shiq tanlash|Выбрать песню|Choose a song
+Siz ham chizing!|Рисуйте и вы!|Draw something too!
+Mayda baliq|Мелкая рыбка|Small fish
+Olabug'a|Окунь|Perch
+Katta cho'rtan|Большая щука|Big pike
+Eski etik|Старый сапог|Old boot
+OLTIN BALIQ|ЗОЛОТАЯ РЫБКА|GOLDFISH
+Erta tortdingiz — baliq hali ilinmagan edi.|Рано потянули — рыба ещё не клюнула.|Too early — no bite yet.
+Eski etik ilindi 🥾 Yana urinib ko'ring!|Попался старый сапог 🥾 Попробуйте ещё!|You caught an old boot 🥾 Try again!
+Baliq qochib ketdi!|Рыба сорвалась!|The fish got away!
+Qorbobo tayyor! Birozdan keyin yangisini yasash mumkin.|Снеговик готов! Чуть позже можно слепить нового.|The snowman is ready! You can build a new one soon.
+Dumaloqni qorda dumalating: yurganingiz sari kattalashadi!|Катайте ком по снегу: чем дальше, тем он больше!|Roll the ball in the snow: it grows as you walk!
+Avval qor uyumidan dumaloq boshlang.|Сначала возьмите ком у сугроба.|Start a ball at the snow pile first.
+Qorbobo tayyor! 10 daqiqadan keyin yangisini yasash mumkin.|Снеговик готов! Нового можно слепить через 10 минут.|The snowman is ready! You can build a new one in 10 minutes.
+Dumaloq yetib bormadi, qayta urinib ko'ring.|Не получилось, попробуйте ещё раз.|That did not work, try again.
+o'rta|средний|medium
+Dumaloq tayyor! Endi uni qorbobo joyiga olib boring.|Ком готов! Теперь отнесите его к снеговику.|The ball is ready! Take it to the snowman.
+♪ Musiqa ♪|♪ Музыка ♪|♪ Music ♪
+O'chirg'ich (oq)|Ластик (белый)|Eraser (white)
+Tayyor rasmni admin ko'rib, devorga iladi.|Админ посмотрит рисунок и повесит на стену.|The admin will review the drawing and hang it on the wall.
+Avval biror narsa chizing.|Сначала что-нибудь нарисуйте.|Draw something first.
+Yuborilmoqda…|Отправляем…|Sending…
+Yuborib bo'lmadi. Qayta urinib ko'ring.|Не удалось отправить. Попробуйте ещё раз.|Could not send. Try again.
+Rasmingiz adminga yuborildi. Tasdiqlansa, devorga ilinadi!|Рисунок отправлен админу. После одобрения он появится на стене!|Your drawing was sent to the admin. Once approved, it goes on the wall!
+Kuy tanlang — shu yerdagi hamma birga eshitadi.|Выберите мелодию — её услышат все в этом зале.|Choose a tune — everyone here hears it together.
+Avtomatda hali qo'shiq yo'q. Admin → Musiqa bo'limida “Kafe avtomatiga” belgilab MP3 yuklash kerak.|В автомате пока нет песен. Их добавляет админ.|The jukebox is empty. The admin can add songs.
+Qo'shiqni qo'yib bo'lmadi.|Не удалось включить песню.|Could not play the song.
+Raqib kerak: do'stingiz shu stolga o'tirsin.|Нужен соперник: пусть друг сядет за этот стол.|You need an opponent: ask a friend to sit at this table.
+O'yinni tanlang.|Выберите игру.|Choose a game.
+Durang!|Ничья!|Draw!
+Siz yutdingiz! 🎉|Вы выиграли! 🎉|You won! 🎉
+Sizning navbatingiz — urish majburiy.|Ваш ход — бить обязательно.|Your turn — you must capture.
+Sizning navbatingiz.|Ваш ход.|Your turn.
+Yurish yetib bormadi, qayta bosing.|Ход не дошёл, нажмите ещё раз.|The move did not go through, try again.
+Raqib hali stolga o'tirmagan.|Соперник ещё не сел за стол.|Your opponent is not at the table yet.
+Bu stolda o'yin ketyapti.|За этим столом уже играют.|A game is already on at this table.
+O'yin boshlanmadi.|Игра не началась.|The game did not start.
+Avval kafedagi stolga o'tiring.|Сначала сядьте за стол в кафе.|Sit at a café table first.
+Ertaklar|Сказки|Fairy tales
+Hikoyalar|Рассказы|Stories
+Latifalar|Шутки|Jokes
+Tabiat|Природа|Nature
+Koinot|Космос|Space
+Bilim|Знания|Knowledge
+Chiqish|Выход|Exit
+Bilim — aql chirog'i|Знание — свет ума|Knowledge lights the mind
+Oz-oz o'rganib dono bo'lur|Мудрость приходит шаг за шагом|Little by little, one grows wise
+Kitob javoni|Книжная полка|Bookshelf
+Kitob tanlash|Выбрать книгу|Choose a book
+Kitoblar ro'yxati|Список книг|Book list
+Tanlash|Выбрать|Choose
+Kutubxona kreslosi|Кресло в библиотеке|Library armchair
+Kitoblar ochilmadi. Muzey serverini qayta ishga tushiring.|Книги не открылись. Попробуйте позже.|The books did not open. Try again later.
+Hammasi|Все|All
+Tugatish|Закончить|Finish
+Ilon|Змейка|Snake
+Strelkalar yoki surish — burilish. Baliqlarni yeb o'sing!|Стрелки или свайп — поворот. Ешьте рыбок и растите!|Arrows or swipe to turn. Eat fish and grow!
+Sakra, pingvin!|Прыгай, пингвин!|Jump, penguin!
+Bo'sh joy (Space), ↑ yoki ekranga bosish — sakrash.|Пробел, ↑ или касание — прыжок.|Space, ↑ or tap to jump.
+Muz g'ishtlar|Ледяные кирпичи|Ice bricks
+← → yoki barmoq bilan taxtachani suring.|Двигайте платформу ← → или пальцем.|Move the paddle with ← → or your finger.
+Strelkalar yoki surish. Bir xil sonlarni qo'shing.|Стрелки или свайп. Складывайте одинаковые числа.|Arrows or swipe. Merge equal numbers.
+Yumshoq pufik|Мягкий пуфик|Soft pouf
+F — o'ynash|F — играть|F — play
+Guruh rekordlari|Рекорды группы|Group records
+O'yin tugadi|Игра окончена|Game over
+Guruh rekordi! 🏆|Рекорд группы! 🏆|Group record! 🏆
+O'z rekordingiz!|Ваш личный рекорд!|Your personal best!
+Yana o'ynash uchun bosing|Нажмите, чтобы сыграть ещё|Press to play again
+Boshlash uchun bosing|Нажмите, чтобы начать|Press to start
+Masxaraboz baliq aktiniyalar orasida yashaydi.|Рыба-клоун живёт среди актиний.|Clownfish live among sea anemones.
+Meduzaning yuragi ham, miyasi ham yo'q.|У медузы нет ни сердца, ни мозга.|Jellyfish have no heart and no brain.
+Akulaning skeleti suyakdan emas, tog'aydan iborat.|Скелет акулы состоит из хряща, а не из костей.|A shark's skeleton is cartilage, not bone.
+Dengiz toshbaqalari tuxum qo'yish uchun o'zi tug'ilgan sohilga qaytadi.|Морские черепахи откладывают яйца на том берегу, где родились.|Sea turtles return to the beach where they were born to lay eggs.
+Baliqlar ko'zini yummasdan dam oladi: ko'pchiligida qovoq yo'q.|Рыбы отдыхают с открытыми глазами: у большинства нет век.|Fish rest with open eyes: most have no eyelids.
+Dengiz otlarida bolalarni ota ko'tarib yuradi.|У морских коньков потомство вынашивает отец.|In seahorses, the father carries the babies.
+Akula|Акула|Shark
+Qadimgi ustunlar|Древние колонны|Ancient columns
+Toshbaqa|Черепаха|Turtle
+Cho'kkan kema|Затонувший корабль|Sunken ship
+Skat|Скат|Ray
+Xazina sandig'i|Сундук с сокровищами|Treasure chest
+Akvarium oldida|У аквариума|By the aquarium
+O'ynash|Играть|Play
+Kuy tanlash|Выбрать мелодию|Choose a tune
+Akulali havza|Бассейн с акулой|Shark tank
+Toshbaqali havza|Бассейн с черепахой|Turtle tank
+Skatli havza|Бассейн со скатом|Ray tank
+Yem berish|Покормить|Feed
+Semiz ko'zgu|Толстое зеркало|Wide mirror
+Voy, kim buncha ko'p pitsa yedi?|Ой, кто съел столько пиццы?|Oh, who ate all that pizza?
+Tirriq ko'zgu|Худое зеркало|Skinny mirror
+Makaron bo'lib qolibsiz!|Вы стали макарониной!|You turned into a noodle!
+Qiyshiq ko'zgu|Кривое зеркало|Crooked mirror
+To'g'ri turing-da!|Стойте же ровно!|Stand up straight!
+Katta bosh|Большая голова|Big head
+Aql sig'may ketibdi!|Ум уже не помещается!|Too many brains to fit!
+Ko'p pingvin|Много пингвинов|Many penguins
+Shuncha egizagingiz bor ekan!|Сколько у вас близнецов!|So many twins!
+Pakana ko'zgu|Зеркало-коротышка|Short mirror
+Yerdan bitta qarich!|От горшка два вершка!|Tiny as a button!
+Novcha ko'zgu|Зеркало-великан|Tall mirror
+Shiftga boshingiz tegmasin!|Не ударьтесь о потолок!|Mind the ceiling!
+To'lqinli ko'zgu|Волнистое зеркало|Wavy mirror
+Suv ostidamisiz?|Вы под водой?|Are you underwater?
+Boshi pastda|Вверх ногами|Upside down
+Dunyo ag'darilib ketdi!|Мир перевернулся!|The world has flipped!
+9 ta ko'zgu — 9 xil siz|9 зеркал — 9 разных вас|9 mirrors — 9 different yous
+Ha-ha-ha!|Ха-ха-ха!|Ha-ha-ha!
+Raqsga tushib ko'ring|Попробуйте станцевать|Try dancing
+Qarash|Смотреть|Look
+Velosiped|Велосипед|Bike
+KATTA YO'L|БОЛЬШАЯ ТРАССА|MAIN RUN
+DO'NGLIKLAR|ТРАМПЛИНЫ|BUMPS
+EGRI TARNOV|ИЗВИЛИСТЫЙ ЖЁЛОБ|TWISTY CHUTE
+MARRA|ФИНИШ|FINISH
+Chanalar|Санки|Sleds
+Do'stingiz|Ваш друг|Your friend
+"Haydash" ni bosib velosipedga mining. Do'stingiz orqangizga o'tirishi mumkin!|Нажмите «Ехать», чтобы сесть на велосипед. Друг может сесть сзади!|Press "Ride" to get on the bike. A friend can sit behind you!
+Chanani arqonidan tortib tepaga chiqing. Do'stingiz ustiga o'tirishi mumkin!|Тяните санки за верёвку на горку. Друг может сесть сверху!|Pull the sled up the hill by its rope. A friend can sit on it!
+Joystik: tepaga — pedal, chap-o'ng — burish, pastga — tormoz.|Джойстик: вверх — педали, влево-вправо — поворот, вниз — тормоз.|Joystick: up to pedal, left-right to steer, down to brake.
+↑ pedal bosish, ← → burish, ↓ tormoz.|↑ педали, ← → поворот, ↓ тормоз.|↑ pedal, ← → steer, ↓ brake.
+Joystik: chap-o'ng — burish, pastga — tormoz, tepaga — turtinish.|Джойстик: влево-вправо — поворот, вниз — тормоз, вверх — оттолкнуться.|Joystick: left-right to steer, down to brake, up to push off.
+← → burish, ↓ tormoz, ↑ oyoq bilan turtinish.|← → поворот, ↓ тормоз, ↑ оттолкнуться ногой.|← → steer, ↓ brake, ↑ push with your foot.
+Bu chanada joy qolmagan.|На этих санках нет места.|No room on this sled.
+Uchish|Поехали|Go
+Haydash|Ехать|Ride
+Chanadasiz|Вы на санках|On the sled
+Velosipeddasiz|Вы на велосипеде|On the bike
+Tushish|Сойти|Get off
+Chanani qo'yish|Оставить санки|Leave the sled
+Velosipedni qo'yish|Оставить велосипед|Leave the bike
+Itarib yuborish|Подтолкнуть|Push
+Birga uchish|Ехать вместе|Go together
+Birga haydash|Ехать вместе|Ride together
+Chana sizda|Санки у вас|You have a sled
+Velosiped sizda|Велосипед у вас|You have a bike
+Ustiga o'tirish|Сесть сверху|Sit on it
+Yoniga o'tirish|Сесть рядом|Sit beside
+Velosiped bog'i|Велопарк|Bike park
+Velosipedlar|Велосипеды|Bikes
+Velosiped olish|Взять велосипед|Take a bike
+Cho'milish ko'li|Озеро для купания|Swimming lake
+Ko'l|Озеро|Lake
+Halqalar|Круги|Rings
+Kuzgi bog'|Осенний парк|Autumn park
+Sayr|Прогулка|Walk
+Zontiklar|Зонтики|Umbrellas
+Bog' skameykasi|Скамейка в парке|Park bench
+Qahva|Кофе|Coffee
+Kakao|Какао|Cocoa
+Choy|Чай|Tea
+Stakan tashlandi. Yana ichimlik olishingiz mumkin.|Стакан выброшен. Можно взять ещё напиток.|Cup thrown away. You can get another drink.
+Zontik sizda. Yo'lak bo'ylab sayr qiling!|Зонт у вас. Прогуляйтесь по дорожке!|You have an umbrella. Take a walk along the path!
+Zontik joyiga qo'yildi.|Зонт на месте.|Umbrella returned.
+Qaytarish|Вернуть|Return
+Chana olish|Взять санки|Take a sled
+Zontik olish|Взять зонт|Take an umbrella
+Suzish halqalari|Круги для плавания|Swim rings
+Ko'lga borish|К озеру|To the lake
+Ichimlik qo'lingizda|Напиток у вас в руке|Drink in hand
+Qahva vagoni|Вагончик с кофе|Coffee cart
+Stakanni tashlash|Выбросить стакан|Throw away the cup
+Ko'prikcha|Мостик|Pier
+Suvga sakrash|Прыгнуть в воду|Jump in the water
+Cho'milyapsiz|Вы купаетесь|You are swimming
+Suv sepish|Брызгаться|Splash
+Yomg'ir yog'yapti! Eshik oldidagi ustundan zontik oling.|Идёт дождь! Возьмите зонт на стойке у двери.|It is raining! Take an umbrella from the stand by the door.
+Voy! Ehtiyot bo'ling!|Ой! Осторожно!|Oops! Careful!
+Oy|Луна|Moon
+Yerning yo'ldoshi. Undagi kraterlar milliardlab yillar davomida tushgan toshlardan qolgan.|Спутник Земли. Её кратеры оставили камни, падавшие миллиарды лет.|Earth's satellite. Its craters were left by rocks falling over billions of years.
+27 kun|27 дней|27 days
+Merkuriy|Меркурий|Mercury
+Quyoshga eng yaqin va eng kichik sayyora.|Самая близкая к Солнцу и самая маленькая планета.|The smallest planet and the closest to the Sun.
+88 kun|88 дней|88 days
+Venera|Венера|Venus
+Eng issiq sayyora: yuzasi 465 °C atrofida. Boshqalarga teskari aylanadi.|Самая жаркая планета: около 465 °C. Вращается в обратную сторону.|The hottest planet: about 465 °C. It spins the opposite way.
+225 kun|225 дней|225 days
+Mars|Марс|Mars
+Qizil sayyora. Undagi Olimp vulqoni balandligi taxminan 22 km.|Красная планета. Высота вулкана Олимп — около 22 км.|The red planet. Its volcano Olympus Mons is about 22 km high.
+687 kun|687 дней|687 days
+Yupiter|Юпитер|Jupiter
+Eng katta sayyora. Katta Qizil Dog' — Yerdan ham katta bo'ron.|Самая большая планета. Большое Красное Пятно — буря больше Земли.|The largest planet. The Great Red Spot is a storm bigger than Earth.
+12 yil|12 лет|12 years
+Saturn|Сатурн|Saturn
+Halqalari asosan muz bo'laklari va toshlardan iborat.|Кольца состоят в основном из льда и камней.|Its rings are mostly ice and rocks.
+29 yil|29 лет|29 years
+Uran|Уран|Uranus
+Yonboshlab aylanadi, go'yo dumalab ketayotgandek.|Вращается лёжа на боку, словно катится.|It spins on its side, as if rolling.
+84 yil|84 года|84 years
+Neptun|Нептун|Neptune
+Eng uzoq sayyora. Shamoli soatiga 2 000 km gacha yetadi.|Самая далёкая планета. Ветер до 2 000 км/ч.|The farthest planet. Winds reach 2,000 km/h.
+165 yil|165 лет|165 years
+Mafiya|Мафия|Mafia
+Tunda sheriklaringiz bilan bir kishini tanlaysiz. Kunduzi sezdirmang!|Ночью вы с напарниками выбираете жертву. Днём не выдайте себя!|At night you and your partners choose someone. By day, do not give yourself away!
+Shifokor|Доктор|Doctor
+Tunda bir kishini qutqarasiz (o'zingizni ham mumkin).|Ночью вы спасаете одного человека (можно себя).|At night you save one person (yourself too).
+Komissar|Комиссар|Detective
+Tunda bir kishini tekshirasiz: u mafiyami yoki yo'q.|Ночью вы проверяете одного: мафия он или нет.|At night you check one person: mafia or not.
+Tinch aholi|Мирный житель|Citizen
+Kunduzi kuzating, gaplashing va mafiyani toping.|Днём наблюдайте, обсуждайте и ищите мафию.|By day, watch, talk and find the mafia.
+Yumshoq yostiqcha|Мягкая подушка|Soft cushion
+MAFIYA|МАФИЯ|MAFIA
+Kamida 5 kishi yostiqchalarga o'tirishi kerak.|На подушки должны сесть минимум 5 человек.|At least 5 people must sit on the cushions.
+O'yin allaqachon ketyapti.|Игра уже идёт.|The game is already on.
+Avval yostiqchaga o'tiring.|Сначала сядьте на подушку.|Sit on a cushion first.
+Vaqt tugadi.|Время вышло.|Time is up.
+Uni tanlab bo'lmaydi.|Его нельзя выбрать.|You cannot choose them.
+Siz o'yindan chiqqansiz.|Вы выбыли из игры.|You are out of the game.
+Yetib bormadi, qayta bosing.|Не дошло, нажмите ещё раз.|That did not go through, try again.
+🌅 Tun tinch o'tdi.|🌅 Ночь прошла спокойно.|🌅 The night was quiet.
+💉 Shifokor bir kishini qutqarib qoldi!|💉 Доктор спас человека!|💉 The doctor saved someone!
+🗳️ Ovozlar teng — hech kim chiqmadi.|🗳️ Голоса поровну — никто не выбыл.|🗳️ A tie — nobody is out.
+🕶️ Mafiya|🕶️ Мафия|🕶️ Mafia
+O'yinni boshlash|Начать игру|Start the game
+Qoidalar|Правила|Rules
+Har kimga maxfiy rol tushadi. Uni hech kimga aytmang.|Каждый получает тайную роль. Никому её не говорите.|Everyone gets a secret role. Do not tell anyone.
+🌙 Tunda mafiya bir kishini tanlaydi, shifokor qutqaradi, komissar tekshiradi.|🌙 Ночью мафия выбирает, доктор спасает, комиссар проверяет.|🌙 At night the mafia chooses, the doctor saves, the detective checks.
+☀️ Kunduzi hamma suhbatda gaplashadi, keyin ovoz beradi. Eng ko'p ovoz olgan chiqadi.|☀️ Днём все обсуждают и голосуют. Выбывает тот, у кого больше голосов.|☀️ By day everyone talks, then votes. Whoever gets the most votes is out.
+Mafiya qolmasa — aholi yutadi. Mafiya qolganlarga teng bo'lsa — mafiya yutadi.|Мафии нет — победа жителей. Мафии столько же, сколько остальных, — победа мафии.|No mafia left — citizens win. Mafia equal to the rest — mafia wins.
+🕶️ Mafiya yutdi!|🕶️ Мафия победила!|🕶️ The mafia won!
+🎉 Aholi yutdi!|🎉 Жители победили!|🎉 The citizens won!
+Siz o'yindan chiqdingiz. Endi kuzatib turing.|Вы выбыли. Теперь наблюдайте.|You are out. Now just watch.
+Siz yutdingiz! 🏆|Вы победили! 🏆|You won! 🏆
+Bu safar yutqazdingiz.|В этот раз не повезло.|Better luck next time.
+O'yin ketyapti. Tugagach, siz ham qo'shilasiz.|Идёт игра. Вы присоединитесь, когда она закончится.|A game is on. You can join when it ends.
+Hamma uxlayapti. Kuting…|Все спят. Ждите…|Everyone is asleep. Wait…
+Tekshirdingiz. Tong otishini kuting.|Вы проверили. Ждите утра.|Checked. Wait for the morning.
+Kimni tanlaysiz?|Кого выберете?|Whom do you choose?
+Kimni qutqarasiz?|Кого спасёте?|Whom do you save?
+Kimni tekshirasiz?|Кого проверите?|Whom do you check?
+Suhbatda gaplashing: kim mafiya?|Обсудите в чате: кто мафия?|Talk in the chat: who is the mafia?
+Kim chiqsin? Tanlang.|Кто выбывает? Выберите.|Who should go? Choose.
+Ovoz berishga tayyorman|Готов голосовать|Ready to vote
+Hech kim chiqmasin|Никого не выгонять|Nobody goes
+Yangi o'yin|Новая игра|New game
+Siz o'yindan chiqdingiz — o'yin tugagach gaplashasiz.|Вы выбыли — писать можно после игры.|You are out — you can talk after the game.
+Tunda hamma uxlaydi. Tong otgach yozasiz.|Ночью все спят. Напишете утром.|Everyone sleeps at night. Write in the morning.
+Arkada|Аркада|Arcade
+Disko|Диско|Disco
+Sokin tun|Тихая ночь|Calm night
+Mafiya kechasi|Ночь мафии|Mafia night
+Uchish tugashini kuting!|Дождитесь конца полёта!|Wait until the flight ends!
+Uchyapsiz!|Вы летите!|You are flying!
+Qo'l silkitish|Помахать|Wave
+Raketa|Ракета|Rocket
+Uchirish|Запустить|Launch
+Pingvinlar raqsi|Танец пингвинов|Penguin dance
+Do'stlik qo'shig'i|Песня дружбы|Friendship song
+Yulduzli tun|Звёздная ночь|Starry night
+Bahor keldi|Пришла весна|Spring is here
+Kosmosga sayohat|Путешествие в космос|Trip to space
+Zo'r kuyladingiz! 👏|Отлично спели! 👏|Great singing! 👏
+Hozir boshqa odam qo'shiq aytyapti. Navbatingizni kuting.|Сейчас поёт другой. Дождитесь своей очереди.|Someone else is singing. Wait for your turn.
+Bunday video topilmadi. Havolani tekshiring.|Такое видео не найдено. Проверьте ссылку.|Video not found. Check the link.
+Bu YouTube havolasi emas.|Это не ссылка на YouTube.|This is not a YouTube link.
+Boshlang! So'zlar katta ekranda.|Начинайте! Слова на большом экране.|Go! The lyrics are on the big screen.
+Do'stlaringiz ovozingizni eshitsin desangiz, 🎙️ Ovozli suhbatni yoqing.|Чтобы друзья вас слышали, включите 🎙️ Голосовой чат.|Turn on 🎙️ Voice chat so your friends can hear you.
+YouTube'dan qidirish|Найти на YouTube|Search YouTube
+Qidirish|Найти|Search
+Qidirilyapti…|Ищем…|Searching…
+Hech narsa topilmadi. Boshqacha yozib ko'ring.|Ничего не найдено. Попробуйте написать иначе.|Nothing found. Try different words.
+Bugungi qidiruvlar tugadi. YouTube havolasini qo'ying yoki ertaga qidiring.|Поиски на сегодня закончились. Вставьте ссылку YouTube или попробуйте завтра.|No searches left today. Paste a YouTube link or try tomorrow.
+Qidiruv ishlamadi. YouTube havolasini qo'yib ko'ring.|Поиск не сработал. Вставьте ссылку YouTube.|Search did not work. Try pasting a YouTube link.
+Topilganlar|Найдено|Results
+Qo'shiq nomini yozing yoki YouTube havolasini qo'ying.|Напишите название песни или вставьте ссылку YouTube.|Type a song title or paste a YouTube link.
+YouTube ochildi. Videoni tanlang, havolasini nusxalang (Ulashish → Nusxalash) va shu yerga qo'ying.|YouTube открыт. Выберите видео, скопируйте ссылку (Поделиться → Копировать) и вставьте сюда.|YouTube is open. Choose a video, copy its link (Share → Copy) and paste it here.
+Video tekshirilyapti…|Проверяем видео…|Checking the video…
+Sahnadagi mikrofon oldiga keling|Подойдите к микрофону на сцене|Come to the microphone on stage
+YouTube'dan yoki tayyor ro'yxatdan qo'shiq tanlang|Выберите песню с YouTube или из списка|Choose a song from YouTube or the list
+Bu video ochilmadi|Это видео не открылось|This video did not open
+Tayyorlaning!|Приготовьтесь!|Get ready!
+Ofarin!|Браво!|Bravo!
+Qarsak chaling: 4 tugmasi|Хлопайте: клавиша 4|Clap: press 4
+Karaoke divani|Диван в караоке|Karaoke sofa
+KARAOKE|КАРАОКЕ|KARAOKE
+Siz aytyapsiz|Вы поёте|You are singing
+Mikrofon|Микрофон|Microphone
+Raketa hozirgina uchdi. Biroz kuting.|Ракета только что летала. Подождите немного.|The rocket has just flown. Wait a little.
+Uchishga tayyorlaning!|Приготовьтесь к полёту!|Get ready for launch!
+Pingvin-1 oy bazasi|Лунная база «Пингвин-1»|Penguin-1 Moon Base
+Raketa uchyapti|Ракета летит|The rocket is flying
+Raketa: 4 kishi sig'adi|Ракета: 4 места|Rocket: 4 seats
+O'tirish|Сесть|Sit
+Raketada joy qolmagan.|В ракете нет мест.|The rocket is full.
+Yashil do'st|Зелёный друг|Green friend
+Salomlashish|Поздороваться|Say hello
+Zup-zup! (Bu "Yerga salom" degani)|Зуп-зуп! (Это значит «Привет Земле»)|Zup-zup! (That means "Hello, Earth")
+Oydasiz! Bo'sh joy (Space) yoki "Sakrash" bilan baland sakrang, yulduzlarni yig'ing.|Вы на Луне! Прыгайте высоко (пробел или «Прыжок») и собирайте звёзды.|You are on the Moon! Jump high (Space or "Jump") and collect the stars.
+Uchdik! 🚀|Полетели! 🚀|Lift-off! 🚀
+Yerga... yo'q, Oyga qaytdik! 🌕|Вернулись на Землю... нет, на Луну! 🌕|Back to Earth... no, to the Moon! 🌕
+Hamma yulduzni yig'dingiz! 🌟 Birozdan keyin yangilari chiqadi.|Вы собрали все звёзды! 🌟 Скоро появятся новые.|You collected every star! 🌟 New ones will appear soon.
+Charxpalak|Колесо обозрения|Ferris wheel
+Karusel|Карусель|Carousel
+Arg'imchoq|Качели|Swing
+Minish|Прокатиться|Get on
+Charxpalakda joy qolmagan.|На колесе нет мест.|The Ferris wheel is full.
+Karuselda joy qolmagan.|На карусели нет мест.|The carousel is full.
+Hamma arg'imchoq band.|Все качели заняты.|All swings are taken.
+Sharlar aravasi|Тележка с шарами|Balloon cart
+Sharlarni uchirish|Запустить шарики|Release balloons
+Haykalcha|Статуэтка|Statue
+Guldon|Цветок|Flowerpot
+Archa|Ёлка|Fir tree
+Sovg'a|Подарок|Gift
+Qorbobo|Снеговик|Snowman
+Kitoblar|Книги|Books
+Quti|Коробка|Box
+Tosh|Камень|Rock
+O'yin allaqachon boshlangan.|Игра уже началась.|The game has already started.
+Kamida 2 kishi kerak. Do'stlaringiz ham "Bekinmachoq"ni bosib qo'shilsin.|Нужно минимум 2 игрока. Пусть друзья тоже нажмут «Прятки».|You need at least 2 players. Ask your friends to press "Hide & seek" too.
+O'yinning bu qismi tugagan.|Эта часть игры закончилась.|This part of the game is over.
+Siz bu o'yinda emassiz.|Вы не в этой игре.|You are not in this game.
+O'yinda joy qolmagan.|В игре нет мест.|The game is full.
+Sizni topishdi! Endi siz ham qidirasiz 🔎|Вас нашли! Теперь ищете и вы 🔎|You were found! Now you seek too 🔎
+Siz qidiruvchisiz! Sanab turing.|Вы водите! Считайте.|You are the seeker! Keep counting.
+Yashirining! Istalgan xonaga kiring va buyumga aylaning.|Прячьтесь! Идите в любой зал и превратитесь в предмет.|Hide! Go to any room and turn into an object.
+Boshladik! Hammani toping. 🔎|Начали! Найдите всех. 🔎|Go! Find everyone. 🔎
+Qidiruv boshlandi. Jim turing! 🤫|Поиск начался. Замрите! 🤫|The search is on. Stay still! 🤫
+Hamma topildi — qidiruvchi yutdi! 🔎|Всех нашли — водящий победил! 🔎|Everyone was found — the seeker wins! 🔎
+Vaqt tugadi — yashiringanlar yutdi! 🙈|Время вышло — победили спрятавшиеся! 🙈|Time is up — the hiders win! 🙈
+Bir oz kuting…|Секунду…|One moment…
+Bu yerda hech kim yo'q 🙈|Здесь никого нет 🙈|Nobody here 🙈
+❄️ Bu xonada hech kim yo'q. Boshqa xonaga o'ting.|❄️ В этом зале никого. Идите в другой.|❄️ Nobody in this room. Try another one.
+🔥 Juda issiq! Shu atrofda.|🔥 Очень горячо! Совсем рядом.|🔥 Very hot! Right around here.
+🙈 Bekinmachoq|🙈 Прятки|🙈 Hide & seek
+Yana kamida 1 kishi kerak.|Нужен ещё хотя бы 1 игрок.|At least 1 more player needed.
+Bir kishi qidiradi, qolganlar 30 soniyada butun muzeyga yashirinadi.|Один водит, остальные за 30 секунд прячутся по всему музею.|One player seeks; the rest have 30 seconds to hide anywhere in the museum.
+Yashiringan odam haykalcha, guldon yoki boshqa buyumga aylana oladi.|Можно превратиться в статуэтку, цветок или другой предмет.|Hiders can turn into a statue, a flowerpot or another object.
+Qidiruvchi shubhali buyum oldida "Tekshirish"ni bosadi. Topilgan odam ham qidirishga qo'shiladi.|Водящий нажимает «Проверить» у подозрительного предмета. Кого нашли, тот тоже ищет.|The seeker presses "Check" at a suspicious object. Anyone found joins the search.
+3 daqiqada bitta odam ham topilmay qolsa, yashiringanlar yutadi.|Если за 3 минуты кого-то не нашли, побеждают спрятавшиеся.|If anyone is still hidden after 3 minutes, the hiders win.
+🔎 Qidiruvchi yutdi!|🔎 Водящий победил!|🔎 The seeker wins!
+🙈 Yashiringanlar yutdi!|🙈 Спрятавшиеся победили!|🙈 The hiders win!
+Hamma topildi.|Нашли всех.|Everyone was found.
+Yana o'ynash|Сыграть ещё|Play again
+🔎 Siz qidiryapsiz|🔎 Вы ищете|🔎 You are seeking
+Tekshirish|Проверить|Check
+O'yindan chiqish|Выйти из игры|Leave the game
+🙈 Yashirining!|🙈 Прячьтесь!|🙈 Hide!
+🤫 Yashiringansiz|🤫 Вы спрятались|🤫 You are hidden
+Siz ro'yxatdasiz. Boshlash tugmasi chapdagi oynada.|Вы в списке. Кнопка старта — в окне слева.|You are in. The start button is in the panel on the left.
+O'yin ketyapti!|Игра идёт!|The game is on!
+O'yin ketyapti. Tugagach qo'shilasiz.|Идёт игра. Присоединитесь, когда закончится.|A game is on. Join when it ends.
+Klassik|Классик|Classic
+Formula|Формула|Formula
+Qo'ng'iz|Жук|Beetle
+Jip|Джип|Jeep
+PINGVIN KARTING|ПИНГВИН-КАРТИНГ|PENGUIN KARTING
+Tomoshabin o'rindig'i|Место зрителя|Spectator seat
+Eng tez aylanish|Быстрейший круг|Fastest lap
+Birinchi rekordni siz qo'ying!|Поставьте первый рекорд!|Set the first record!
+Kaskalar|Шлемы|Helmets
+Kiyib haydash|Надеть и ехать|Wear and drive
+Meniki|Мой|Mine
+Personajim rangi|Цвет персонажа|My character's colour
+Saqlash|Сохранить|Save
+Kaska kiyib, haydash|Надеть шлем и ехать|Helmet on and drive
+Kaska kiyildi! Joystikni oldinga suring — gaz, orqaga — tormoz.|Шлем надет! Джойстик вперёд — газ, назад — тормоз.|Helmet on! Joystick forward for gas, back to brake.
+Kaska kiyildi! W — gaz, S — tormoz, A va D — burilish.|Шлем надет! W — газ, S — тормоз, A и D — поворот.|Helmet on! W for gas, S to brake, A and D to steer.
+Almashtirish|Сменить|Change
+Poyga ketyapti. Tugashini kuting.|Идёт гонка. Дождитесь финиша.|A race is on. Wait for it to finish.
+Orqaga ketyapsiz!|Не в ту сторону!|Wrong way!
+KETDIK!|ВПЕРЁД!|GO!
+Poyga|Гонка|Race
+Erkin haydash|Свободный заезд|Free drive
+Avval mashinadan tushing (F).|Сначала выйдите из машины (F).|Get out of the car first (F).
+Avval "Tushish"ni bosing.|Сначала нажмите «Сойти».|Press "Get off" first.
+Bu joy band — boshqa joyga o'tiring.|Место занято — выберите другое.|This seat is taken — choose another.
+Kitob o'qish|Читать книгу|Read a book
+Mafiya ketyapti|Идёт «Мафия»|Mafia is on
+Turish|Встать|Stand up
+Buyurtma tayyorlanyapti…|Заказ готовится…|Order in progress…
+Shubhali buyum bormi?|Подозрительный предмет?|Suspicious object?
+Oy yuzasi|Поверхность Луны|Moon surface
+Baliq ovi|Рыбалка|Fishing
+Kuting…|Ждите…|Wait…
+Baliq ilindi!|Клюёт!|A bite!
+Dam olyapsiz|Вы отдыхаете|Resting
+Qarmoq tashlash|Забросить удочку|Cast
+Tortish|Тянуть|Pull
+TORTING!|ТЯНИТЕ!|PULL!
+Yopiq|Закрыто|Closed
+Kirish|Войти|Enter
+Olish|Взять|Take
+Rasm qo'yish|Повесить картину|Add a picture
+Bu joy band.|Место занято.|This seat is taken.
+Bu o'rindiq band.|Место занято.|This seat is taken.
+To'liq ekrandan chiqish|Выйти из полного экрана|Exit full screen
+Muzeydan chiqish uchun "orqaga" ni ketma-ket bosing.|Чтобы выйти из музея, нажимайте «назад» несколько раз.|To leave the museum, press "back" several times.
+Ulanish yo'q — xabar yuborilmadi. Muzey serveri ishlayotganini tekshiring.|Нет связи — сообщение не отправлено.|No connection — message not sent.
+Xabar yetib bormadi.|Сообщение не дошло.|Message not delivered.
+Hozir zalda faqat siz. Do'stlaringiz kirganda xabarlarni ko'rishadi.|Сейчас вы здесь одни. Друзья увидят сообщения, когда войдут.|You are alone for now. Friends will see the messages when they join.
+Mehmon|Гость|Guest
+Guruh bloklangan|Группа заблокирована|Group blocked
+Siz guruhdan chiqarildingiz|Вас исключили из группы|You were removed from the group
+Guruh o'chirilgan|Группа удалена|Group deleted
+Guruhga ulanmoqda…|Подключаемся к группе…|Joining the group…
+Server bilan aloqa yo'q — qayta urinilmoqda…|Нет связи с сервером — пробуем снова…|No connection to the server — retrying…
+Muzeyga xush kelibsiz! Do'stlaringizni taklif qiling.|Добро пожаловать в музей! Пригласите друзей.|Welcome to the museum! Invite your friends.
+Muzeyga xush kelibsiz! Hozircha yolg'izsiz: admin ruxsat bergach, do'stlaringizni taklif qila olasiz.|Добро пожаловать! Пока вы одни: пригласить друзей можно после разрешения админа.|Welcome! You are alone for now: you can invite friends once the admin allows it.
+Qayta ulanmoqda…|Переподключение…|Reconnecting…
+Bu joyga boshqa mehmon o'tirdi.|На это место сел другой гость.|Another guest took this seat.
+Kimdir|Кто-то|Someone
+Mikrofon yoniq|Микрофон включён|Microphone on
+Mikrofon o'chiq|Микрофон выключен|Microphone off
+Ovozli suhbatga kirish|Войти в голосовой чат|Join voice chat
+Mikrofonni o'chirish|Выключить микрофон|Mute microphone
+Mikrofonni yoqish|Включить микрофон|Unmute microphone
+Bu manzilda brauzer mikrofonga ruxsat bermaydi — faqat eshitasiz. Gapirish uchun https:// bilan ochiladigan saytdan kiring.|На этом адресе браузер не даёт микрофон — вы только слушаете. Чтобы говорить, откройте сайт с https://.|The browser blocks the microphone on this address — listen only. Use an https:// site to talk.
+Mikrofon topilmadi — hozircha faqat eshitasiz.|Микрофон не найден — пока только слушаете.|No microphone found — listen only for now.
+Mikrofon boshqa dasturda band — hozircha faqat eshitasiz.|Микрофон занят другой программой — пока только слушаете.|The microphone is used by another app — listen only for now.
+Mikrofonga ruxsat berilmadi — faqat eshitasiz. Ruxsatni manzil yonidagi belgidan yoqing.|Нет доступа к микрофону — вы только слушаете. Разрешите его через значок у адреса.|Microphone not allowed — listen only. Allow it with the icon next to the address.
+Mikrofon uzildi.|Микрофон отключился.|Microphone disconnected.
+Bu brauzer ovozli suhbatni bilmaydi.|Этот браузер не поддерживает голосовой чат.|This browser does not support voice chat.
+Avval guruhga ulaning.|Сначала войдите в группу.|Join a group first.
+Ovozli suhbatdasiz. Gapiring!|Вы в голосовом чате. Говорите!|You are in voice chat. Speak!
+Ovozli suhbatdasiz. Do'stlaringiz ham "Ovozli suhbat" ni bossin.|Вы в голосовом чате. Пусть друзья тоже нажмут «Голосовой чат».|You are in voice chat. Ask your friends to press "Voice chat" too.
+Ovozli suhbatdan chiqdingiz.|Вы вышли из голосового чата.|You left voice chat.
+yashiringan 🙈|спрятался 🙈|hiding 🙈
+kinoda|в кино|in the cinema
+hovlida|во дворе|in the yard
+kafeda|в кафе|in the café
+foyeda|в фойе|in the foyer
+kutubxonada|в библиотеке|in the library
+Game zone'da|в Game zone|in Game zone
+akvariumda|в аквариуме|in the aquarium
+kulgi xonasida|в комнате смеха|in the mirror room
+bog'da|в парке|in the park
+karaokeda|в караоке|at karaoke
+kosmosda|в космосе|in space
+attraksionlarda|на аттракционах|at the rides
+kartingda|на картинге|karting
+Ovozini yoqish|Включить звук|Unmute
+Ovozini men uchun o'chirish|Отключить звук для меня|Mute for me
+Faqat siz|Только вы|Only you
+Personaj va guruh|Персонаж и группа|Character and group
+Havoladagi guruh ID si noto'g'ri. Do'stingizdan havolani qayta so'rang yoki ID ni yozing.|Неверный ID группы в ссылке. Попросите ссылку ещё раз или введите ID.|The group ID in the link is wrong. Ask for the link again or type the ID.
+ID 3–20 ta belgi: lotin harflari, raqam va chiziqcha (-).|ID: 3–20 знаков — латинские буквы, цифры и дефис (-).|ID: 3–20 characters — Latin letters, digits and hyphens (-).
+Admin ruxsat berdi! Endi do'stlaringizni taklif qilishingiz mumkin.|Админ разрешил! Теперь можно приглашать друзей.|The admin said yes! You can now invite friends.
+Admin guruhni yopdi: yangi do'stlar kira olmaydi.|Админ закрыл группу: новые друзья не войдут.|The admin closed the group: no new friends can join.
+Ochib bo'lmadi. Qayta urinib ko'ring.|Не удалось открыть. Попробуйте ещё раз.|Could not open. Try again.
+Manzil aniqlanmoqda…|Определяем адрес…|Finding the address…
+Kompyuter tarmoqqa ulanmagan ko'rinadi — avval Wi-Fi ga ulaning.|Похоже, компьютер не в сети — подключитесь к Wi-Fi.|The computer seems offline — connect to Wi-Fi first.
+Muzey manzili|Адрес музея|Museum address
+Nusxalash|Копировать|Copy
+Manzil nusxalandi — do'stlaringizga yuboring.|Адрес скопирован — отправьте друзьям.|Address copied — send it to your friends.
+Manzilni belgilab, qo'lda nusxalang.|Выделите адрес и скопируйте вручную.|Select the address and copy it by hand.
+Muzey serveri eski versiyada ishlayapti. Qora oynani yoping va "Muzeyni ishga tushirish.bat" ni qayta oching.|Сервер музея устарел. Перезапустите его.|The museum server is out of date. Restart it.
+Qish|Зима|Winter
+Bahor|Весна|Spring
+Bahorgi hovli|Весенний двор|Spring yard
+Gulzor|Клумба|Flower bed
+Gul sochish|Рассыпать цветы|Scatter flowers
+Yoz|Лето|Summer
+Yozgi hovli|Летний двор|Summer yard
+Qum qasr|Замок из песка|Sand castle
+Qum sochish|Рассыпать песок|Scatter sand
+Kuz|Осень|Autumn
+Kuzgi hovli|Осенний двор|Autumn yard
+Barglar uyumi|Куча листьев|Leaf pile
+Barg sochish|Рассыпать листья|Scatter leaves
+Til|Язык|Language
+§-stol|Стол §|Table §
+§-qator, §-joy|Ряд §, место §|Row §, seat §
+¤ hozir yopiq. Ochiq vaqti: ¤–¤.|¤: сейчас закрыто. Открыто: ¤–¤.|¤ is closed now. Open: ¤–¤.
+¤ yopildi. Ochiq vaqti: ¤–¤.|¤: закрылось. Открыто: ¤–¤.|¤ has closed. Open: ¤–¤.
+¤ yopildi: admin bu xonani blokladi.|¤: админ закрыл этот зал.|¤: the admin closed this room.
+¤: admin bu xonani yopib qo'ygan.|¤: зал закрыт админом.|¤: closed by the admin.
+Kino § soniyadan keyin boshlanadi|Кино начнётся через § с|The film starts in § s
+Parda § soniyadan keyin ochiladi|Занавес откроется через § с|The curtain opens in § s
+§ sizga qor to'pi tekkizdi!|§ попал в вас снежком!|§ hit you with a snowball!
+Tanlandi: ¤|Выбрано: ¤|Chosen: ¤
+Yoqdi: §|Нравится: §|Likes: §
+Yangi kiyim ochildi: ¤|Открыта новая одежда: ¤|New outfit unlocked: ¤
+Bugun § yoshga to'ldi! 🎂|Сегодня день рождения: § лет! 🎂|Birthday today: § years old! 🎂
+Tug'ilgan kuning bilan, §!|С днём рождения, §!|Happy birthday, §!
+§ yosh|§ лет|§ years old
+Yangi yilga § kun § soat|До Нового года § дн § ч|§ d § h to New Year
+Yangi yilga ¤|До Нового года ¤|To New Year ¤
+§: bayram torti|§: праздничный торт|§: birthday cake
+Qorbobo: § dumaloq|Снеговик: комов § |Snowman: § balls
+§ tutdingiz! § Jami: §|Поймано: §! § Всего: §|You caught: §! § Total: §
+§ tutdingiz! Jami: §|Поймано: §! Всего: §|You caught: §! Total: §
+Dumaloq hali kichik (§%). Qorda yana dumalating.|Ком ещё маленький (§%). Катайте дальше.|The ball is still small (§%). Keep rolling.
+Hozir: ¤ (¤ tanladi)|Сейчас: ¤ (выбор: ¤)|Now: ¤ (chosen by ¤)
+G'olib: §|Победитель: §|Winner: §
+Navbat: §|Ход: §|Turn: §
+§-katak §|Клетка § §|Square § §
+“§” kitobini o'qib tugatdingiz!|Вы дочитали книгу «§»!|You finished the book "§"!
+Rekord: §|Рекорд: §|Record: §
+Natija: §|Результат: §|Score: §
+Hisob: § · Sizning rekordingiz: § · Guruh: §|Счёт: § · Ваш рекорд: § · Группа: §|Score: § · Your best: § · Group: §
+Hisob: § · Sizning rekordingiz: §|Счёт: § · Ваш рекорд: §|Score: § · Your best: §
+¤ · rekord ¤|¤ · рекорд ¤|¤ · record ¤
+§ sizni itarib yubordi! Ushlang!|§ вас подтолкнул! Держитесь!|§ pushed you! Hold on!
+§ km/soat|§ км/ч|§ km/h
+§ chanasida|На санках: §|On §'s sled
+§ velosipedida|На велосипеде: §|On §'s bike
+§ chanada|§ на санках|§ on the sled
+§ velosipedda|§ на велосипеде|§ on the bike
+§ chana tortyapti|§ тянет санки|§ is pulling a sled
+§ velosiped yetaklayapti|§ ведёт велосипед|§ is walking a bike
+¤ tayyorlanyapti…|¤ — готовим…|¤ — coming up…
+¤ tayyor, marhamat! Skameykaga o'tirsangiz, ichasiz.|¤ — готово! Сядьте на скамейку и пейте.|¤ is ready! Sit on a bench to drink it.
+Zo'r uchdingiz! § metr, eng tez § km/soat|Отличный заезд! § м, максимум § км/ч|Great ride! § m, top speed § km/h
+🌙 § tunda o'yindan chiqdi (§).|🌙 § выбыл ночью (§).|🌙 § was out in the night (§).
+🗳️ Ko'pchilik §ni chiqardi (§).|🗳️ Большинство выгнало: § (§).|🗳️ The majority voted out § (§).
+🚪 § ketib qoldi (§).|🚪 § ушёл (§).|🚪 § left (§).
+§/5 kishi o'tirdi. Yana § kishi kerak.|Сели §/5. Нужно ещё: §.|§/5 seated. § more needed.
+§ kishi tayyor. Boshlash mumkin!|Готовы: §. Можно начинать!|§ ready. You can start!
+🌙 §-tun|🌙 Ночь §|🌙 Night §
+☀️ §-kun: muhokama|☀️ День §: обсуждение|☀️ Day §: discussion
+🗳️ §-kun: ovoz berish|🗳️ День §: голосование|🗳️ Day §: voting
+Kutilmoqda: §/§ tayyor|Ждём: готовы §/§|Waiting: §/§ ready
+§ ovoz|голосов: §|§ votes
+§ zo'r kuyladi! 👏|§ отлично поёт! 👏|§ sang brilliantly! 👏
+§ soniya|§ секунд|§ seconds
+§ aytadi|Поёт §|Singer: §
+Qarsaklar: §|Аплодисменты: §|Claps: §
+§ qo'shiq aytyapti|§ поёт|§ is singing
+⭐ Yulduz oldingiz! Yana § ta qoldi.|⭐ Звезда ваша! Осталось: §.|⭐ You got a star! § left.
+§ topildi! 🎉|Найден игрок: §! 🎉|§ was found! 🎉
+🌤️ Iliq. Bu xonada § kishi bor.|🌤️ Тепло. В этом зале прячутся: §.|🌤️ Warm. Hiding in this room: §.
+🧊 Sovuq, lekin bu xonada § kishi bor.|🧊 Холодно, но в этом зале прячутся: §.|🧊 Cold, but hiding in this room: §.
+Yashiringan: § kishi|Спрятались: §|Hidden: §
+Nimaga aylanasiz? Qimirlamasangiz, topish qiyin. Topilmagan: § kishi.|В кого превратитесь? Замрите, и вас трудно найти. Не найдены: §.|What will you become? Stay still to be hard to find. Not found: §.
+Topilmaganlar: §|Не найдены: §|Never found: §
+Rang §|Цвет §|Colour §
+Poyga: § kishi, § aylanish!|Гонка: участников §, кругов §!|Race: § drivers, § laps!
+Vaqtga poyga: § aylanish!|Гонка на время: кругов §!|Time trial: § laps!
+§-o'rin! Vaqtingiz § 🏁|Место: §! Время § 🏁|Place: §! Time § 🏁
+Marra! Vaqtingiz § 🏁|Финиш! Время § 🏁|Finish! Time § 🏁
+Aylanish: §|Круг: §|Lap: §
+Yangi rekord! § 🏆|Новый рекорд! § 🏆|New record! § 🏆
+§/§-aylanish · §|Круг §/§ · §|Lap §/§ · §
+Vaqt § · eng yaxshi §|Время § · лучшее §|Time § · best §
+Vaqt §|Время §|Time §
+§-joy bo'sh|Место § свободно|Spot § is free
+Admin sizga soat § gacha yozishni taqiqlagan.|Админ запретил вам писать до §.|The admin muted you until §.
+“§” guruhiga hozircha kirib bo'lmaydi: admin ruxsat bermagan.|В группу «§» пока нельзя: админ не разрешил.|You cannot join "§" yet: the admin has not allowed it.
+Admin “§” guruhini bloklagan. Unga hozir hech kim kira olmaydi.|Админ заблокировал группу «§». Войти нельзя.|The admin blocked "§". Nobody can join now.
+Admin sizni “§” guruhidan vaqtincha chiqardi. Soat § dan keyin qayta kira olasiz.|Админ временно исключил вас из группы «§». Вернуться можно после §.|The admin removed you from "§" for a while. You can return after §.
+Admin sizga “§” guruhiga kirishni taqiqlagan.|Админ запретил вам вход в группу «§».|The admin banned you from "§".
+Admin “§” guruhini o'chirgan. Boshqa guruhga kiring.|Админ удалил группу «§». Войдите в другую.|The admin deleted "§". Join another group.
+Guruhingizda yana § kishi bor. Salom bering!|В группе ещё людей: §. Поздоровайтесь!|Others in your group: §. Say hello!
+§ OLTIN BALIQ tutdi! 🏆|§ поймал ЗОЛОТУЮ РЫБКУ! 🏆|§ caught a GOLDFISH! 🏆
+§ oltin baliq tutdi!|§ поймал золотую рыбку!|§ caught a goldfish!
+§ bilan ovoz ulanmayapti. Biringiz boshqa internetdan (masalan, Wi-Fi) kirib ko'ring.|Нет голосовой связи с §. Попробуйте другую сеть (например, Wi-Fi).|No voice link with §. One of you could try another network (for example, Wi-Fi).
+§ kishi|Людей: §|§ people
+Guruh almashmadi: siz hali “§” guruhidasiz. O'tish uchun “Saqlash” ni bosing.|Группа не сменилась: вы ещё в «§». Чтобы перейти, нажмите «Сохранить».|You are still in "§". Press "Save" to switch.
+Havola bo'yicha “§” guruhiga kirasiz.|По ссылке вы войдёте в группу «§».|The link takes you to the group "§".
+Oldingi guruhim: §|Моя прежняя группа: §|My previous group: §
+Videoni ochib bo'lmadi (YouTube xatosi §).|Видео не открылось (ошибка YouTube §).|Could not open the video (YouTube error §).
+Bilasizmi? ¤|А вы знали? ¤|Did you know? ¤
+§ muzeyga kirdi|§ теперь в музее|§ joined the museum
+§ muzeydan chiqdi|§ теперь не в музее|§ left the museum
+§ hammani suratga olyapti!|§ фотографирует всех!|§ is taking a photo of everyone!
+§ (siz)|§ (вы)|§ (you)
+¤ — yopiq|¤ — закрыто|¤ — closed
+¤ — sizning joyingiz|¤ — ваше место|¤ — your seat
+¤ band.|¤: занято.|¤ is taken.
+¤ga chiqish|Перейти: ¤|Go to: ¤
+§ sahifa|§ стр.|§ pages
+“§” ni ko'ryapti|смотрит «§»|looking at "§"
+Admin sifatida qaytadan kiring: §|Войдите как админ снова: §|Sign in as admin again: §
+§ tanladi|выбор: §|chosen by §
+§ ovozli suhbatda. Qo'shilish: menyu → "Ovozli suhbat"|§ в голосовом чате. Присоединиться: меню → «Голосовой чат»|§ is in voice chat. To join: menu → "Voice chat"
+Cola|Cola|Cola
+Game zone|Game zone|Game zone
+GAME ZONE|GAME ZONE|GAME ZONE
+yangi asar uchun joy|место для новой картины|space for a new picture
+hali hech kim|пока никто|nobody yet
+dam olyapti|отдыхает|resting
+aylanmoqda|гуляет|walking around
+kinoteatrda|в кинотеатре|at the cinema
+♪ MUSIQA ♪|♪ МУЗЫКА ♪|♪ MUSIC ♪
+§ ovozli suhbatda. Qo'shilish: "Ovozli suhbat"|§ в голосовом чате. Присоединиться: «Голосовой чат»|§ is in voice chat. To join: "Voice chat"
+§ ovozli suhbatda. Qo'shilish: M yoki "Ovozli suhbat"|§ в голосовом чате. Присоединиться: M или «Голосовой чат»|§ is in voice chat. To join: M or "Voice chat"
+Kengligi: ¤ · Bir yili: ¤|Диаметр: ¤ · Год: ¤|Width: ¤ · Year: ¤
+Kengligi: ¤ · Yer atrofida aylanishi: ¤|Диаметр: ¤ · Оборот вокруг Земли: ¤|Width: ¤ · Orbit around Earth: ¤
+§ km|§ км|§ km
+Ovozli suhbatga kirish (M)|Войти в голосовой чат (M)|Join voice chat (M)
+Mikrofonni o'chirish (M)|Выключить микрофон (M)|Mute microphone (M)
+Mikrofonni yoqish (M)|Включить микрофон (M)|Unmute microphone (M)
+Oldingi guruhim:|Моя прежняя группа:|My previous group:
+§-joy|Место §|Seat §
+§-joy, §|Место §, §|Seat §, §
+Yer|Земля|Earth
+Bizning uyimiz. Hayot borligi ma'lum bo'lgan yagona sayyora.|Наш дом. Единственная известная планета, где есть жизнь.|Our home. The only planet known to have life.
+365 kun|365 дней|365 days
+Kosmosga chiqdik!|Мы в космосе!|We are in space!
+Oyga qaytish|Вернуться на Луну|Back to the Moon
+Oyga qaytyapmiz!|Возвращаемся на Луну!|Heading back to the Moon!

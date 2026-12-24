@@ -154,6 +154,13 @@ dialog{border:1px solid var(--line);border-radius:14px;background:var(--panel);c
         <div class="row" style="margin-top:14px"><button class="pri" type="submit">Ulash</button></div><p id="tgMsg" class="msg" role="status"></p><p class="mut">Tokenni hech kimga bermang. U faqat muzey serverida saqlanadi.</p></form>
       <p id="tgMsg2" class="msg" role="status"></p></section>
 
+    <section id="s-youtube" hidden><div class="box" id="ytOn" hidden><h2>Yoqilgan</h2><p>Karaoke oynasida qo'shiq nomi yozilsa, videolar ro'yxati shu yerning o'zida chiqadi. Google kuniga 100 ta bepul qidiruv beradi, bitta guruh ko'pi bilan 30 tasini ishlatadi.</p><div class="row" style="margin-top:14px"><span id="ytOffBox"></span></div></div>
+      <form id="ytForm" class="box" autocomplete="off"><h2>Google kalitini qo'yish</h2>
+        <ol style="margin:12px 0 0;padding-left:20px;display:grid;gap:8px"><li><a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">console.cloud.google.com</a> ga Google hisobingiz bilan kirib, yangi loyiha (project) oching.</li><li><a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API v3</a> sahifasida <b>Enable</b> ni bosing.</li><li><a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Credentials</a> sahifasida <b>Create credentials → API key</b> ni tanlang.</li><li>Kalit sozlamasida <b>API restrictions</b> ga faqat YouTube Data API v3 ni belgilang.</li><li>Kalitni nusxalab, shu yerga qo'ying.</li></ol>
+        <label for="ytKey">API kalit</label><input id="ytKey" type="password" autocomplete="off" required>
+        <div class="row" style="margin-top:14px"><button class="pri" type="submit">Tekshirish va saqlash</button></div><p class="mut">Kalitni hech kimga bermang. U faqat muzey serverida saqlanadi.</p></form>
+      <p id="ytMsg" class="msg" role="status"></p></section>
+
     <section id="s-rasmlar" hidden>
       <form id="up" class="box"><h2>Rasm qo'shish</h2>
         <p id="slotInfo" hidden><span id="slotTxt"></span> <button id="slotAny" type="button">Istalgan bo'sh joyga</button></p>
@@ -222,15 +229,16 @@ const TABS={guruhlar:['🔑','Guruhlar','Guruhni alohida boshqarish uchun “Bos
   haykal:['🗿','Haykal','Zal o\'rtasida turadigan haykal.'],yangiyil:['🎄','Yangi yil','Bayram bezaklari.'],
   fasl:['🍂','Fasl','Bog\'da qishda chana, bahorda velosiped, yozda cho\'milish, kuzda zontik bilan sayr. Hovli, zallar bezagi va kiyimlar ham moslashadi.'],
   musiqa:['🎵','Musiqa','Guruhning o\'z musiqasi umumiysidan ustun turadi.'],kino:['🎬','Kino','Guruhning o\'z kinosi umumiysidan ustun turadi.'],
-  statistika:['📊','Statistika','Kunlar Toshkent vaqti bilan. Oxirgi 30 kun saqlanadi.'],telegram:['🔔','Telegram','Kimdir ruxsat so\'rasa, telefoningizga xabar keladi.']};
+  statistika:['📊','Statistika','Kunlar Toshkent vaqti bilan. Oxirgi 30 kun saqlanadi.'],telegram:['🔔','Telegram','Kimdir ruxsat so\'rasa, telefoningizga xabar keladi.'],
+  youtube:['🔎','YouTube qidiruvi','Karaokeda qo\'shiqni saytdan chiqmasdan qidirish uchun.']};
 const url=new URL(location.href);
 let tab='guruhlar',target=/^[a-z0-9-]{3,20}$/.test(url.searchParams.get('room')||'')?url.searchParams.get('room'):'*';
 let slot=/^\d{1,3}$/.test(url.searchParams.get('slot')||'')?+url.searchParams.get('slot'):null;
 let groups=[],allVid=null,R=null,draws=[];
 // har bir guruhning o'z sahifasi bor: /admin?room=<guruh>. room bo'lmasa — hamma guruhlar uchun umumiy sozlamalar
 const one=target!=='*',pageOf=(r,h='')=>'/admin?room='+encodeURIComponent(r)+h;
-for(const k of one?['telegram']:['odamlar','suhbat'])delete TABS[k];
-const PLAIN=['guruhlar','chizmalar','odamlar','suhbat','statistika','telegram']; // sozlama emas, shuning uchun "ta'sir qiladi" deb yozilmaydi
+for(const k of one?['telegram','youtube']:['odamlar','suhbat'])delete TABS[k];
+const PLAIN=['guruhlar','chizmalar','odamlar','suhbat','statistika','telegram','youtube']; // sozlama emas, shuning uchun "ta'sir qiladi" deb yozilmaydi
 const cap=(t,b)=>el('div',{className:'cap'},el('span',{textContent:t}),b?el('strong',{textContent:b}):null);
 if(one)$('nav').append(el('a',{href:'/admin'},'← Hamma guruhlar'),cap('Boshqarilayotgan guruh',target));
 for(const[k,[i,n]]of Object.entries(TABS)){const a=el('a',{href:'#'+k},el('i',{className:'em',textContent:one&&k==='guruhlar'?'🏠':i}),one&&k==='guruhlar'?'Guruh haqida':n,el('b',{hidden:true}));a.dataset.k=k;$('nav').append(a);
@@ -293,7 +301,7 @@ $('newG').onsubmit=async e=>{e.preventDefault();const id=$('newId').value.trim()
 /* ---------- tanlangan guruh: rasmlar va sozlamalar ---------- */
 const STATUES=[['penguin','Pingvin','🐧'],['tree','Archa','🎄'],['gifts','Sovg\'alar','🎁'],['snowman','Qorbola','⛄'],['globe','Qorli shar','🔮'],['igloo','Iglu','🧊']];
 const SEAS=[['spring','Bahor','🌷'],['summer','Yoz','☀️'],['autumn','Kuz','🍂'],['winter','Qish','❄️'],['auto','Kalendar bo\'yicha','📅']];
-const ROOMS=[['c','Kinoteatr','🎬'],['k','Kafe','☕'],['h','Hovli','⛸️','Bloklansa, fasllar bog\'i ham yopiladi'],['s','Fasllar bog\'i','🌳','Qishda chana, bahorda velosiped, yozda ko\'l, kuzda zontik','h'],['f','Yangi zallar (foye)','🏛️','Bloklansa, quyidagi yetti xona ham yopiladi'],['l','Kutubxona','📚','','f'],['g','Game zone','🎮','','f'],['a','Akvarium','🐠','','f'],['o','Kulgi xonasi','🪞','','f'],['q','Karaoke','🎤','','f'],['z','Kosmos zali','🚀','','f'],['p','Attraksionlar bog\'i','🎡','Charxpalak, karusel, arg\'imchoq','f']];
+const ROOMS=[['c','Kinoteatr','🎬'],['k','Kafe','☕'],['h','Hovli','⛸️','Bloklansa, fasllar bog\'i ham yopiladi'],['s','Fasllar bog\'i','🌳','Qishda chana, bahorda velosiped, yozda ko\'l, kuzda zontik','h'],['f','Yangi zallar (foye)','🏛️','Bloklansa, quyidagi yetti xona ham yopiladi'],['l','Kutubxona','📚','','f'],['g','Game zone','🎮','','f'],['a','Akvarium','🐠','','f'],['o','Kulgi xonasi','🪞','','f'],['q','Karaoke','🎤','','f'],['z','Kosmos zali','🚀','','f'],['r','Karting','🏎️','Hovlidagi poyga treki','h'],['p','Attraksionlar bog\'i','🎡','Charxpalak, karusel, arg\'imchoq','f']];
 function hoursBox(k,n){const H=R.set.hours,h=H[k],a=el('input',{type:'time',value:h?h[0]:'18:00'}),z=el('input',{type:'time',value:h?h[1]:'21:00'});a.setAttribute('aria-label',n+': ochilish vaqti');z.setAttribute('aria-label',n+': yopilish vaqti');
   return el('details',{},el('summary',{textContent:h?`Har kuni ${h[0]}–${h[1]} da ochiq`:'Vaqt belgilash'}),el('div',{className:'row'},a,'dan',z,'gacha',btn('Saqlash','pri',()=>{if(!a.value||!z.value||a.value===z.value){say('rmMsg','Ochilish va yopilish vaqtini to\'g\'ri yozing.',true);return}save({hours:{...H,[k]:[a.value,z.value]}},'rmMsg',`${n}: har kuni ${a.value}–${z.value} da ochiq`)}),
     h?btn('Vaqtni olib tashlash','',()=>{const o={...H};delete o[k];save({hours:o},'rmMsg',`${n}: vaqt cheklovi olib tashlandi`)}):null))}
@@ -408,6 +416,12 @@ $('tgTest').onclick=async()=>{const b=$('tgTest');b.disabled=true;const r=await 
 $('tgForm').onsubmit=async e=>{e.preventDefault();const b=e.submitter,id=$('tgId').value.trim();if(!id&&!$('tgCodeBox').open){say('tgMsg','Chat ID ni yozing.',true);$('tgId').focus();return}if(b)b.disabled=true;say('tgMsg','Tekshirilmoqda…');const r=await api('POST','tg',{token:$('tgTok').value.trim(),code,chat:id});if(b)b.disabled=false;
   if(r.ok){$('tgTok').value='';$('tgId').value='';say('tgMsg','');say('tgMsg2',r.sent===false?`Saqlandi, lekin server hozir Telegram'ga ulana olmadi (${r.why||'sababi noma\'lum'}). Birozdan keyin "Sinov xabari yuborish" ni bosing.`:'Ulandi. Telegram\'ga birinchi xabar yuborildi.',r.sent===false);LOAD.telegram();return}
   say('tgMsg',{not_found:OLD,chat:'Bot bu chat ID ga yoza olmadi. Raqamni tekshiring va botingizga /start yuborganingizga ishonch hosil qiling.',token:'Token noto\'g\'ri. BotFather bergan matnni to\'liq nusxalang.',code:`Kod hali kelmadi. ${r.bot?'@'+r.bot:'Botingiz'} ga ${code} deb yozing, keyin yana "Ulash" ni bosing.`,busy:'Bu bot boshqa dasturda ishlatilyapti. Muzey uchun yangi bot oching.',send:'Bot sizga yoza olmadi. Unga /start yuboring.'}[r.error]||(r.error==='net'?`Muzey serveri Telegram'ga ulana olmadi (${r.why||'sababi noma\'lum'}). Birozdan keyin urinib ko'ring.`:`Muzey serverida xato: ${r.error||r.status||'server javob bermadi'}.`),true)};
+
+/* ---------- YouTube qidiruvi ---------- */
+LOAD.youtube=async()=>{const r=await api('GET','yt');if(!r.ok)return;$('ytOn').hidden=!r.on;$('ytForm').hidden=r.on;$('ytOffBox').replaceChildren(sureBtn('Kalitni o\'chirish',async()=>{await api('POST','yt',{act:'off'});say('ytMsg','Kalit o\'chirildi.');LOAD.youtube()}))};
+$('ytForm').onsubmit=async e=>{e.preventDefault();const b=e.submitter;if(b)b.disabled=true;say('ytMsg','Tekshirilmoqda…');const r=await api('POST','yt',{key:$('ytKey').value.trim()});if(b)b.disabled=false;
+  if(r.ok){$('ytKey').value='';say('ytMsg','Saqlandi. Endi karaokeda qidirsa bo\'ladi.');LOAD.youtube();return}
+  say('ytMsg',{not_found:OLD,key:'Google bu kalitni qabul qilmadi. To\'liq nusxalanganini va cheklovida YouTube Data API v3 borligini tekshiring.',off:'Kalit to\'g\'ri, lekin YouTube Data API v3 yoqilmagan. 2-qadamdagi Enable ni bosib, bir necha daqiqadan keyin qayta urinib ko\'ring.',net:'Server Google\'ga ulana olmadi. Birozdan keyin qayta urinib ko\'ring.'}[r.error]||'Saqlab bo\'lmadi. Qayta urinib ko\'ring.',true)};
 
 /* ---------- kirish va chiqish ---------- */
 function show(){$('login').hidden=!!token;$('site').hidden=!token;if(token){renderRoom();route()}else $('logIn').focus()}
