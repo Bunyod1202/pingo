@@ -206,7 +206,7 @@ export function createMuseum(store, opts) {
   async function tgCall(token, method, data) {
     for (let i = 0; ; i++) {
       try {
-        const r = await fetch(`${opts.tgApi || 'https://api.telegram.org'}/bot${token}/${method}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data || {}), signal: AbortSignal.timeout(6000) });
+        const r = await fetch(`${opts.tgApi || 'https://api.telegram.org'}/bot${token}/${method}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data || {}), signal: AbortSignal.timeout(8000) });
         return await r.json();
       } catch (e) {
         const why = e.cause?.code || e.name; // faqat kod: xato matnida token bo'lishi mumkin

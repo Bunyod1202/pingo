@@ -4,9 +4,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import os from 'node:os';
+import net from 'node:net';
+import dns from 'node:dns';
 import { exec } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createMuseum, roomOf } from './core/museum.mjs';
+
+// Node har bir manzilga ulanishga juda oz vaqt beradi (250 ms): Telegram uzoqroqda, serverda IPv6 bo'lmasa — ETIMEDOUT chiqardi
+dns.setDefaultResultOrder('ipv4first');
+net.setDefaultAutoSelectFamilyAttemptTimeout(4000);
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = +process.env.PORT || 3000;
