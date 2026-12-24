@@ -51,7 +51,7 @@ ADMIN SAYTI (muzey manzili oxiriga /admin qo'shiladi)
    - "Boshqarish" tugmasi guruhning o'z sahifasini ochadi: ruxsat, rasmlar,
      chizmalar, haykal, Yangi yil, fasl, musiqa va kino faqat shu guruhga
      ta'sir qiladi. Bosh sahifadagi bo'limlar esa hamma guruhlar uchun.
-   - "Xonalar": kinoteatr, kafe, hovli, chana tepaligi va boshqa zallarni
+   - "Xonalar": kinoteatr, kafe, hovli, fasllar bog'i va boshqa zallarni
      bloklash. Bitta guruhda yoki hammasida. Ichidagilar muzeyga qaytariladi.
      Muzeyning o'zi doim ochiq.
      Har bir xonaga vaqt ham belgilanadi, masalan kinoteatr 18:00-21:00
@@ -181,8 +181,15 @@ FASLLAR (Admin -> Fasl)
      derazalari, personajning ko'chadagi bosh kiyimi o'zgaradi.
    - Konki, qor to'pi va qorbobo faqat qishda. Boshqa fasllarda ko'lda suzish,
      gul, qum yoki barg sochish bor.
-   - Yozda tepalikda chana o'rnida velosiped: tepaga strelka - pedal, chap-o'ng -
-     burish, pastga - tormoz. Orqaga bitta do'stingiz o'tira oladi.
+   - Fasllar bog'i (hovli oxiridagi darvoza) har faslda boshqacha:
+     Qish  - chana uchish.
+     Bahor - velosiped: tepaga strelka - pedal, chap-o'ng - burish, pastga -
+             tormoz. Orqaga bitta do'stingiz o'tira oladi.
+     Yoz   - ko'lda cho'milish: ko'prikcha oxirida F - suvga sakrash, suvda F -
+             suv sepish.
+     Kuz   - yomg'ir yog'adi. Eshik oldidagi ustundan F bilan zontik oling.
+   - Bog'da yo'lak, skameykalar, daraxtlar va qahva vagoni bor. Vagon oldida
+     F - qahva, V - kakao, C - choy. Skameykaga o'tirsangiz, ichasiz.
    - Yangi yil bezagi "Avtomatik" bo'lsa, faqat qish faslida ko'rinadi.
 
 OVOZLI SUHBAT

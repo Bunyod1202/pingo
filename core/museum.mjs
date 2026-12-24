@@ -168,7 +168,7 @@ export function createMuseum(store, opts) {
       const p = await store.getJSON(k).catch(() => null);
       if (!p) return;
       if (now - p.t > STALE_MS) { store.del(k).catch(() => {}); dropVoice(room, p.id).catch(() => {}); return; }
-      if (now - p.t < FRESH_MS) out.push({ id: p.id, name: p.name, color: p.color, ch: okChar(p.ch), g: p.g ? 1 : 0, x: p.x, z: p.z, r: p.r, w: p.w, s: seatNo(p.s), pl: placeOf(p.pl), it: p.it & 15, em: int(p.em, 8000), sc: int(p.sc, 9999), wr: int(p.wr, 127), od: orderOf(p.od), br: int(p.br, 100), sd: int(p.sd, 3), on: hexId(p.on), vx: coord(p.vx, 0), vz: coord(p.vz, 0), vc: hexId(p.vc), vm: p.vm ? 1 : 0, look: p.look });
+      if (now - p.t < FRESH_MS) out.push({ id: p.id, name: p.name, color: p.color, ch: okChar(p.ch), g: p.g ? 1 : 0, x: p.x, z: p.z, r: p.r, w: p.w, s: seatNo(p.s), pl: placeOf(p.pl), it: p.it & 63, em: int(p.em, 8000), sc: int(p.sc, 9999), wr: int(p.wr, 127), od: orderOf(p.od), br: int(p.br, 100), sd: int(p.sd, 3), on: hexId(p.on), vx: coord(p.vx, 0), vz: coord(p.vz, 0), vc: hexId(p.vc), vm: p.vm ? 1 : 0, look: p.look });
     }));
     return out;
   }
@@ -372,7 +372,7 @@ export function createMuseum(store, opts) {
         }
         if (fresh && !isAdmin(req)) await knock(room, `${who} yangi guruh ochdi va ruxsat so'rayapti`, url.origin);
         const id = rid();
-        const me = { id, name: clean(b.name, 24) || 'Mehmon', color: okColor(b.color), ch: okChar(b.ch), g: b.g ? 1 : 0, x: coord(b.x, 0), z: coord(b.z, 0), r: 0, w: 0, s: -1, pl: placeOf(b.pl), it: b.it & 15, u: okUid(b.uid) ? b.uid : '', ad: isAdmin(req) ? 1 : 0, look: null, t: now };
+        const me = { id, name: clean(b.name, 24) || 'Mehmon', color: okColor(b.color), ch: okChar(b.ch), g: b.g ? 1 : 0, x: coord(b.x, 0), z: coord(b.z, 0), r: 0, w: 0, s: -1, pl: placeOf(b.pl), it: b.it & 63, u: okUid(b.uid) ? b.uid : '', ad: isAdmin(req) ? 1 : 0, look: null, t: now };
         await store.setJSON(`p/${room}/${id}`, me);
         const [peers, chat, arts, { snow }] = await Promise.all([peersExcept(room, id, now), chatSince(room, 0), loadArts(), fxSince(room, now), okUid(b.uid) ? count(room, d => { const u = pidOf(b.uid).slice(0, 8); if (d.u.includes(u) || d.u.length >= 2000) return false; d.u.push(u); }) : null]);
         const set = setFor(arts, room);
@@ -389,7 +389,7 @@ export function createMuseum(store, opts) {
           id: b.id, name: clean(b.name, 24) || old.name || 'Mehmon', color: okColor(b.color || old.color), ch: okChar(b.ch || old.ch), g: b.g ? 1 : 0,
           x: coord(b.x, old.x || 0), z: coord(b.z, old.z || 0),
           r: Number.isFinite(+b.r) ? Math.max(-7, Math.min(7, Math.round(+b.r * 1000) / 1000)) : 0,
-          w: b.w ? 1 : 0, s: seatNo(b.s), pl: placeOf(b.pl), it: b.it & 15, em: int(b.em, 8000), sc: int(b.sc, 9999), wr: int(b.wr, 127), od: orderOf(b.od), br: int(b.br, 100), sd: int(b.sd, 3), on: hexId(b.on), vx: coord(b.vx, 0), vz: coord(b.vz, 0), vc: hexId(b.vc), vm: b.vm ? 1 : 0, u: okUid(b.uid) ? b.uid : '', ad: isAdmin(req) ? 1 : 0, look: typeof b.look === 'string' ? b.look.slice(0, 32) : null, t: now,
+          w: b.w ? 1 : 0, s: seatNo(b.s), pl: placeOf(b.pl), it: b.it & 63, em: int(b.em, 8000), sc: int(b.sc, 9999), wr: int(b.wr, 127), od: orderOf(b.od), br: int(b.br, 100), sd: int(b.sd, 3), on: hexId(b.on), vx: coord(b.vx, 0), vz: coord(b.vz, 0), vc: hexId(b.vc), vm: b.vm ? 1 : 0, u: okUid(b.uid) ? b.uid : '', ad: isAdmin(req) ? 1 : 0, look: typeof b.look === 'string' ? b.look.slice(0, 32) : null, t: now,
         };
         const closed = shutNow(setFor(arts, room), now);
         if (isShut(closed, me.pl)) me.pl = 'm'; // bloklangan xonadagi kino, o'yin va boshqalar berilmaydi
