@@ -73,6 +73,7 @@ const museum = createMuseum(store, {
   password: () => cfg.password,
   login: () => cfg.login,
   tgApi: process.env.PM_TG_API, // faqat sinov uchun
+  ytApi: process.env.PM_YT_API, // faqat sinov uchun
   tgIps: process.env.PM_TG_IPS?.split(','), // Telegram'ning zaxira manzillari (bo'lmasa — tayyor ro'yxat)
   urls: () => lanUrls(),
   onDelete: a => { if (a.source && !ignored.includes(a.source)) { ignored.push(a.source); fs.writeFileSync(IGN, JSON.stringify(ignored, null, 2)); } },
@@ -119,6 +120,10 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'GET' && /^\/admin(\/|\.html)?$/.test(url.pathname)) { // admin sayti
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
     return fs.createReadStream(path.join(PUB, 'admin.html')).pipe(res);
+  }
+  if (req.method === 'GET' && url.pathname === '/lang.txt') { // ruscha va inglizcha tarjimalar
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-cache' });
+    return fs.createReadStream(path.join(PUB, 'lang.txt')).pipe(res);
   }
   if (req.method === 'GET' && url.pathname === '/books.json') { // kutubxona kitoblari
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache' });

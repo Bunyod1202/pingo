@@ -23,10 +23,10 @@ const coord = (v, d) => (Number.isFinite(+v) ? Math.max(-500, Math.min(500, Math
 const seatNo = v => (Number.isInteger(v) && v >= 0 && v < 300 ? v : -1); // o'rindiq raqami, -1 — tik turibdi
 // guruh ID si: har bir guruhning mehmonlari, suhbati va effektlari alohida saqlanadi
 export const roomOf = v => { const s = String(v ?? '').trim().toLowerCase(); return /^[a-z0-9-]{3,20}$/.test(s) ? s : null; };
-const placeOf = v => (['c', 'h', 'k', 'f', 'l', 'g', 'a', 'o', 's', 'q', 'z', 'p'].includes(v) ? v : 'm'); // m — muzey, c — kinoteatr, h — hovli, k — kafe, f — foye, l — kutubxona, g — Game zone, a — akvarium, o — kulgi xonasi, s — fasllar bog'i, q — karaoke, z — kosmos zali, p — attraksionlar bog'i
-const DOORS = ['c', 'h', 's', 'k', 'f', 'l', 'g', 'a', 'o', 'q', 'z', 'p']; // admin bloklashi mumkin bo'lgan xonalar (muzeyning o'zi doim ochiq)
+const placeOf = v => (['c', 'h', 'k', 'f', 'l', 'g', 'a', 'o', 's', 'q', 'z', 'p', 'r'].includes(v) ? v : 'm'); // m — muzey, c — kinoteatr, h — hovli, k — kafe, f — foye, l — kutubxona, g — Game zone, a — akvarium, o — kulgi xonasi, s — fasllar bog'i, q — karaoke, z — kosmos zali, p — attraksionlar bog'i, r — karting
+const DOORS = ['c', 'h', 's', 'k', 'f', 'l', 'g', 'a', 'o', 'q', 'z', 'p', 'r']; // admin bloklashi mumkin bo'lgan xonalar (muzeyning o'zi doim ochiq)
 // hovli yopiq bo'lsa tepalikka, foye yopiq bo'lsa undagi zallarga ham yo'l yo'q
-const isShut = (shut, p) => shut.includes(p) || p === 's' && shut.includes('h') || ['l', 'g', 'a', 'o', 'q', 'z', 'p'].includes(p) && shut.includes('f');
+const isShut = (shut, p) => shut.includes(p) || (p === 's' || p === 'r') && shut.includes('h') || ['l', 'g', 'a', 'o', 'q', 'z', 'p'].includes(p) && shut.includes('f');
 // jadval va statistika Toshkent vaqti bilan yuradi (UTC+5, yozgi vaqt yo'q)
 const TZ = 5 * 3600000, dayOf = t => new Date(t + TZ).toISOString().slice(0, 10);
 const HHMM = /^([01]\d|2[0-3]):[0-5]\d$/, mins = s => +s.slice(0, 2) * 60 + +s.slice(3);
@@ -37,6 +37,31 @@ const orderOf = v => (typeof v === 'string' && /^\d{13}:\d{1,2}(,\d{1,2}){0,3}$/
 const hexId = v => (typeof v === 'string' && /^[a-f0-9]{16}$/.test(v) ? v : '');
 const ARCADE = ['ilon', 'sakra', 'gisht', 'ikki']; // Game zone avtomatlari
 const KAR = { k1: 74, k2: 95, k3: 115, k4: 83, k5: 74 }; // karaoke qo'shiqlari va davomiyligi (soniya, zaxirasi bilan)
+const KARYT = 900000; // YouTube qo'shig'i ko'pi bilan 15 daqiqa band qiladi
+// video nomi va boshqa saytda ko'rsatish mumkinligi; YouTube javob bermasa, qo'shiq baribir qo'yiladi
+async function ytInfo(v) {
+  const id = String(v); if (!/^[\w-]{11}$/.test(id)) return { error: 'vid' };
+  try {
+    const r = await fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id), { signal: AbortSignal.timeout(4000) });
+    if (r.ok) return { id, name: clean((await r.json()).title, 80) || 'YouTube qo\'shig\'i' };
+    if (r.status === 401 || r.status === 403) return { error: 'embed' };
+    if (r.status === 400 || r.status === 404) return { error: 'novid' };
+  } catch {}
+  return { id, name: 'YouTube qo\'shig\'i' };
+}
+// karaoke uchun YouTube qidiruvi: rasmiy API, kaliti admin saytida kiritiladi. Google kuniga 100 ta qidiruv beradi
+const unEsc = t => String(t || '').replace(/&#(\d+);/g, (m, n) => (n < 1114112 ? String.fromCodePoint(+n) : '')).replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+async function ytFind(api, key, q) {
+  try {
+    const p = new URLSearchParams({ part: 'snippet', type: 'video', videoEmbeddable: 'true', videoSyndicated: 'true', safeSearch: 'strict', maxResults: '12', q, key });
+    const r = await fetch(`${api}/youtube/v3/search?${p}`, { signal: AbortSignal.timeout(6000) }), j = await r.json().catch(() => ({}));
+    if (r.ok) return { list: (j.items || []).filter(x => /^[\w-]{11}$/.test(x.id?.videoId)).map(x => ({ y: x.id.videoId, n: clean(unEsc(x.snippet?.title), 100) || 'YouTube', c: clean(unEsc(x.snippet?.channelTitle), 60) })) };
+    const why = `${j.error?.status || ''} ${j.error?.errors?.[0]?.reason || ''} ${j.error?.message || ''}`;
+    if (r.status === 429 || /quota|RESOURCE_EXHAUSTED|rateLimit/i.test(why)) return { error: 'quota' };
+    if (/not been used|disabled|accessNotConfigured|SERVICE_DISABLED/i.test(why)) return { error: 'off' };
+    return { error: r.status < 500 ? 'key' : 'net' };
+  } catch { return { error: 'net' }; }
+}
 const int = (v, max) => (Number.isInteger(v) && v >= 0 && v <= max ? v : 0);
 const CURTAIN = 12500; // parda 10 soniyadan keyin ochiladi, yana 2,5 soniyadan keyin kino boshlanadi
 const EMPTY_MS = 300000; // zal shuncha bo'sh tursa, keyingi kirganlarga kino boshidan qo'yiladi
@@ -61,9 +86,10 @@ export function imageExt(b) {
  *   getJSON(key) -> value|null, setJSON(key, value), del(key), list(prefix) -> [keys],
  *   getBin(key) -> {data, type}|null, setBin(key, bytes, type), delBin(key)
  * }
- * opts: { password: () => string|undefined, login?: () => string|undefined, tgApi?: string, tgIps?: string[], urls?: (request) => [string] }
+ * opts: { password: () => string|undefined, login?: () => string|undefined, tgApi?: string, ytApi?: string, tgIps?: string[], urls?: (request) => [string] }
  */
 export function createMuseum(store, opts) {
+  const YT_API = opts.ytApi || 'https://www.googleapis.com', ytSeen = new Map(), ytCnt = new Map();
   const secret = () => opts.password() || 'pingvin-no-password';
   const sign = (what) => crypto.createHmac('sha256', secret()).update(what).digest('hex');
   const peerKey = (room, id) => sign('peer:' + room + ':' + id).slice(0, 32);
@@ -94,7 +120,7 @@ export function createMuseum(store, opts) {
 
   // guruhni butunlay o'chirish: ruxsati, rasmlari, chizmalari, musiqasi, kinosi, suhbati va natijalari
   async function dropRoom(room) {
-    for (const k of ['gr/', 'rm/', 'cine/', 'cs/', 'fx/', 'chat/', 'mf/', 'hs/', 'st/']) await store.del(k + room);
+    for (const k of ['gr/', 'rm/', 'cine/', 'cs/', 'fx/', 'chat/', 'mf/', 'hs/', 'kr/', 'st/']) await store.del(k + room);
     for (const k of ['p/', 'v/', 'gm/']) for (const x of await store.list(`${k}${room}/`)) await store.del(x);
     for (const x of (await store.getJSON('dr/' + room)) || []) await store.delBin('img/' + x.file).catch(() => {});
     await store.del('dr/' + room);
@@ -169,7 +195,7 @@ export function createMuseum(store, opts) {
       const p = await store.getJSON(k).catch(() => null);
       if (!p) return;
       if (now - p.t > STALE_MS) { store.del(k).catch(() => {}); dropVoice(room, p.id).catch(() => {}); return; }
-      if (now - p.t < FRESH_MS) out.push({ id: p.id, name: p.name, color: p.color, ch: okChar(p.ch), g: p.g ? 1 : 0, x: p.x, z: p.z, r: p.r, w: p.w, s: seatNo(p.s), pl: placeOf(p.pl), it: p.it & 63, em: int(p.em, 8000), sc: int(p.sc, 9999), wr: int(p.wr, 127), od: orderOf(p.od), br: int(p.br, 100), sd: int(p.sd, 3), on: hexId(p.on), vx: coord(p.vx, 0), vz: coord(p.vz, 0), vc: hexId(p.vc), vm: p.vm ? 1 : 0, look: p.look });
+      if (now - p.t < FRESH_MS) out.push({ id: p.id, name: p.name, color: p.color, ch: okChar(p.ch), g: p.g ? 1 : 0, x: p.x, z: p.z, r: p.r, w: p.w, s: seatNo(p.s), pl: placeOf(p.pl), it: p.it & 63, em: int(p.em, 8000), sc: int(p.sc, 9999), wr: int(p.wr, 127), od: orderOf(p.od), br: int(p.br, 100), sd: int(p.sd, 3), on: hexId(p.on), kt: int(p.kt, 4), kc: okColor(p.kc || p.color), kp: int(p.kp, 9999), vx: coord(p.vx, 0), vz: coord(p.vz, 0), vc: hexId(p.vc), vm: p.vm ? 1 : 0, look: p.look });
     }));
     return out;
   }
@@ -260,7 +286,7 @@ export function createMuseum(store, opts) {
   function roomView(d, uid) {
     const fb = {};
     for (const [k, f] of Object.entries(d.fb || {})) fb[k] = { l: (f.l || []).length, me: (f.l || []).includes(uid), c: (f.c || []).map(({ i, n, t, x }) => ({ i, n, t, x })) };
-    return { v: d.v, fb, man: d.man || { n: 0, at: 0, tot: 0 }, juke: d.juke || null, jukeg: d.jukeg || null, kar: d.kar || null, dn: d.dn || 0, hi: Object.fromEntries(Object.entries(d.hi || {}).map(([k, h]) => [k, { n: h.n, by: h.by }])) };
+    return { v: d.v, fb, man: d.man || { n: 0, at: 0, tot: 0 }, juke: d.juke || null, jukeg: d.jukeg || null, kar: d.kar || null, karl: d.karl || [], krec: (d.krec || []).map(x => ({ n: x.n, t: x.t })), dn: d.dn || 0, hi: Object.fromEntries(Object.entries(d.hi || {}).map(([k, h]) => [k, { n: h.n, by: h.by }])) };
   }
   const tableOf = s => (s >= 60 && s < 76 ? Math.floor((s - 60) / 4) : -1);
 
@@ -371,6 +397,31 @@ export function createMuseum(store, opts) {
     return hsView((await editHs(room, x => x && step(x) ? { g: x } : {})).g, u);
   }
 
+  /* ---------- karting poygasi: run — ketyapti (at — start vaqti), end — natija ---------- */
+  const KR = { max: 8, lead: 7000, lim: 420000, after: 60000, gone: 8000, show: 30000 };
+  function krTick(g, now, live) {
+    if (!g || g.ph !== 'run') return false;
+    let ch = false;
+    for (const p of g.P) {
+      if (p.t || p.out) continue;
+      if (live.has(p.id)) { if (p.g) { delete p.g; ch = true; } }
+      else if (!p.g) { p.g = now; ch = true; }
+      else if (now - p.g > KR.gone) { p.out = 1; ch = true; }
+    }
+    const f = g.P.filter(p => p.t).map(p => p.t);
+    if (!g.P.some(p => !p.t && !p.out) || now > g.at + KR.lim || f.length && now > g.at + Math.min(...f) + KR.after) { g.ph = 'end'; g.end = now; ch = true; }
+    return ch;
+  }
+  const krView = g => g && { v: g.v, id: g.id, ph: g.ph, at: g.at, P: g.P.map(p => ({ id: p.id, n: p.n, c: p.c, t: p.t || 0, out: p.out || 0 })) };
+  const editKr = (room, fn) => lock('kr/' + room, async () => { const g = await store.getJSON('kr/' + room), r = await fn(g); if (r?.g) { r.g.v = (g?.v || 0) + 1; await store.setJSON('kr/' + room, r.g); } return r?.err ? r : { g: r?.g || g }; });
+  const drivers = (id, me, peers) => new Set([...(me?.kt ? [id] : []), ...peers.filter(p => p.pl === 'r' && p.kt).map(p => p.id)]);
+  async function krPoll(room, id, me, peers, now) {
+    const g = await store.getJSON('kr/' + room); if (!g || g.ph === 'end' && now - g.end > KR.show) return null;
+    const live = drivers(id, me, peers);
+    if (!krTick(structuredClone(g), now, live)) return krView(g);
+    return krView((await editKr(room, x => krTick(x, now, live) ? { g: x } : {})).g);
+  }
+
   async function handle(req) {
     const url = new URL(req.url);
     const p = url.pathname;
@@ -427,7 +478,7 @@ export function createMuseum(store, opts) {
           id: b.id, name: clean(b.name, 24) || old.name || 'Mehmon', color: okColor(b.color || old.color), ch: okChar(b.ch || old.ch), g: b.g ? 1 : 0,
           x: coord(b.x, old.x || 0), z: coord(b.z, old.z || 0),
           r: Number.isFinite(+b.r) ? Math.max(-7, Math.min(7, Math.round(+b.r * 1000) / 1000)) : 0,
-          w: b.w ? 1 : 0, s: seatNo(b.s), pl: placeOf(b.pl), it: b.it & 63, em: int(b.em, 8000), sc: int(b.sc, 9999), wr: int(b.wr, 127), od: orderOf(b.od), br: int(b.br, 100), sd: int(b.sd, 3), on: hexId(b.on), vx: coord(b.vx, 0), vz: coord(b.vz, 0), vc: hexId(b.vc), vm: b.vm ? 1 : 0, u: okUid(b.uid) ? b.uid : '', ad: isAdmin(req) ? 1 : 0, look: typeof b.look === 'string' ? b.look.slice(0, 32) : null, t: now,
+          w: b.w ? 1 : 0, s: seatNo(b.s), pl: placeOf(b.pl), it: b.it & 63, em: int(b.em, 8000), sc: int(b.sc, 9999), wr: int(b.wr, 127), od: orderOf(b.od), br: int(b.br, 100), sd: int(b.sd, 3), on: hexId(b.on), kt: placeOf(b.pl) === 'r' ? int(b.kt, 4) : 0, kc: okColor(b.kc || b.color), kp: int(b.kp, 9999), vx: coord(b.vx, 0), vz: coord(b.vz, 0), vc: hexId(b.vc), vm: b.vm ? 1 : 0, u: okUid(b.uid) ? b.uid : '', ad: isAdmin(req) ? 1 : 0, look: typeof b.look === 'string' ? b.look.slice(0, 32) : null, t: now,
         };
         const closed = shutNow(setFor(arts, room), now);
         if (isShut(closed, me.pl)) me.pl = 'm'; // bloklangan xonadagi kino, o'yin va boshqalar berilmaydi
@@ -440,6 +491,7 @@ export function createMuseum(store, opts) {
         if (b.rv !== rd.v) out.rs = roomView(rd, b.uid);
         if (tableOf(me.s) >= 0) out.game = game;
         if (hs) out.hs = hs;
+        if (me.pl === 'r') out.kr = await krPoll(room, b.id, me, peers, now);
         if (me.pl === 'g') out.mf = await mfPoll(room, b.id, me.u, peers, now);
         if (b.artsV !== arts.v) { out.arts = visible(arts.list, room); out.set = setFor(arts, room); }
         return json(out);
@@ -589,6 +641,29 @@ export function createMuseum(store, opts) {
       }
 
       // Telegram botini ulash. Token faqat serverda turadi, saytga qaytarilmaydi
+      if (route === 'GET yt') { if (!isAdmin(req)) return json({ error: 'admin' }, 401); return json({ on: !!(await store.getJSON('cfg/yt'))?.key }); }
+      if (route === 'POST yt') { // kalit serverda qoladi, saytga hech qachon qaytarilmaydi
+        if (!isAdmin(req)) return json({ error: 'admin' }, 401);
+        const b = await body();
+        if (b.act === 'off') { await store.del('cfg/yt'); return json({ ok: true }); }
+        const key = String(b.key || '').trim(); if (!/^[\w-]{20,80}$/.test(key)) return json({ error: 'key' }, 400);
+        const f = await ytFind(YT_API, key, 'karaoke'); if (f.error && f.error !== 'quota') return json({ error: f.error }, 400);
+        await store.setJSON('cfg/yt', { key }); return json({ ok: true });
+      }
+      if (route === 'POST ytq') { // karaoke oynasidagi qidiruv
+        const b = await body();
+        if (!(await inRoom(b)) || !okUid(b.uid)) return json({ error: 'gone' }, 403);
+        const key = (await store.getJSON('cfg/yt'))?.key, q = clean(b.q, 80).toLowerCase();
+        if (!key || !q) return json({ on: !!key, list: [] });
+        const hit = ytSeen.get(q); if (hit && now - hit.t < 86400000) return json({ on: true, list: hit.list });
+        const room = roomOf(b.room), day = Math.floor(now / 86400000), c = ytCnt.get(room), n = c?.day === day ? c : { day, n: 0, t: 0 };
+        if (n.n >= 30) return json({ error: 'quota' }, 429); // bitta guruh hammaning limitini tugatmasin
+        if (now - n.t < 1500) return json({ error: 'fast' }, 429);
+        n.n++; n.t = now; ytCnt.set(room, n);
+        const f = await ytFind(YT_API, key, q); if (f.error) return json({ error: f.error === 'quota' ? 'quota' : 'yt' }, 502);
+        ytSeen.set(q, { t: now, list: f.list }); if (ytSeen.size > 300) ytSeen.delete(ytSeen.keys().next().value);
+        return json({ on: true, list: f.list });
+      }
       if (route === 'GET tg') {
         if (!isAdmin(req)) return json({ error: 'admin' }, 401);
         const c = await store.getJSON('cfg/tg'); return json({ on: !!c?.chat, bot: c?.bot || '', name: c?.name || '' });
@@ -659,7 +734,7 @@ export function createMuseum(store, opts) {
         const room = roomOf(b.room);
         if (!['balloons', 'pop', 'snow', 'ball', 'photo', 'fire', 'gold', 'feed', 'push', 'sea', 'bday', 'rocket'].includes(b.type)) return json({ error: 'type' }, 400);
         const f = ((await store.getJSON('fx/' + room)) || []).filter(e => now - e.t < 120000 || e.type === 'snow');
-        if (f.some(e => e.id === b.id && e.type === b.type && now - e.t < (b.type === 'ball' ? 500 : 1000)) || b.type === 'rocket' && f.some(e => e.type === 'rocket' && now - e.t < 32000)) return json({ error: 'too_fast' }, 429);
+        if (f.some(e => e.id === b.id && e.type === b.type && now - e.t < (b.type === 'ball' ? 500 : 1000)) || b.type === 'rocket' && f.some(e => e.type === 'rocket' && now - e.t < 106000)) return json({ error: 'too_fast' }, 429);
         const e = { id: b.id, type: b.type, pl: placeOf(b.pl), x: coord(b.x, 0), z: coord(b.z, 0), seed: (+b.seed >>> 0) || 1, t: now };
         if (b.type === 'snow') { e.on = !!b.on; const i = f.findIndex(x => x.type === 'snow'); if (i >= 0) f.splice(i, 1); }
         if (b.type === 'ball' || b.type === 'push') { e.x2 = coord(b.x2, 0); e.z2 = coord(b.z2, 0); e.hit = /^[a-f0-9]{16}$/.test(b.hit || '') ? b.hit : ''; }
@@ -703,11 +778,16 @@ export function createMuseum(store, opts) {
           const set = setFor(await loadArts(), room), syn = { syn1: 'Arkada', syn2: 'Disko', syn3: 'Sokin tun', syn4: 'Mafiya kechasi' }[b.song], song = syn ? { id: b.song, of: 0, name: syn } : b.song ? [...set.juke, set.music].find(x => x && x.id === b.song) : null;
           if (b.song && !song) return json({ error: 'not_found' }, 404);
           fn = d => { d[b.pl === 'g' ? 'jukeg' : 'juke'] = song ? { id: song.id, of: song.of, name: song.name, t: now, by: n } : null; };
-        } else if (b.act === 'kar') { // karaoke: qo'shiq hammada bir vaqtda boshlanadi; ketayotganini faqat aytayotgan odam to'xtatadi
+        } else if (b.act === 'kar') { // karaoke: hammada bir vaqtda boshlanadi; ketayotganini faqat aytayotgan odam to'xtatadi (u karaokedan chiqib ketgan bo'lsa — har kim)
           if (b.song && !Object.hasOwn(KAR, b.song)) return json({ error: 'not_found' }, 404);
+          let y = null;
+          if (b.yt) { y = await ytInfo(b.yt); if (y.error) return json({ error: y.error }, y.error === 'vid' ? 400 : 422); }
+          const inQ = new Set((await peersExcept(room, b.id, now)).filter(p => p.pl === 'q').map(p => p.id)), t = Date.now();
           fn = d => {
-            if (d.kar && now < d.kar.t + KAR[d.kar.s] * 1000 && d.kar.id !== b.id) return 'busy';
-            d.kar = b.song ? { s: b.song, by: n, id: b.id, t: now + 3500 } : null;
+            const k = d.kar;
+            if (k && k.id !== b.id && inQ.has(k.id) && t < k.t + (k.y ? KARYT : KAR[k.s] * 1000)) return 'busy';
+            d.kar = y ? { y: y.id, n: y.name, by: n, id: b.id, t: t + 5000 } : b.song ? { s: b.song, by: n, id: b.id, t: t + 3500 } : null;
+            if (y) d.karl = [{ y: y.id, n: y.name }, ...(d.karl || []).filter(x => x.y !== y.id)].slice(0, 10); // guruhda aytilgan qo'shiqlar
           };
         } else return json({ error: 'act' }, 400);
         const { err, d } = await editRoom(room, fn);
@@ -773,6 +853,38 @@ export function createMuseum(store, opts) {
           return { err: 'act' };
         });
         return r.err ? json({ error: r.err }, 409) : json({ ok: true, hs: hsView(r.g, b.uid) });
+      }
+
+      if (route === 'POST kart') {
+        const b = await body();
+        if (!(await inRoom(b)) || !okUid(b.uid)) return json({ error: 'gone' }, 403);
+        const room = roomOf(b.room), mine = await store.getJSON(`p/${room}/${b.id}`), t = Math.round(+b.t);
+        if (!mine) return json({ error: 'gone' }, 403);
+        if (b.act === 'lap') { // eng tez aylanish: har kimdan bittadan, eng yaxshi 5 ta
+          if (mine.pl !== 'r' || !(t >= 14000 && t <= 600000)) return json({ error: 'time' }, 400);
+          const u = pidOf(b.uid).slice(0, 8); let best = false;
+          const { err, d } = await editRoom(room, d => {
+            const L = d.krec || [], o = L.find(x => x.u === u); if (o && o.t <= t) return 'low';
+            d.krec = [...L.filter(x => x.u !== u), { u, n: mine.name, t }].sort((a, c) => a.t - c.t).slice(0, 5); best = d.krec[0].u === u;
+          });
+          return err ? json({ error: err }, 409) : json({ ok: true, best, rs: roomView(d, b.uid) });
+        }
+        const peers = await peersExcept(room, b.id, now), live = drivers(b.id, mine, peers);
+        const r = await editKr(room, g => {
+          krTick(g, now, live);
+          const p = g?.P.find(x => x.id === b.id);
+          if (b.act === 'start') {
+            if (g?.ph === 'run') return { err: 'busy' };
+            const L = [{ id: b.id, n: mine.name, c: mine.kc || mine.color }, ...peers.filter(q => q.pl === 'r' && q.kt).map(q => ({ id: q.id, n: q.name, c: q.kc }))].slice(0, KR.max);
+            for (let i = L.length - 1; i > 0; i--) { const k = crypto.randomInt(i + 1); [L[i], L[k]] = [L[k], L[i]]; } // startdagi o'rin qur'a bilan
+            return { g: { id: rid(4), ph: 'run', at: now + KR.lead, P: L } };
+          }
+          if (!p || g.ph !== 'run' || p.t || p.out) return { err: 'late' };
+          if (b.act === 'leave') { p.out = 1; krTick(g, now, live); return { g }; }
+          if (b.act === 'done') { const real = now - g.at; if (real < 42000) return { err: 'time' }; p.t = Number.isFinite(t) && Math.abs(t - real) < 5000 ? t : real; krTick(g, now, live); return { g }; }
+          return { err: 'act' };
+        });
+        return r.err ? json({ error: r.err }, 409) : json({ ok: true, kr: krView(r.g), now });
       }
 
       // kafe stolidagi o'yinlar: xo — X va O, sh — shashka
