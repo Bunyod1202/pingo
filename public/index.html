@@ -130,7 +130,7 @@ kbd{font:700 11px/1.5 Nunito,sans-serif;background:rgba(255,255,255,.14);border-
 #dCols{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 #dCols button{width:34px;min-height:34px;padding:0;border-radius:50%;border:3px solid var(--line)}
 #dCols button[aria-pressed=true]{border-color:var(--ice);outline:2px solid var(--ice)}
-.dTools{align-items:center}.dTools label{margin:0}.db .dTools input{flex:1;padding:0;min-height:36px}
+.dTools{align-items:center}.dTools label{margin:0}dialog .dTools input{flex:1;padding:0;min-height:36px}
 #draw .lnk,#fbForm{align-items:center}
 body.tele #hud,body.tele #labels{visibility:hidden}
 #tele{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;overflow:hidden;color:#eef3ff;--R:min(38dvh,46vw);background:radial-gradient(circle at 50% 42%,transparent 0 calc(var(--R) - 26px),rgba(0,0,0,.6) calc(var(--R) - 5px),#33435f calc(var(--R) - 4px) var(--R),#0c1220 calc(var(--R) + 1px) calc(var(--R) + 9px),#04050a calc(var(--R) + 11px))}#tele::backdrop{background:none}
@@ -139,7 +139,7 @@ body.tele #hud,body.tele #labels{visibility:hidden}
 #teBox{position:absolute;left:50%;translate:-50% 0;bottom:max(8px,env(safe-area-inset-bottom));width:min(760px,calc(100% - 16px));text-align:center}#teBox h3{margin:0;font:900 25px/1.15 Alegreya,Georgia,serif}#teBox p{margin:2px 0;font-size:14px}#teK{color:#a9c1ea}
 #teRow{display:flex;gap:6px;align-items:center;margin-top:6px}#teB{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}#teB button:first-child{margin-left:auto}#teB button:last-child{margin-right:auto}#teRow button{min-height:40px;padding:0 12px;background:#1a2236;color:#fff;flex:none;font-size:14px}#teRow [aria-pressed=true]{background:var(--pri)}
 @media(max-height:460px){#teD{display:none}#teBox h3{font-size:17px}#teBox p{font-size:12px}}
-#maf{position:absolute;left:var(--g);top:calc(var(--t) + 62px);width:min(330px,calc(100% - 20px));max-height:calc(100% - 250px);overflow-y:auto;padding:12px;pointer-events:auto;background:rgba(24,10,38,.94);font-size:14px;z-index:2;scrollbar-width:thin;scrollbar-color:#6a559a transparent}#mfB .role span:empty{display:none}#maf[hidden]{display:none}
+#maf{position:absolute;left:var(--g);top:calc(var(--t) + 62px);width:min(330px,calc(100% - 20px));max-height:calc(100% - 250px);overflow-y:auto;padding:12px;pointer-events:auto;background:rgba(24,10,38,.94);font-size:14px;z-index:2}#mfB .role span:empty{display:none}#maf[hidden]{display:none}
 #maf .mh{display:flex;justify-content:space-between;align-items:center;gap:8px}#maf h3{margin:0;font:900 20px/1.15 Alegreya,Georgia,serif}#mfTm{font-variant-numeric:tabular-nums;font-size:18px}#mfTm.hot{color:#ff8f9c}#mfB{display:grid;gap:7px;margin-top:8px}#mfB p{margin:0;overflow-wrap:anywhere}#mfB .big{font-weight:800}#mfB .log{color:#d9c8f2}#mfB .role{display:grid;gap:2px;padding:8px 10px;border-radius:10px;background:#3a2a5c}#mfB .r-m{background:#7a1630}#mfB .r-d{background:#17604a}#mfB .r-k{background:#1b4c80}#mfB .role b{font-size:16px}
 #mfB .ppl{display:grid;grid-template-columns:1fr 1fr;gap:6px}#mfB button{min-height:40px;border-radius:9px;color:#fff;background:#4a3a70;overflow-wrap:anywhere}#mfB button.primary{background:var(--pri)}#mfB .ppl button{display:grid;align-content:center;justify-items:start;text-align:left;padding:5px 9px}#mfB small{font-weight:600;color:#e3d6fa}#mfB button:disabled{opacity:1;background:#2c2146;color:#cdbfe6}#mfB button[aria-pressed=true]{background:#c02a5c;color:#fff}#mfB .out span{text-decoration:line-through}#maf summary{cursor:pointer;padding:4px 0}
 .mob #maf{max-height:52dvh}.dead .tag::before{content:'💀 '}
@@ -150,7 +150,7 @@ body.tele #hud,body.tele #labels{visibility:hidden}
 #bkList{display:grid;gap:6px}#bkList .bk{display:flex;align-items:center;gap:12px;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px 10px}
 .bk i{width:30px;height:42px;border-radius:3px 6px 6px 3px;flex:none;box-shadow:inset 5px 0 0 rgba(0,0,0,.22)}.bk b,.bk small{display:block;overflow-wrap:anywhere}.bk small{font-weight:400;color:var(--muted)}
 #lib,#read{max-width:min(520px,calc(100vw - 20px))}
-#rdP{background:#fdf6e4;color:#33261a;border-radius:9px;padding:14px 18px;margin:8px 0;font:17px/1.6 Georgia,"Times New Roman",serif;height:max(170px,min(430px,calc(100dvh - 250px)));overflow-y:auto;overflow-wrap:break-word}
+#rdP{background:#fdf6e4;color:#33261a;border-radius:9px;padding:14px 18px;margin:8px 0;font:17px/1.6 Georgia,"Times New Roman",serif;flex:0 1 430px;min-height:110px;overflow-y:auto;overflow-wrap:break-word}
 #rdP p{margin:0 0 .75em}#rdP h4{font:700 16px/1.3 Nunito,sans-serif;color:#9a4a1c;margin:.4em 0 .5em}#read .vnav{align-items:center}#rdN{font-weight:800;white-space:nowrap}#rdBack{width:100%;margin-top:8px}
 #arc{max-width:min(500px,calc(100vw - 20px))}#arcC{display:block;width:min(100%,calc(100dvh - 180px));aspect-ratio:1;margin:8px auto;border-radius:10px;touch-action:none;outline-offset:2px}
 #jList{display:grid;gap:6px;margin:10px 0}
@@ -199,7 +199,7 @@ body.tele #hud,body.tele #labels{visibility:hidden}
 #hint button{background:var(--pri);color:#fff;min-height:40px;padding:0 14px;flex:none;font-size:14px}
 #chat{position:absolute;left:var(--g);bottom:var(--b);width:min(290px,calc(100% - 20px));padding:5px}
 #unread{background:#e0457b;color:#fff;border-radius:9px;min-width:18px;padding:0 5px;font-size:11px;line-height:18px}
-#log{height:112px;overflow-y:auto;padding:2px 8px;scrollbar-width:thin;scrollbar-color:#3a66a3 transparent}
+#log{height:112px;overflow-y:auto;padding:2px 8px}
 #log p{margin:3px 0;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
 #log p.sys{color:#b5cbea;font-size:12px}
 #log time{color:#9db7dc;font-size:11px;margin-right:5px}
@@ -219,23 +219,23 @@ body.tele #hud,body.tele #labels{visibility:hidden}
 @media(min-width:1180px){.top .tl{display:inline}#fullBtn .tl{display:none}}
 @media(max-width:1080px){body:not(.mob) #hint{bottom:calc(var(--b) + var(--ah,206px) + 12px)}}
 @media(max-width:680px),(max-height:520px){.act{grid-template-columns:repeat(4,58px)}#hud .act button{min-height:46px;font-size:11px}.act .em{font-size:17px}}
-dialog{border:2px solid var(--rim);border-radius:20px;padding:0;background:var(--panel);color:var(--ink);max-width:min(400px,calc(100vw - 20px));width:100%;max-height:calc(100dvh - 20px);overflow-y:auto;box-shadow:var(--edge),0 16px 48px rgba(0,0,0,.45)}
+dialog{border:2px solid var(--rim);border-radius:20px;padding:0;background:var(--panel);color:var(--ink);max-width:min(400px,calc(100vw - 20px));width:100%;max-height:calc(100dvh - 20px);overflow:hidden;box-shadow:var(--edge),0 16px 48px rgba(0,0,0,.45)}
 dialog::backdrop{background:rgba(3,10,42,.66)}
-.dh{display:flex;align-items:center;gap:8px;padding:12px 10px 6px 18px;position:sticky;top:0;background:var(--panel);z-index:1}
+.dh{display:flex;align-items:center;gap:8px;padding:12px 12px 10px 18px;border-bottom:1px solid var(--line)}
 .dh h3{font:900 24px/1.15 Alegreya,Georgia,serif;margin:0;flex:1;overflow-wrap:anywhere}
-.x{background:transparent;color:var(--ink);font-size:22px;width:40px;padding:0}.x:hover{background:var(--line)}
-.db{padding:4px 18px 18px}
+.x{background:var(--bg);color:var(--ink);font-size:22px;line-height:1;width:40px;padding:0;flex:none;border-radius:50%}.x:hover{background:var(--line)}
+.db{padding:14px 18px 18px}
 .db ol{padding-left:18px;margin:6px 0 10px}
 .db li{margin:3px 0}
 .help{color:var(--muted);font-size:13px;margin:10px 0 0}
 label,.lab{display:block;font-weight:800;font-size:13px;margin:10px 0 4px}
-.db input{width:100%;min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;font-size:15px}
+dialog input{width:100%;min-height:44px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;font-size:15px}
 .primary{background:var(--pri);color:#fff;margin-top:14px;min-height:46px}.primary:hover:enabled,#hint button:hover,#chatForm button:hover{background:var(--priH)}
 #enterB{width:100%}
 .ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
 .msg{font-size:13px;color:var(--muted);margin:8px 0 0}
 .msg.err{color:#ff8f9b}
-.db input:disabled{opacity:.4}
+dialog input:disabled{opacity:.4}
 .scr{background:var(--line);border-radius:4px 4px 40% 40%/4px 4px 14px 14px;text-align:center;font-size:12px;font-weight:800;padding:3px;margin:8px 8px 14px}
 #seatGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 12px repeat(4,minmax(0,1fr));gap:8px 5px}
 #seatGrid button{padding:0;min-height:36px;background:#a3203a;color:#fff;border-radius:8px 8px 4px 4px;font-size:13px}
@@ -310,10 +310,9 @@ button.shut{opacity:.45}
 #tray .em,#tray .tl{display:block}
 #hud #tray svg{width:23px;height:23px}
 .flat #joy,.flat #menuBtn,.flat #tray{display:none!important}
-.mob .db input{font-size:16px;min-height:44px}
+.mob dialog input{font-size:16px;min-height:44px}
 .mob dialog button{min-height:44px}
 .mob .x{width:44px}
-.mob .dh{position:sticky;top:0;background:var(--panel);z-index:1}
 .mob #enterB,.mob .primary{width:100%;min-height:50px;font-size:16px}
 .mob .msg,.mob .help{font-size:14px}
 .mob .colors{justify-content:space-between}
@@ -322,7 +321,7 @@ button.shut{opacity:.45}
 @media(orientation:portrait){
   /* oynalar pastdan chiqadi — bosh barmoqqa yaqin */
   .mob #seatGrid button{min-height:44px}
-  .mob dialog{margin:auto 0 0;max-width:100%;width:100%;max-height:92dvh;border-radius:20px 20px 0 0;border-width:2px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+  .mob dialog{margin:auto 0 var(--kb,0px);max-width:100%;width:100%;max-height:calc(92dvh - var(--kb,0px));border-radius:20px 20px 0 0;border-width:2px 0 0;padding-bottom:env(safe-area-inset-bottom)}
 }
 @media(orientation:landscape) and (max-height:500px){
   .mob .mid{top:var(--t)}
@@ -334,7 +333,7 @@ button.shut{opacity:.45}
   .mob #vImg{max-height:calc(100dvh - 120px)}
 }
 /* bekinmachoq va karaoke */
-#hsBox{position:absolute;left:var(--g);top:calc(var(--t) + 62px);width:min(290px,calc(100% - 20px));max-height:calc(100% - 270px);overflow-y:auto;padding:12px;pointer-events:auto;background:var(--pan2);font-size:14px;z-index:2;scrollbar-width:thin;scrollbar-color:#3a66a3 transparent}
+#hsBox{position:absolute;left:var(--g);top:calc(var(--t) + 62px);width:min(290px,calc(100% - 20px));max-height:calc(100% - 270px);overflow-y:auto;padding:12px;pointer-events:auto;background:var(--pan2);font-size:14px;z-index:2}
 #hsBox .mh{display:flex;justify-content:space-between;align-items:center;gap:8px}#hsBox h3{margin:0;font:900 20px/1.15 Alegreya,Georgia,serif}#hsTm{font-variant-numeric:tabular-nums;font-size:18px}#hsTm.hot{color:#ff9aa5}
 #hsB{display:grid;gap:7px;margin-top:8px}#hsB p{margin:0;overflow-wrap:anywhere}#hsB .big{font-weight:800}#hsB .log{padding:7px 10px;border-radius:9px;background:rgba(255,255,255,.1)}
 #hsB button{color:#fff;background:rgba(255,255,255,.12);border:0;margin:0}#hsB button.primary{background:var(--pri)}#hsB button:hover:enabled{background:rgba(255,255,255,.2)}#hsB button.primary:hover:enabled{background:var(--priH)}#hsB .ppl{display:grid;grid-template-columns:1fr 1fr;gap:6px}#hsB .ppl button{text-align:left;padding:0 10px;font-size:13px}#hsB [aria-pressed=true]{background:var(--pri);box-shadow:0 0 0 2px #8ec3ff}#hsB summary{cursor:pointer;padding:4px 0}
@@ -349,7 +348,7 @@ button.shut{opacity:.45}
 #kRun{width:100%;margin:8px 0 0;color:#fff;background:var(--pri);border:0;min-height:42px}#kRun:hover{background:var(--priH)}#kartH [hidden]{display:none}
 #kBig{position:absolute;left:0;right:0;top:27%;text-align:center;font:900 110px/1 Alegreya,Georgia,serif;color:#ffd84d;text-shadow:0 4px 0 #0c2447,0 0 26px rgba(0,0,0,.55);pointer-events:none;z-index:2}#kBig.sm{font-size:52px}
 #kModels{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}#kModels button{margin:0;padding:6px;display:grid;justify-items:center;gap:2px;min-height:0;height:auto;background:var(--bg);color:var(--ink);border:2px solid var(--line)}#kModels button[aria-pressed=true]{border-color:#4da3ff;background:#143a70}#kModels canvas{width:100%;height:auto;aspect-ratio:3/2}
-#kCols{display:flex;flex-wrap:wrap;gap:8px}#kCols button{width:42px;height:42px;min-height:0;padding:0;margin:0;border-radius:50%;border:2px solid rgba(255,255,255,.35)}#kCols .own{width:auto;padding:0 14px;border-radius:21px;color:#fff;text-shadow:0 1px 3px #000;font-weight:800}#kCols [aria-pressed=true]{outline:3px solid #8ec3ff;outline-offset:2px}#kartD #kGo{width:100%;margin-top:10px}
+#kCols{display:flex;flex-wrap:wrap;gap:8px}#kCols button{width:42px;height:42px;min-height:0;padding:0;margin:0;border-radius:50%;border:2px solid rgba(255,255,255,.35)}#kCols .own{width:auto;padding:0 14px;border-radius:21px;color:#fff;text-shadow:0 1px 3px #000;font-weight:800}#kCols [aria-pressed=true]{outline:3px solid #8ec3ff;outline-offset:2px}
 .mob #kartH{top:calc(var(--t) + 112px);width:168px;padding:8px}.mob #kSp{font-size:16px}.mob #kMap{width:66px;height:51px}.mob #kBig{font-size:84px}.mob #kBig.sm{font-size:38px}.mob #kList li:nth-child(n+5){display:none}
 @media(max-height:460px){.mob #kList li:nth-child(n+3){display:none}}
 #karS img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;flex:none;background:#071447}
@@ -361,10 +360,54 @@ button.shut{opacity:.45}
 #plBox{position:absolute;left:var(--g);top:calc(var(--t) + 62px);width:270px;padding:12px 14px;background:var(--pan2);z-index:1}#plBox div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}#plBox b{font:900 25px/1.15 Alegreya,Georgia,serif}#plBox span,#plK{color:#b5cbea;font-size:13px}#plBox p{margin:6px 0 0;font-size:14px;line-height:1.4}#plBox p:empty{display:none}
 .mob #plBox{top:calc(var(--t) + 104px);width:auto;right:var(--g);padding:9px 12px}.mob #plBox b{font-size:21px}
 @media(max-height:460px){.mob #plBox{top:calc(var(--t) + 62px);right:auto;width:250px}}
+/* oynalar: sarlavha va asosiy tugma joyida turadi, faqat o'rtasi (.db) suriladi */
+dialog[open]:not(#tele){display:flex;flex-direction:column}
+.dh,.dt,.df{flex:none}.db{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.db>:first-child,.db>form>:first-child,.col>:first-child{margin-top:0}
+.dt{padding:12px 18px;border-bottom:1px solid var(--line)}
+.df{padding:12px 18px 14px;border-top:1px solid var(--line);background:#091745}
+.df .primary,.df .ghost{margin:0}.df>.primary{width:100%}.df .msg{margin:0 0 8px}.df .msg:empty{display:none}.df .lnk{margin:0}.df>.lnk+.msg{margin:8px 0 0}
+.df .vnav{flex-wrap:wrap}.df .vnav button{flex:1 1 auto}
+/* surilish yo'lakchasi */
+*::-webkit-scrollbar{width:12px;height:12px}
+*::-webkit-scrollbar-track{background:transparent;margin:6px 0}
+*::-webkit-scrollbar-thumb{background:#3d7bea;border:3px solid transparent;background-clip:padding-box;border-radius:9px;min-height:44px}
+*::-webkit-scrollbar-thumb:hover{background-color:#8fd0ff}
+*::-webkit-scrollbar-corner{background:transparent}
+#rdP::-webkit-scrollbar-thumb{background-color:#b98a55}
+.mob ::-webkit-scrollbar{width:9px;height:9px}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:#3d7bea transparent}#rdP{scrollbar-color:#b98a55 transparent}}
+/* bir qatorli bo'limlar: telefonda yoniga suriladi */
+.dt#mnCats,.dt#bkGen{margin:0}
+.mob .dt:is(#mnCats,#bkGen){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.mob .dt:is(#mnCats,#bkGen)::-webkit-scrollbar{display:none}.mob .dt:is(#mnCats,#bkGen) button{flex:none}
+/* alohida oynalar */
+#enter #langs{margin:0 0 14px}.cols2{display:grid;gap:14px}#roomMsg{line-height:1.45}
+#accLine{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+#read .db{display:flex;flex-direction:column}#read .db>.msg{flex:none}#read .vnav{justify-content:space-between}#rdP{margin:8px 0 0}
+#karF .kq{flex-wrap:nowrap}#karF input{flex:1 1 0}#karF .primary{width:auto;flex:none}
+#view .db>*{flex:none}#view .df{width:0;min-width:100%}#fbForm button{width:auto}
+#payBox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:baseline}#payBox>span{color:var(--muted)}#payBox>b{margin:0;text-align:right}#payCardBox,#payBox>#payWho{grid-column:1/-1}#payCardBox{border-top:1px solid var(--line);padding-top:8px}#payCardBox>span{color:var(--muted)}#payWho:empty{display:none}
+/* asosiy tugma surilganda ham ko'rinib turadi */
+#auth .primary{position:sticky;bottom:0;z-index:1;box-shadow:var(--bev),0 9px 0 10px var(--panel)}#authW p:first-child{margin-top:12px}
+@media(max-height:760px){#authL{width:150px;margin-bottom:8px}}
+#seatsDlg,#wear{max-width:min(460px,calc(100vw - 20px))}
+@media(min-width:680px){
+  #enter{max-width:min(780px,calc(100vw - 20px))}.cols2{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:26px}
+  #kartD{max-width:min(520px,calc(100vw - 20px))}#karD{max-width:min(560px,calc(100vw - 20px))}
+}
+@media(orientation:portrait){.mob :is(#enter,#kartD,#karD,#seatsDlg,#wear,#menu,#lib,#read,#arc,#draw,#photo,#view){max-width:100%}.mob #view{width:100%}}
+@media(max-height:500px){
+  .dh{padding-block:5px}.dh h3{font-size:20px}.dt{padding-block:7px}.db{padding-block:10px}.df{padding-block:7px}
+  #authL{display:none}#view #vImg{max-height:max(130px,calc(100dvh - 190px))}
+  #draw .db{grid-template-columns:auto minmax(0,1fr);align-content:start;gap:8px 14px}#dCan{grid-row:1/3;width:calc((100dvh - 180px)*4/3)}#draw .dTools{flex-wrap:wrap}#draw .dTools input{flex:1 1 100%}#draw .dTools button{flex:1}
+  .mob .df .primary{min-height:44px}.df .msg{margin-bottom:5px}#mnGrid{min-height:0}
+}
+@media(prefers-reduced-motion:no-preference){dialog[open]:not(#tele){animation:dlg .2s ease-out}dialog[open]::backdrop{animation:fadeIn .2s}}
+@keyframes dlg{from{opacity:0;transform:translateY(18px)}}@keyframes fadeIn{from{opacity:0}}
 /* tugma va maydonlar logotip harflaridek: ustidan yorug'lik, ostidan soya */
 .primary,#gameBtn,#shotBtn,#boot button,#hint button,#chatForm button{box-shadow:var(--bev)}
 #enterB,#auGo,#awPaid.primary{background:var(--gold);color:#1c1200;font-size:17px;min-height:50px}#enterB:hover:enabled,#auGo:hover:enabled,#awPaid.primary:hover:enabled{background:var(--goldH)}
-.ghost:hover:enabled,.db input:hover:enabled{border-color:var(--ice)}
+.ghost:hover:enabled,dialog input:hover:enabled{border-color:var(--ice)}
 #hud .act button{border-radius:12px}
 #joy{border-color:var(--rim)!important;box-shadow:var(--edge)}
 .mob #menuBtn,.mob #chat.shut{box-shadow:var(--edge)}
@@ -446,25 +489,25 @@ button.shut{opacity:.45}
 <dialog id="enter"><div class="dh"><h3 id="enterT">Muzeyga xush kelibsiz!</h3><button class="x" id="enterX" data-close type="button" aria-label="Yopish" hidden>×</button></div>
   <form class="db" id="enterForm">
     <div id="langs" role="group" aria-label="Til" translate="no"><button type="button" data-l="uz" lang="uz">O'zbekcha</button><button type="button" data-l="ru" lang="ru">Русский</button><button type="button" data-l="en" lang="en">English</button></div>
-    <label for="nameIn">Ismingiz</label>
+    <div class="cols2"><div class="col"><label for="nameIn">Ismingiz</label>
     <input id="nameIn" type="text" maxlength="24" required placeholder="Masalan: Bunyod">
     <label for="roomIn">Guruh ID si</label>
     <div class="idrow"><input id="roomIn" type="text" maxlength="200" required autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="Masalan: sinf-7a" aria-describedby="roomMsg"><button id="roomNew" class="ghost" type="button">Yangi ID</button></div>
     <p id="roomLink" class="rl" hidden></p><button id="roomOld" class="ghost" type="button" hidden></button>
     <p class="msg" id="roomMsg">Do'stingiz ID bergan bo'lsa, o'shani yozing. Yangi guruh ochsangiz, do'stlaringizni taklif qila olasiz: har biri ro'yxatdan o'tib, kirish to'lovini o'zi to'laydi. Suhbatni admin ham ko'ra oladi.</p>
-    <div class="lab" id="genL">Kim bo'lib kirasiz?</div>
+    </div><div class="col"><div class="lab" id="genL">Kim bo'lib kirasiz?</div>
     <div class="gen" id="gen" role="group" aria-labelledby="genL"><button type="button" data-g="0"><i>👦</i>O'g'il bola</button><button type="button" data-g="1"><i>👧</i>Qiz bola</button></div>
     <div class="lab">Personajingiz</div>
     <div class="chars" id="chars"></div>
     <div class="lab">Rangi (kiyim, robotda — chiroqlar)</div>
     <div class="colors" id="colors"></div>
-    <button class="primary" id="enterB" type="submit">Muzeyga kirish</button>
+    </div></div>
     <div id="accLine" hidden><span translate="no" id="accN"></span><button id="accOut" class="ghost" type="button">Hisobdan chiqish</button></div>
-  </form></dialog>
+  </form><div class="df"><button class="primary" id="enterB" type="submit" form="enterForm">Muzeyga kirish</button></div></dialog>
 
 <dialog id="view"><div class="dh"><h3 id="vTitle"></h3><button class="x" data-close type="button" aria-label="Yopish">×</button></div>
   <div class="db"><img id="vImg" alt=""><p id="vNote"></p><div class="vnav"><button id="likeB" class="ghost" type="button" aria-pressed="false"></button><button id="vPrev" class="ghost" type="button">← Oldingi</button><button id="vNext" class="ghost" type="button">Keyingi →</button></div>
-  <ul id="fbList"></ul><form id="fbForm" class="lnk" autocomplete="off"><input id="fbIn" type="text" maxlength="140" placeholder="Izoh yozing…" aria-label="Izoh"><button class="primary" type="submit">Yuborish</button></form></div></dialog>
+  <ul id="fbList"></ul></div><div class="df"><form id="fbForm" class="lnk" autocomplete="off"><input id="fbIn" type="text" maxlength="140" placeholder="Izoh yozing…" aria-label="Izoh"><button class="primary" type="submit">Yuborish</button></form></div></dialog>
 
 <dialog id="wear"><div class="dh"><h3>Kiyimlar</h3><button class="x" data-close type="button" aria-label="Yopish">×</button></div>
   <div class="db"><p class="msg" id="wearFish"></p><div id="wearGrid"></div></div></dialog>
@@ -472,20 +515,20 @@ button.shut{opacity:.45}
 <dialog id="draw"><div class="dh"><h3>Rasm chizish</h3><button class="x" data-close type="button" aria-label="Yopish">×</button></div>
   <div class="db"><canvas id="dCan" width="960" height="720" aria-label="Rasm chizish maydoni"></canvas><div id="dCols"></div>
   <div class="vnav dTools"><label for="dSize">Qalinligi</label><input id="dSize" type="range" min="4" max="70" value="12"><button id="dUndoB" class="ghost" type="button">Orqaga</button><button id="dClearB" class="ghost" type="button">Tozalash</button></div>
-  <div class="lnk"><input id="dTitle" type="text" maxlength="80" placeholder="Rasm nomi" aria-label="Rasm nomi"><button id="dSend" class="primary" type="button">Yuborish</button></div><p class="msg" id="dMsg" role="status"></p></div></dialog>
+  </div><div class="df"><div class="lnk"><input id="dTitle" type="text" maxlength="80" placeholder="Rasm nomi" aria-label="Rasm nomi"><button id="dSend" class="primary" type="button">Yuborish</button></div><p class="msg" id="dMsg" role="status"></p></div></dialog>
 
 <dialog id="menu"><div class="dh"><h3>Pingvin kafe menyusi</h3><button class="x" data-close type="button" aria-label="Yopish">×</button></div>
-  <div class="db"><div id="mnCats"></div><div id="mnGrid"></div><p class="msg" id="mnSel" role="status"></p><button id="mnGo" class="primary" type="button">Buyurtma berish</button></div></dialog>
+  <div id="mnCats" class="dt"></div><div class="db"><div id="mnGrid"></div></div><div class="df"><p class="msg" id="mnSel" role="status"></p><button id="mnGo" class="primary" type="button">Buyurtma berish</button></div></dialog>
 
 <dialog id="tele" aria-label="Teleskop"><div id="teV"></div><button class="x" data-close type="button" aria-label="Yopish">×</button>
   <div id="teZ"><button id="teI" type="button" aria-label="Yaqinlashtirish">+</button><button id="teO" type="button" aria-label="Uzoqlashtirish">−</button></div>
   <div id="teBox"><h3 id="teN"></h3><p id="teD"></p><p id="teK"></p><div id="teRow"><button id="teP" type="button" aria-label="Oldingisi">‹</button><div id="teB"></div><button id="teX" type="button" aria-label="Keyingisi">›</button></div></div></dialog>
 
 <dialog id="lib"><div class="dh"><h3>Kutubxona</h3><button class="x" data-close type="button" aria-label="Yopish">×</button></div>
-  <div class="db"><div id="bkGen"></div><div id="bkList"></div></div></dialog>
+  <div id="bkGen" class="dt"></div><div class="db"><div id="bkList"></div></div></dialog>
 
 <dialog id="read"><div class="dh"><h3 id="rdT"></h3><button class="x" data-close type="button" aria-label="Yopish">×</button></div>
-  <div class="db"><p class="msg" id="rdA"></p><div id="rdP" tabindex="0"></div><div class="vnav"><button id="rdPrev" class="ghost" type="button">← Oldingi</button><span id="rdN"></span><button id="rdNext" class="ghost" type="button">Keyingi →</button></div><button id="rdBack" class="ghost" type="button">Boshqa kitob</button></div></dialog>
+  <div class="db"><p class="msg" id="rdA"></p><div id="rdP" tabindex="0"></div></div><div class="df"><div class="vnav"><button id="rdPrev" class="ghost" type="button">← Oldingi</button><span id="rdN"></span><button id="rdNext" class="ghost" type="button">Keyingi →</button></div><button id="rdBack" class="ghost" type="button">Boshqa kitob</button></div></dialog>
 
 <dialog id="arc"><div class="dh"><h3 id="arcT"></h3><button class="x" data-close type="button" aria-label="Yopish">×</button></div>
   <div class="db"><p class="msg" id="arcS" role="status"></p><canvas id="arcC" width="450" height="450" tabindex="0" autofocus aria-label="O'yin maydoni"></canvas><p class="msg" id="arcH"></p></div></dialog>
@@ -494,14 +537,14 @@ button.shut{opacity:.45}
   <div class="db"><p class="msg" id="jNow"></p><div id="jList"></div><button id="jStop" class="ghost" type="button" hidden>To'xtatish</button></div></dialog>
 
 <dialog id="kartD"><div class="dh"><h3>Mashina tanlang</h3><button class="x" data-close type="button" aria-label="Yopish">×</button></div>
-  <div class="db"><div id="kModels"></div><div class="lab">Mashina va kaska rangi</div><div id="kCols"></div><p class="help">Hamma mashina bir xil tez, g'olibni mahorat hal qiladi. Ko'k yo'lakchalar ustidan o'tsangiz, tezlashasiz.</p><button id="kGo" class="primary" type="button"></button></div></dialog>
+  <div class="db"><div id="kModels"></div><div class="lab">Mashina va kaska rangi</div><div id="kCols"></div><p class="help">Hamma mashina bir xil tez, g'olibni mahorat hal qiladi. Ko'k yo'lakchalar ustidan o'tsangiz, tezlashasiz.</p></div><div class="df"><button id="kGo" class="primary" type="button"></button></div></dialog>
 
 <dialog id="karD"><div class="dh"><h3>Qo'shiq tanlang</h3><button class="x" data-close type="button" aria-label="Yopish">×</button></div>
-  <div class="db"><form id="karF"><label for="karQ">YouTube'dan qo'shiq</label><div class="kq"><input id="karQ" type="text" maxlength="300" autocomplete="off" placeholder="Qo'shiq nomi yoki havolasi"><button id="karGo" class="primary" type="submit">Qo'yish</button></div><p id="karE" role="status"></p></form>
+  <form id="karF" class="dt"><label for="karQ">YouTube'dan qo'shiq</label><div class="kq"><input id="karQ" type="text" maxlength="300" autocomplete="off" placeholder="Qo'shiq nomi yoki havolasi"><button id="karGo" class="primary" type="submit">Qo'yish</button></div><p id="karE" role="status"></p></form><div class="db">
   <h4 id="karSh" hidden>Topilganlar</h4><div id="karS" class="kl"></div><h4 id="karRh">Guruhda aytilganlar</h4><div id="karR" class="kl"></div><h4>Tayyor qo'shiqlar</h4><div id="karL" class="kl"></div><p class="help">So'zi ekranda chiqishi uchun YouTube'dan "karaoke" yozuvli videoni tanlang. Do'stlaringiz ovozingizni eshitishi uchun avval "Ovozli suhbat"ni yoqing.</p></div></dialog>
 
 <dialog id="game"><div class="dh"><h3>Stol o'yini</h3><button class="x" data-close type="button" aria-label="Yopish">×</button></div>
-  <div class="db"><p class="msg" id="gMsg" role="status"></p><div id="gBoard"></div><div class="vnav"><button id="gXo" class="ghost" type="button">Yangi X va O</button><button id="gSh" class="ghost" type="button">Yangi shashka</button><button id="gRes" class="ghost" type="button" hidden>Taslim</button></div></div></dialog>
+  <div class="db"><p class="msg" id="gMsg" role="status"></p><div id="gBoard"></div></div><div class="df"><div class="vnav"><button id="gXo" class="ghost" type="button">Yangi X va O</button><button id="gSh" class="ghost" type="button">Yangi shashka</button><button id="gRes" class="ghost" type="button" hidden>Taslim</button></div></div></dialog>
 
 <dialog id="invite"><div class="dh"><h3>Do'stlarni taklif qilish</h3><button class="x" data-close type="button" aria-label="Yopish">×</button></div>
   <div class="db" id="inviteNo" hidden><p>Do'stlarni taklif qilish hali yopiq. Admin ruxsat berishi bilan havola shu yerda chiqadi.</p>
@@ -523,7 +566,7 @@ button.shut{opacity:.45}
   <div class="db"><div class="scr">Ekran</div><div id="seatGrid"></div><p class="msg">Xira joylar band. Joyni bossangiz, personajingiz borib o'tiradi.</p></div></dialog>
 
 <dialog id="photo"><div class="dh"><h3>Birga surat</h3><button class="x" data-close type="button" aria-label="Yopish">×</button></div>
-  <div class="db"><img id="phImg" alt="Guruh surati"><a id="phGet" class="primary" href="#">Yuklab olish</a></div></dialog>
+  <div class="db"><img id="phImg" alt="Guruh surati"></div><div class="df"><a id="phGet" class="primary" href="#">Yuklab olish</a></div></dialog>
 
 <dialog id="closed"><div class="dh"><h3 id="closedT">Guruh hali yopiq</h3></div>
   <div class="db"><p id="closedP" role="status"></p>
