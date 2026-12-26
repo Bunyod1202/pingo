@@ -482,7 +482,7 @@ $('tgForm').onsubmit=async e=>{e.preventDefault();const b=e.submitter,id=$('tgId
 LOAD.youtube=async()=>{const r=await api('GET','yt');if(!r.ok)return;$('ytOn').hidden=!r.on;$('ytForm').hidden=r.on;$('ytOffBox').replaceChildren(sureBtn('Kalitni o\'chirish',async()=>{await api('POST','yt',{act:'off'});say('ytMsg','Kalit o\'chirildi.');LOAD.youtube()}))};
 $('ytForm').onsubmit=async e=>{e.preventDefault();const b=e.submitter;if(b)b.disabled=true;say('ytMsg','Tekshirilmoqda…');const r=await api('POST','yt',{key:$('ytKey').value.trim()});if(b)b.disabled=false;
   if(r.ok){$('ytKey').value='';say('ytMsg','Saqlandi. Endi karaokeda qidirsa bo\'ladi.');LOAD.youtube();return}
-  say('ytMsg',{not_found:OLD,key:'Google bu kalitni qabul qilmadi. To\'liq nusxalanganini va cheklovida YouTube Data API v3 borligini tekshiring.',off:'Kalit to\'g\'ri, lekin YouTube Data API v3 yoqilmagan. 2-qadamdagi Enable ni bosib, bir necha daqiqadan keyin qayta urinib ko\'ring.',net:'Server Google\'ga ulana olmadi. Birozdan keyin qayta urinib ko\'ring.'}[r.error]||'Saqlab bo\'lmadi. Qayta urinib ko\'ring.',true)};
+  say('ytMsg',{not_found:OLD,key:'Google bu kalitni qabul qilmadi. To\'liq nusxalanganini va cheklovida YouTube Data API v3 borligini tekshiring.',off:'Kalit to\'g\'ri, lekin YouTube Data API v3 yoqilmagan. 2-qadamdagi Enable ni bosib, bir necha daqiqadan keyin qayta urinib ko\'ring.',net:`Server Google'ga ulana olmadi. Birozdan keyin qayta urinib ko'ring.${r.why?` Sababi: ${r.why}`:''}`}[r.error]||'Saqlab bo\'lmadi. Qayta urinib ko\'ring.',true)};
 
 /* ---------- kirish va chiqish ---------- */
 function show(){$('login').hidden=!!token;$('site').hidden=!token;if(token){renderRoom();route()}else $('logIn').focus()}

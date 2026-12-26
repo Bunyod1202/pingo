@@ -39,12 +39,23 @@ const hexId = v => (typeof v === 'string' && /^[a-f0-9]{16}$/.test(v) ? v : '');
 const ARCADE = ['ilon', 'sakra', 'gisht', 'ikki']; // Game zone avtomatlari
 const KAR = { k1: 74, k2: 95, k3: 115, k4: 83, k5: 74 }; // karaoke qo'shiqlari va davomiyligi (soniya, zaxirasi bilan)
 const KARYT = 900000; // YouTube qo'shig'i ko'pi bilan 15 daqiqa band qiladi
+// Tashqi saytdan JSON olish. Ba'zi hostinglarda IPv6 yo'q yoki ulanish sekin: oddiy fetch u yerda uzilib qoladi, shuning uchun avval IPv4
+function getOnce(url, family, ms) {
+  return new Promise((done, fail) => {
+    const u = new URL(url), stop = why => { clearTimeout(t); q.destroy(); fail(Object.assign(new Error(why), { why })); };
+    const q = (u.protocol === 'http:' ? http : https).get(u, { agent: false, headers: { accept: 'application/json' }, ...(family ? { family, autoSelectFamily: false } : {}) });
+    const t = setTimeout(stop, ms, 'ETIMEDOUT');
+    q.on('error', e => stop(e.code || 'uzildi'));
+    q.on('response', r => { const a = []; r.on('data', x => a.push(x)); r.on('error', e => stop(e.code || 'uzildi')); r.on('end', () => { clearTimeout(t); let j = {}; try { j = JSON.parse(Buffer.concat(a).toString('utf8')); } catch {} done({ ok: r.statusCode >= 200 && r.statusCode < 300, status: r.statusCode, j }); }); });
+  });
+}
+let ytWay = 0; // oxirgi marta ishlagan yo'l birinchi sinaladi
 // video nomi va boshqa saytda ko'rsatish mumkinligi; YouTube javob bermasa, qo'shiq baribir qo'yiladi
 async function ytInfo(v) {
   const id = String(v); if (!/^[\w-]{11}$/.test(id)) return { error: 'vid' };
   try {
-    const r = await fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id), { signal: AbortSignal.timeout(4000) });
-    if (r.ok) return { id, name: clean((await r.json()).title, 80) || 'YouTube qo\'shig\'i' };
+    const r = await getOnce('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id), 4, 4000);
+    if (r.ok) return { id, name: clean(r.j.title, 80) || 'YouTube qo\'shig\'i' };
     if (r.status === 401 || r.status === 403) return { error: 'embed' };
     if (r.status === 400 || r.status === 404) return { error: 'novid' };
   } catch {}
@@ -55,13 +66,19 @@ const unEsc = t => String(t || '').replace(/&#(\d+);/g, (m, n) => (n < 1114112 ?
 async function ytFind(api, key, q) {
   try {
     const p = new URLSearchParams({ part: 'snippet', type: 'video', videoEmbeddable: 'true', videoSyndicated: 'true', safeSearch: 'strict', maxResults: '12', q, key });
-    const r = await fetch(`${api}/youtube/v3/search?${p}`, { signal: AbortSignal.timeout(6000) }), j = await r.json().catch(() => ({}));
+    const ways = [[api, 4], [api === 'https://www.googleapis.com' ? 'https://youtube.googleapis.com' : api, 4], [api, 0]], log = [];
+    let r; for (let i = 0; i < ways.length && !r; i++) { // ulanmasa keyingi yo'l; kalit logga yozilmaydi
+      const k = (ytWay + i) % ways.length;
+      try { r = await getOnce(`${ways[k][0]}/youtube/v3/search?${p}`, ways[k][1], 4500); ytWay = k; } catch (e) { log.push(e.why || 'xato'); console.error('youtube', new URL(ways[k][0]).host, log.at(-1)); }
+    }
+    if (!r) return { error: 'net', why: log.join(', ') };
+    const j = r.j;
     if (r.ok) return { list: (j.items || []).filter(x => /^[\w-]{11}$/.test(x.id?.videoId)).map(x => ({ y: x.id.videoId, n: clean(unEsc(x.snippet?.title), 100) || 'YouTube', c: clean(unEsc(x.snippet?.channelTitle), 60) })) };
     const why = `${j.error?.status || ''} ${j.error?.errors?.[0]?.reason || ''} ${j.error?.message || ''}`;
     if (r.status === 429 || /quota|RESOURCE_EXHAUSTED|rateLimit/i.test(why)) return { error: 'quota' };
     if (/not been used|disabled|accessNotConfigured|SERVICE_DISABLED/i.test(why)) return { error: 'off' };
-    return { error: r.status < 500 ? 'key' : 'net' };
-  } catch { return { error: 'net' }; }
+    return { error: r.status < 500 ? 'key' : 'net', why: 'Google ' + r.status };
+  } catch (e) { return { error: 'net', why: e.message }; }
 }
 const int = (v, max) => (Number.isInteger(v) && v >= 0 && v <= max ? v : 0);
 const CURTAIN = 12500; // parda 10 soniyadan keyin ochiladi, yana 2,5 soniyadan keyin kino boshlanadi
@@ -784,7 +801,7 @@ export function createMuseum(store, opts) {
         const b = await body();
         if (b.act === 'off') { await store.del('cfg/yt'); return json({ ok: true }); }
         const key = String(b.key || '').trim(); if (!/^[\w-]{20,80}$/.test(key)) return json({ error: 'key' }, 400);
-        const f = await ytFind(YT_API, key, 'karaoke'); if (f.error && f.error !== 'quota') return json({ error: f.error }, 400);
+        const f = await ytFind(YT_API, key, 'karaoke'); if (f.error && f.error !== 'quota') return json({ error: f.error, why: f.why }, 400);
         await store.setJSON('cfg/yt', { key }); return json({ ok: true });
       }
       if (route === 'POST ytq') { // karaoke oynasidagi qidiruv
