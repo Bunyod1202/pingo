@@ -1,4 +1,4 @@
-Pingvin muzeyi|Музей пингвина|Penguin Museum
+WonderLand|WonderLand|WonderLand
 Yuklanmoqda…|Загрузка…|Loading…
 Qayta yuklash|Перезагрузить|Reload
 Taklif|Пригласить|Invite
@@ -68,7 +68,6 @@ Muzeyga xush kelibsiz!|Добро пожаловать в музей!|Welcome to
 Ismingiz|Ваше имя|Your name
 Guruh ID si|ID группы|Group ID
 Yangi ID|Новый ID|New ID
-Do'stingiz ID bergan bo'lsa, o'shani yozing. Yangi guruhga avval faqat o'zingiz kirasiz, do'stlaringiz esa admin ruxsat bergandan keyin. Suhbatni admin ham ko'ra oladi.|Если друг дал вам ID, введите его. В новую группу сначала входите только вы, а друзья — после разрешения админа. Чат видит и админ.|If a friend gave you an ID, enter it. In a new group you are alone at first; friends can join once the admin allows it. The admin can also see the chat.
 Kim bo'lib kirasiz?|Кем вы будете?|Who will you be?
 O'g'il bola|Мальчик|Boy
 Qiz bola|Девочка|Girl
@@ -109,7 +108,6 @@ Do'stlaringiz siz bilan|Друзья должны быть с вами в|Your f
 bitta Wi-Fi|одной сети Wi-Fi|the same Wi-Fi
 tarmog'ida bo'lsin.|.|network.
 Quyidagi manzilni ularga yuboring — ular telefon yoki kompyuter brauzerida ochadi.|Отправьте им этот адрес — его открывают в браузере телефона или компьютера.|Send them this address to open in a phone or computer browser.
-Ism yozib kirishadi va pingvini sizning guruhingizda paydo bo'ladi. Xohlagancha do'st kira oladi.|Они введут имя, и их пингвин появится в вашей группе. Друзей может быть сколько угодно.|They enter a name and their penguin appears in your group. Any number of friends can join.
 Guruh ID si:|ID группы:|Group ID:
 Agar ochilmasa: Windows Firewall so'raganda|Если не открывается: когда спросит Windows Firewall, нажмите|If it does not open: when Windows Firewall asks, press
 Ruxsat berish|Разрешить|Allow
@@ -896,3 +894,59 @@ Bizning uyimiz. Hayot borligi ma'lum bo'lgan yagona sayyora.|Наш дом. Ед
 Kosmosga chiqdik!|Мы в космосе!|We are in space!
 Oyga qaytish|Вернуться на Луну|Back to the Moon
 Oyga qaytyapmiz!|Возвращаемся на Луну!|Heading back to the Moon!
+Hisobga kirish|Вход в аккаунт|Sign in
+Hisob tekshirilmoqda…|Проверяем аккаунт…|Checking your account…
+Kirish yoki ro'yxatdan o'tish|Вход или регистрация|Sign in or register
+Ro'yxatdan o'tish|Регистрация|Register
+Telefon raqam yoki Telegram|Телефон или Telegram|Phone number or Telegram
+Login|Логин|Username
+Parol|Пароль|Password
+Login: 3–20 ta lotin harfi yoki raqam. Parol: kamida 6 ta belgi. Ismingiz va raqamingizni faqat admin ko'radi.|Логин: 3–20 латинских букв или цифр. Пароль: не менее 6 символов. Имя и номер видит только админ.|Username: 3–20 Latin letters or digits. Password: at least 6 characters. Only the admin sees your name and number.
+Parolni unutsangiz, admindan yangisini so'rang.|Если забыли пароль, попросите у админа новый.|If you forget your password, ask the admin for a new one.
+Karta raqami|Номер карты|Card number
+Boshqa hisob bilan kirish|Войти в другой аккаунт|Use another account
+Hisobdan chiqish|Выйти из аккаунта|Sign out
+Ruxsat muddati tugadi|Срок доступа истёк|Your access has expired
+Hisob bloklangan|Аккаунт заблокирован|Account blocked
+Admin hisobingizni bloklagan. Savolingiz bo'lsa, admin bilan bog'laning.|Админ заблокировал ваш аккаунт. Если есть вопросы, свяжитесь с админом.|The admin has blocked your account. Contact the admin if you have questions.
+Login yoki parol noto'g'ri.|Неверный логин или пароль.|Wrong username or password.
+Juda ko'p urinish bo'ldi. 5 daqiqadan keyin qayta urinib ko'ring.|Слишком много попыток. Попробуйте через 5 минут.|Too many attempts. Try again in 5 minutes.
+Bu login band. Boshqasini tanlang.|Этот логин занят. Выберите другой.|This username is taken. Choose another.
+Login 3–20 ta belgi bo'lsin: lotin harflari, raqam, chiziqcha.|Логин: 3–20 символов, латинские буквы, цифры, дефис.|Username must be 3–20 characters: Latin letters, digits, hyphens.
+Parol kamida 6 ta belgi bo'lsin.|Пароль должен быть не короче 6 символов.|Password must be at least 6 characters.
+Ism va telefon raqamingizni to'liq yozing.|Укажите имя и полный номер телефона.|Enter your name and full phone number.
+Hozir juda ko'p odam ro'yxatdan o'tyapti. Birozdan keyin urinib ko'ring.|Сейчас регистрируется слишком много людей. Попробуйте чуть позже.|Too many people are registering right now. Try again shortly.
+Server bilan aloqa yo'q. Qayta urinib ko'ring.|Нет связи с сервером. Попробуйте ещё раз.|No connection to the server. Try again.
+Nusxalandi|Скопировано|Copied
+Belgilandi|Выделено|Selected
+Chekni yuklash|Загрузить чек|Upload receipt
+Boshqa chek yuklash|Загрузить другой чек|Upload another receipt
+To'lov|Оплата|Payment
+Pulni kartaga o'tkazing va chek rasmini shu yerga yuklang. Admin tekshirib, ruxsat bergach muzey o'zi ochiladi. Ichkarida hammasi bepul.|Переведите деньги на карту и загрузите сюда фото чека. Админ проверит и даст доступ, музей откроется сам. Внутри всё бесплатно.|Transfer the money to the card and upload a picture of the receipt here. Once the admin checks it and approves you, the museum opens by itself. Everything inside is free.
+Davom etish uchun pulni kartaga o'tkazing va chek rasmini yuklang.|Чтобы продолжить, переведите деньги на карту и загрузите фото чека.|To continue, transfer the money to the card and upload a picture of the receipt.
+Eslatma|Важно|Please note
+To'langan pul qaytarilmaydi.|Оплата не возвращается.|Payments are non-refundable.
+Chekni yuborganingizdan keyin admin 1 soat ichida siz bilan aloqaga chiqadi.|После отправки чека админ свяжется с вами в течение 1 часа.|After you send the receipt, the admin will contact you within 1 hour.
+Admin Telegrami:|Telegram админа:|Admin's Telegram:
+Chek yuborildi|Чек отправлен|Receipt sent
+Chek tasdiqlanmadi|Чек не подтверждён|Receipt not accepted
+Admin chekni tekshirib, ruxsat bergach muzey shu yerda o'zi ochiladi.|Админ проверит чек и даст доступ, музей откроется здесь сам.|Once the admin checks the receipt and approves you, the museum will open here by itself.
+Admin chekingizni tasdiqlamadi. To'lovni tekshirib, chekni qaytadan yuklang.|Админ не подтвердил ваш чек. Проверьте оплату и загрузите чек снова.|The admin did not accept your receipt. Check the payment and upload it again.
+Admin hali karta raqamini yozmagan. Karta raqamini admindan so'rang.|Админ ещё не указал номер карты. Спросите его у админа.|The admin has not added a card number yet. Ask the admin for it.
+Chek yetib bormadi. Qayta urinib ko'ring.|Чек не отправился. Попробуйте ещё раз.|The receipt was not sent. Try again.
+Bu rasm ochilmadi. Chekning skrinshotini yuklang.|Не удалось открыть изображение. Загрузите скриншот чека.|This image could not be opened. Upload a screenshot of the receipt.
+Do'stingiz ID bergan bo'lsa, o'shani yozing. Yangi guruh ochsangiz, do'stlaringizni taklif qila olasiz: har biri ro'yxatdan o'tib, kirish to'lovini o'zi to'laydi. Suhbatni admin ham ko'ra oladi.|Если друг дал вам ID, введите его. Создав новую группу, вы можете пригласить друзей: каждый регистрируется и сам оплачивает вход. Чат видит и админ.|If a friend gave you an ID, enter it. If you open a new group, you can invite friends: each one registers and pays for entry themselves. The admin can also see the chat.
+Har bir do'stingiz ro'yxatdan o'tadi va kirish to'lovini o'zi to'laydi. Keyin sizning guruhingizda paydo bo'ladi.|Каждый друг регистрируется и сам оплачивает вход. После этого он появится в вашей группе.|Each friend registers and pays for entry themselves. Then they appear in your group.
+Ruxsat tugashiga qolgan vaqt|Осталось до конца доступа|Time left on your access
+⏳ § kun § soat|⏳ § дн § ч|⏳ §d §h
+⏳ § soat § daqiqa|⏳ § ч § мин|⏳ §h §m
+Kirish narxi|Цена входа|Entry price
+Muddati|Срок|Duration
+1 soat|1 час|1 hour
+3 soat|3 часа|3 hours
+1 kun|1 день|1 day
+7 kun|7 дней|7 days
+1 oy|1 месяц|1 month
+3 oy|3 месяца|3 months
+1 yil|1 год|1 year
+Muddatsiz, bir marta to'laysiz|Бессрочно, платите один раз|Unlimited, you pay once

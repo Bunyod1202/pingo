@@ -1,4 +1,4 @@
-PINGVIN MUZEYI — qanday ishlatiladi
+WONDERLAND — qanday ishlatiladi
 ====================================
 
 A) KOMPYUTERDA ISHLATISH (bir Wi-Fi'dagi do'stlar bilan)
@@ -34,9 +34,35 @@ C) GURUHLAR (ID orqali kirish)
    Kirishda "Guruh ID si" yoziladi yoki "Yangi ID" bosiladi. Bir xil ID bilan
    kirganlar bir-birini ko'radi va yozishadi, boshqa guruhlar ko'rinmaydi.
    "Taklif" tugmasidagi havolada ID tayyor turadi.
-   RUXSAT: yangi guruhga avval faqat birinchi kirgan odam kiradi va u
-   do'stlarini taklif qila olmaydi. Admin "Ruxsat berish" ni bosgandan keyin
-   havola ochiladi va qolganlar kira oladi. Kutib turganlar o'zi kirib qoladi.
+   To'lab kirgan odam guruh ochsa, u darhol ochiq bo'ladi va do'stlarini taklif
+   qiladi. Har bir do'st ro'yxatdan o'tib, kirish to'lovini o'zi to'laydi.
+   Admin guruhni yopib yoki bloklab qo'yishi mumkin.
+
+HISOB, RUXSAT VA TO'LOV
+   - Muzeyga kirish uchun har kim login va parol bilan hisobiga kiradi. Hisobi
+     bo'lmasa, "Ro'yxatdan o'tish" ni bosadi: ism, telefon, login, parol.
+   - Yangi odam darhol kira olmaydi. U Admin -> "Foydalanuvchilar" da
+     "Ruxsat kutayotganlar" ro'yxatida chiqadi (Telegram ulangan bo'lsa,
+     xabar ham keladi).
+   - Har bir odam kirish uchun bir marta to'laydi (5 000 so'm, standart — muddatsiz), keyin
+     hammasi bepul. Admin -> "Foydalanuvchilar" -> "To'lov ma'lumoti" ga
+     karta raqamingizni yozing. Narx va shu narxga qancha vaqt berilishi ham
+     shu yerda: mijoz uni ko'radi, ruxsat berishda o'zi tanlanib turadi.
+   - Odam pul o'tkazib, chek rasmini yuklaydi. "Chekni ko'rish" bilan
+     tekshiring va "Ruxsat berish" ni bosing: unda muzey o'zi ochiladi.
+     Muddatni shu yerda o'zgartirsa bo'ladi. Chek noto'g'ri bo'lsa, "Chekni
+     rad etish". Cheklarni faqat admin ko'radi.
+   - To'lov oynasida eslatma turadi: pul qaytarilmaydi, admin 1 soat ichida
+     aloqaga chiqadi, Telegram: @ZamonaviyBrand.
+   - Muddat tugasa, kirish o'zi yopiladi. "Uzaytirish" vaqtni qo'shadi.
+     "To'xtatish" va "Bloklash" odamni muzeydan darhol chiqaradi.
+   - "Hamma foydalanuvchilar" da har bir odamning hozir onlaynligi, qaysi
+     guruh va xonada yurgani, bo'lmasa oxirgi marta qachon kirgani ko'rinadi.
+     Tepadagi tugmalar bilan saralanadi (Onlayn, Kutmoqda va hokazo).
+   - Muddatli ruxsatda tepada qancha vaqt qolgani ko'rinib turadi (⏳).
+   - Parolini unutganga "Yangi parol" bosib, chiqqan parolni yuboring.
+   - Guruhga ham vaqtli ruxsat bersa bo'ladi: vaqti tugasa, guruh o'zi yopiladi
+     va ichida faqat birinchi kirgan odam qoladi.
 
 ADMIN SAYTI (muzey manzili oxiriga /admin qo'shiladi)
    - Login va parol bilan kiriladi. Login: admin. Kompyuterda ikkalasi qora
