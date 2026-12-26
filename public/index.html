@@ -2986,14 +2986,18 @@ function ytId(s){s=String(s||'').trim();s=(/(?:https?:\/\/)?(?:[\w-]+\.)*(?:yout
 function karBtn(e,n,sub,go){const b=el('button'),t=el('span');b.type='button';t.append(el('b','',n),el('small','',sub));b.append(el('i','',e),t);const q=karNow();b.disabled=!!q?.on&&q.K.id!==myId;b.onclick=async()=>{const L=[...document.querySelectorAll('#karD button:not([data-close])')].filter(x=>!x.disabled);$('karE').textContent='';L.forEach(x=>x.disabled=true);if(!await go())L.forEach(x=>x.disabled=false)};return b}
 function karIn(){const v=$('karQ').value.trim();$('karGo').textContent=!v||ytId(v)?'Qo\'yish':ytOn?'Qidirish':'YouTube\'dan qidirish'}
 let ytOn=false;const KQ=/karaoke|караоке|minus|минус/i;
-function openKar(){loadYT();$('karSh').hidden=true;$('karS').replaceChildren();post('/api/ytq',{room,id:myId,key:myKey,uid,q:''}).then(r=>{ytOn=!!r.on;karIn()});$('karE').textContent='';$('karQ').value='';$('karGo').disabled=false;karIn();const L=rs.karl||[];$('karRh').hidden=!L.length;
+function openKar(){loadYT();clearTimeout(karT);karNo++;karV0='';$('karSh').hidden=true;$('karS').replaceChildren();post('/api/ytq',{room,id:myId,key:myKey,uid,q:''}).then(r=>{ytOn=!!r.on;karIn()});$('karE').textContent='';$('karQ').value='';$('karGo').disabled=false;karIn();const L=rs.karl||[];$('karRh').hidden=!L.length;
   $('karR').replaceChildren(...L.map(x=>karBtn('▶️',x.n,'YouTube',()=>karAct(null,x.y))));
   $('karL').replaceChildren(...KS.map(S=>karBtn(S.e,S.n,`${Math.round((KEND+4)*60/S.b/5)*5} soniya`,()=>karAct(S.id))));$('karD').showModal()}
-$('karQ').oninput=karIn;
+// yozish to'xtagach o'zi qidiradi; eskirgan javob yangi yozuvning ustiga chiqmaydi
+let karT=0,karNo=0,karV0='';
+$('karQ').oninput=()=>{karIn();clearTimeout(karT);karNo++;const v=$('karQ').value.trim();if($('karE').textContent)$('karE').textContent='';if(ytOn&&v.length>2&&v!==karV0&&!ytId(v)&&!/^https?:/i.test(v))karT=setTimeout(()=>karFind(v,true),1100)};
+async function karFind(v,auto){clearTimeout(karT);if(v===karV0&&!$('karSh').hidden)return;const no=++karNo,E=$('karE');E.textContent='Qidirilyapti…';
+  const r=await post('/api/ytq',{room,id:myId,key:myKey,uid,q:v+(KQ.test(v)?'':' karaoke')});if(no!==karNo||!$('karD').open)return;
+  if(!r.list){if(r.error==='fast'&&auto!==2){karT=setTimeout(()=>karFind(v,2),1600);return}E.textContent=r.error==='quota'?'Bugungi qidiruvlar tugadi. YouTube havolasini qo\'ying yoki ertaga qidiring.':r.error==='fast'?'Biroz sekinroq yozing.':'Qidiruv ishlamadi. YouTube havolasini qo\'yib ko\'ring.';return}
+  karV0=v;E.textContent=r.list.length?'':'Hech narsa topilmadi. Boshqacha yozib ko\'ring.';$('karSh').hidden=!r.list.length;$('karS').replaceChildren(...r.list.map(x=>{const b=karBtn('',x.n,x.c,()=>karAct(null,x.y)),im=el('img');im.src=`https://i.ytimg.com/vi/${x.y}/mqdefault.jpg`;im.alt='';im.loading='lazy';b.translate=false;b.firstChild.replaceWith(im);return b}));if(!auto)$('karS').scrollIntoView({block:'nearest'})}
 $('karF').onsubmit=async e=>{e.preventDefault();const v=$('karQ').value.trim(),y=ytId(v),E=$('karE');if(!v){E.textContent='Qo\'shiq nomini yozing yoki YouTube havolasini qo\'ying.';$('karQ').focus();return}
-  if(!y&&ytOn&&!/^https?:/i.test(v)){E.textContent='Qidirilyapti…';$('karGo').disabled=true;const r=await post('/api/ytq',{room,id:myId,key:myKey,uid,q:v+(KQ.test(v)?'':' karaoke')});$('karGo').disabled=false;if(!$('karD').open)return;
-    if(!r.list){E.textContent=r.error==='quota'?'Bugungi qidiruvlar tugadi. YouTube havolasini qo\'ying yoki ertaga qidiring.':r.error==='fast'?'Biroz sekinroq yozing.':'Qidiruv ishlamadi. YouTube havolasini qo\'yib ko\'ring.';return}
-    E.textContent=r.list.length?'':'Hech narsa topilmadi. Boshqacha yozib ko\'ring.';$('karSh').hidden=!r.list.length;$('karS').replaceChildren(...r.list.map(x=>{const b=karBtn('',x.n,x.c,()=>karAct(null,x.y)),im=el('img');im.src=`https://i.ytimg.com/vi/${x.y}/mqdefault.jpg`;im.alt='';im.loading='lazy';b.translate=false;b.firstChild.replaceWith(im);return b}));$('karS').scrollIntoView({block:'nearest'});return}
+  if(!y&&ytOn&&!/^https?:/i.test(v)){karFind(v);return}
   if(!y){if(/^https?:\/\//i.test(v)){E.textContent=karMsg.vid;return}window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(v+(KQ.test(v)?'':' karaoke')),'_blank','noopener');$('karQ').value='';karIn();E.textContent='YouTube ochildi. Videoni tanlang, havolasini nusxalang (Ulashish → Nusxalash) va shu yerga qo\'ying.';return}
   E.textContent='Video tekshirilyapti…';$('karGo').disabled=true;await karAct(null,y);$('karGo').disabled=false};
 function kText(c,L,x,y,b,big){ // aytilgan bo'g'inlar rangga kiradi, tepasida sakrovchi koptokcha

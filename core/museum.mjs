@@ -792,13 +792,16 @@ export function createMuseum(store, opts) {
         if (!(await inRoom(b)) || !okUid(b.uid)) return json({ error: 'gone' }, 403);
         const key = (await store.getJSON('cfg/yt'))?.key, q = clean(b.q, 80).toLowerCase();
         if (!key || !q) return json({ on: !!key, list: [] });
-        const hit = ytSeen.get(q); if (hit && now - hit.t < 86400000) return json({ on: true, list: hit.list });
+        const WEEK = 7 * 86400000, fresh = h => h && now - h.t < WEEK; // bir marta qidirilgan narsa bir hafta saqlanadi va Google limitini yemaydi
+        if (!fresh(ytSeen.get(q))) { const old = await store.getJSON('cfg/ytc').catch(() => null); if (Array.isArray(old)) for (const [k, h] of old) if (fresh(h) && !ytSeen.has(k)) ytSeen.set(k, h); }
+        const hit = ytSeen.get(q); if (fresh(hit)) return json({ on: true, list: hit.list });
         const room = roomOf(b.room), day = Math.floor(now / 86400000), c = ytCnt.get(room), n = c?.day === day ? c : { day, n: 0, t: 0 };
         if (n.n >= 30) return json({ error: 'quota' }, 429); // bitta guruh hammaning limitini tugatmasin
         if (now - n.t < 1500) return json({ error: 'fast' }, 429);
         n.n++; n.t = now; ytCnt.set(room, n);
         const f = await ytFind(YT_API, key, q); if (f.error) return json({ error: f.error === 'quota' ? 'quota' : 'yt' }, 502);
-        ytSeen.set(q, { t: now, list: f.list }); if (ytSeen.size > 300) ytSeen.delete(ytSeen.keys().next().value);
+        ytSeen.delete(q); ytSeen.set(q, { t: now, list: f.list }); for (const [k, h] of ytSeen) if (!fresh(h) || ytSeen.size > 200) ytSeen.delete(k);
+        await store.setJSON('cfg/ytc', [...ytSeen]).catch(() => {});
         return json({ on: true, list: f.list });
       }
       if (route === 'GET tg') {
