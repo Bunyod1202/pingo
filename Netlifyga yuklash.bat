@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-title Pingvin muzeyi - Netlifyga yuklash
+title WonderLand - Netlifyga yuklash
 cd /d "%~dp0"
 where node >nul 2>nul || (echo Node.js topilmadi. https://nodejs.org dan o'rnating. & pause & exit /b)
 echo.

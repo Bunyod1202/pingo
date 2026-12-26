@@ -1,4 +1,4 @@
-# Pingvin muzeyi — Netlify sozlamalari
+# WonderLand — Netlify sozlamalari
 [build]
   publish = "public"
   functions = "netlify/functions"

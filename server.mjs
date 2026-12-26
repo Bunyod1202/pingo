@@ -1,4 +1,4 @@
-// Pingvin muzeyi — kompyuterda ishlatish uchun server. Ishga tushirish: node server.mjs
+// WonderLand — kompyuterda ishlatish uchun server. Ishga tushirish: node server.mjs
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -41,8 +41,8 @@ if (oldArts) mem.set('arts', Array.isArray(oldArts) ? { v: 1, list: oldArts.map(
 const CINE = path.join(path.dirname(ARTS), 'cine.json');
 for (const [k, v] of Object.entries(readJSON(CINE, {}))) if (k.startsWith('cine/')) mem.set(k, v);
 const saveCine = () => fs.writeFileSync(CINE, JSON.stringify(Object.fromEntries([...mem].filter(([k]) => k.startsWith('cine/'))), null, 2));
-// guruhlarning yurakcha, izoh, natija, tasdiqlanmagan chizmalari, kirish ruxsati, statistikasi va Telegram sozlamasi
-const ROOMS = path.join(DATA, 'rooms.json'), isRoom = k => /^(rm|dr|gr|st|cfg)\//.test(k);
+// guruhlarning yurakcha, izoh, natija, tasdiqlanmagan chizmalari, kirish ruxsati, statistikasi, foydalanuvchi hisoblari va Telegram sozlamasi
+const ROOMS = path.join(DATA, 'rooms.json'), isRoom = k => /^(rm|dr|gr|st|us|ls|cfg)\//.test(k);
 for (const [k, v] of Object.entries(readJSON(ROOMS, {}))) if (isRoom(k)) mem.set(k, v);
 const saveRooms = () => { fs.writeFileSync(ROOMS + '.tmp', JSON.stringify(Object.fromEntries([...mem].filter(([k]) => isRoom(k))))); fs.renameSync(ROOMS + '.tmp', ROOMS); };
 const store = {
@@ -133,6 +133,11 @@ const server = http.createServer(async (req, res) => {
     const f = path.join(PUB, url.pathname);
     if (fs.existsSync(f)) { res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=86400' }); return fs.createReadStream(f).pipe(res); }
   }
+  const pic = req.method === 'GET' && /^\/img\/([\w-]+)\.(webp|png)$/.exec(url.pathname); // logotip
+  if (pic) {
+    const f = path.join(PUB, 'img', `${pic[1]}.${pic[2]}`);
+    if (fs.existsSync(f)) { res.writeHead(200, { 'Content-Type': 'image/' + pic[2], 'Cache-Control': 'public, max-age=3600' }); return fs.createReadStream(f).pipe(res); }
+  }
   if (!url.pathname.startsWith('/api/') && !url.pathname.startsWith('/uploads/')) { res.writeHead(404); return res.end('not found'); }
   const chunks = [];
   for await (const c of req) { chunks.push(c); if (chunks.reduce((s, x) => s + x.length, 0) > 8 * 1024 * 1024) { res.writeHead(413); return res.end(); } }
@@ -144,7 +149,7 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, '0.0.0.0', () => {
   console.log('');
-  console.log('  Pingvin muzeyi ishga tushdi!');
+  console.log('  WonderLand ishga tushdi!');
   console.log('');
   console.log(`  Siz uchun:            http://localhost:${PORT}`);
   for (const u of lanUrls()) console.log(`  Do'stlaringiz uchun:  ${u}`);
