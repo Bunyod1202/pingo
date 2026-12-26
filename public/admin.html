@@ -174,8 +174,12 @@ dialog p{margin:10px 0 18px;overflow-wrap:anywhere}
       <form id="ytForm" class="box" autocomplete="off"><h2>Google kalitini qo'yish</h2>
         <ol style="margin:12px 0 0;padding-left:20px;display:grid;gap:8px"><li><a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">console.cloud.google.com</a> ga Google hisobingiz bilan kirib, yangi loyiha (project) oching.</li><li><a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API v3</a> sahifasida <b>Enable</b> ni bosing.</li><li><a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Credentials</a> sahifasida <b>Create credentials → API key</b> ni tanlang.</li><li>Kalit sozlamasida <b>API restrictions</b> ga faqat YouTube Data API v3 ni belgilang.</li><li>Kalitni nusxalab, shu yerga qo'ying.</li></ol>
         <label for="ytKey">API kalit</label><input id="ytKey" type="password" autocomplete="off" required>
-        <div class="row" style="margin-top:14px"><button class="pri" type="submit">Tekshirish va saqlash</button></div><p class="mut">Kalitni hech kimga bermang. U faqat muzey serverida saqlanadi.</p></form>
-      <p id="ytMsg" class="msg" role="status"></p></section>
+        <div class="row" style="margin-top:14px"><button class="pri" type="submit">Tekshirish va saqlash</button></div><p class="mut">Kalitni hech kimga bermang.</p></form>
+      <p id="ytMsg" class="msg" role="status"></p>
+      <div id="ytWebB" class="box" hidden><h2>Brauzer orqali qidirish</h2><p>Hostingingiz Google'ga chiqishni to'sib qo'ygan, kalitning o'zi esa ishlaydi. Qidiruvni serverdan emas, o'yinchining brauzeridan qilsa bo'ladi.</p>
+        <p style="margin-top:10px"><b>Bunda kalit brauzerda ko'rinadi.</b> Boshqalar ishlata olmasligi uchun avval uni faqat shu saytga cheklang:</p>
+        <ol style="margin:10px 0 0;padding-left:20px;display:grid;gap:8px"><li><a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Credentials</a> sahifasida kalitingiz nomini bosing.</li><li><b>Application restrictions</b> da <b>Websites</b> ni tanlab, shu manzilni qo'shing: <b id="ytSite" style="overflow-wrap:anywhere"></b></li><li><b>API restrictions</b> da faqat <b>YouTube Data API v3</b> tursin. <b>Save</b> ni bosib, 5 daqiqa kuting.</li></ol>
+        <div class="row" style="margin-top:14px"><button id="ytWebGo" class="pri" type="button">Chekladim, yoqish</button></div></div></section>
 
     <section id="s-rasmlar" hidden>
       <form id="up" class="box"><h2>Rasm qo'shish</h2>
@@ -479,9 +483,19 @@ $('tgForm').onsubmit=async e=>{e.preventDefault();const b=e.submitter,id=$('tgId
   say('tgMsg',{not_found:OLD,chat:'Bot bu chat ID ga yoza olmadi. Raqamni tekshiring va botingizga /start yuborganingizga ishonch hosil qiling.',token:'Token noto\'g\'ri. BotFather bergan matnni to\'liq nusxalang.',code:`Kod hali kelmadi. ${r.bot?'@'+r.bot:'Botingiz'} ga ${code} deb yozing, keyin yana "Ulash" ni bosing.`,busy:'Bu bot boshqa dasturda ishlatilyapti. Muzey uchun yangi bot oching.',send:'Bot sizga yoza olmadi. Unga /start yuboring.'}[r.error]||(r.error==='net'?`Muzey serveri Telegram'ga ulana olmadi (${r.why||'sababi noma\'lum'}). Birozdan keyin urinib ko'ring.`:`Muzey serverida xato: ${r.error||r.status||'server javob bermadi'}.`),true)};
 
 /* ---------- YouTube qidiruvi ---------- */
+// qidiruv brauzerdan: hosting Google'ga chiqa olmasa ishlatiladi
+async function ytWeb(key,q){try{const p=new URLSearchParams({part:'snippet',type:'video',videoEmbeddable:'true',videoSyndicated:'true',safeSearch:'strict',maxResults:'12',q,key}),r=await fetch('https://www.googleapis.com/youtube/v3/search?'+p,{signal:AbortSignal.timeout(9000)}),j=await r.json().catch(()=>({}));
+  if(r.ok){const t=s=>new DOMParser().parseFromString(String(s||''),'text/html').documentElement.textContent.trim();return{list:(j.items||[]).filter(x=>/^[\w-]{11}$/.test(x.id?.videoId)).map(x=>({y:x.id.videoId,n:t(x.snippet?.title).slice(0,100)||'YouTube',c:t(x.snippet?.channelTitle).slice(0,60)}))}}
+  const w=JSON.stringify(j.error||'');return{error:r.status===429||/quota|RESOURCE_EXHAUSTED|rateLimit/i.test(w)?'quota':/referer|referrer/i.test(w)?'ref':/not been used|accessNotConfigured|SERVICE_DISABLED/i.test(w)?'off':r.status<500?'key':'net'}}catch(e){return{error:'net'}}}
+let ytTry='';
 LOAD.youtube=async()=>{const r=await api('GET','yt');if(!r.ok)return;$('ytOn').hidden=!r.on;$('ytForm').hidden=r.on;$('ytOffBox').replaceChildren(sureBtn('Kalitni o\'chirish',async()=>{await api('POST','yt',{act:'off'});say('ytMsg','Kalit o\'chirildi.');LOAD.youtube()}))};
-$('ytForm').onsubmit=async e=>{e.preventDefault();const b=e.submitter;if(b)b.disabled=true;say('ytMsg','Tekshirilmoqda…');const r=await api('POST','yt',{key:$('ytKey').value.trim()});if(b)b.disabled=false;
+$('ytSite').textContent=location.origin+'/*';
+$('ytWebGo').onclick=async()=>{const b=$('ytWebGo');b.disabled=true;say('ytMsg','Tekshirilmoqda…');const f=await ytWeb(ytTry,'karaoke'),r=f.list||f.error==='quota'?await api('POST','yt',{key:ytTry,web:true}):null;b.disabled=false;
+  if(r?.ok){ytTry='';$('ytKey').value='';$('ytWebB').hidden=true;say('ytMsg','Saqlandi. Endi karaokeda qidirsa bo\'ladi.');LOAD.youtube();return}
+  say('ytMsg',r?'Saqlab bo\'lmadi. Qayta urinib ko\'ring.':f.error==='ref'?'Google shu saytga ruxsat bermadi. Websites ro\'yxatidagi manzil '+location.origin+'/* ekanini tekshiring va 5 daqiqadan keyin qayta bosing.':'Google kalitni qabul qilmadi. Cheklovlarni tekshirib, 5 daqiqadan keyin qayta bosing.',true)};
+$('ytForm').onsubmit=async e=>{e.preventDefault();const b=e.submitter;$('ytWebB').hidden=true;if(b)b.disabled=true;say('ytMsg','Tekshirilmoqda…');const r=await api('POST','yt',{key:$('ytKey').value.trim()});if(b)b.disabled=false;
   if(r.ok){$('ytKey').value='';say('ytMsg','Saqlandi. Endi karaokeda qidirsa bo\'ladi.');LOAD.youtube();return}
+  if(r.error==='net'){const k=$('ytKey').value.trim(),f=await ytWeb(k,'karaoke');if(f.list||f.error==='quota'||f.error==='ref'){ytTry=k;$('ytWebB').hidden=false;say('ytMsg','');$('ytWebB').scrollIntoView({block:'nearest'});return}if(f.error!=='net')r.error=f.error}
   say('ytMsg',{not_found:OLD,key:'Google bu kalitni qabul qilmadi. To\'liq nusxalanganini va cheklovida YouTube Data API v3 borligini tekshiring.',off:'Kalit to\'g\'ri, lekin YouTube Data API v3 yoqilmagan. 2-qadamdagi Enable ni bosib, bir necha daqiqadan keyin qayta urinib ko\'ring.',net:`Server Google'ga ulana olmadi. Birozdan keyin qayta urinib ko'ring.${r.why?` Sababi: ${r.why}`:''}`}[r.error]||'Saqlab bo\'lmadi. Qayta urinib ko\'ring.',true)};
 
 /* ---------- kirish va chiqish ---------- */

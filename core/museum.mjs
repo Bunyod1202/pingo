@@ -51,15 +51,16 @@ function getOnce(url, family, ms) {
 }
 let ytWay = 0; // oxirgi marta ishlagan yo'l birinchi sinaladi
 // video nomi va boshqa saytda ko'rsatish mumkinligi; YouTube javob bermasa, qo'shiq baribir qo'yiladi
-async function ytInfo(v) {
+async function ytInfo(v, name, web) { // name — ro'yxatda ko'ringan nomi, YouTube serverdan ochilmasa shu ishlatiladi
   const id = String(v); if (!/^[\w-]{11}$/.test(id)) return { error: 'vid' };
+  const alt = clean(name, 80) || 'YouTube qo\'shig\'i'; if (web) return { id, name: alt };
   try {
     const r = await getOnce('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id), 4, 4000);
     if (r.ok) return { id, name: clean(r.j.title, 80) || 'YouTube qo\'shig\'i' };
     if (r.status === 401 || r.status === 403) return { error: 'embed' };
     if (r.status === 400 || r.status === 404) return { error: 'novid' };
   } catch {}
-  return { id, name: 'YouTube qo\'shig\'i' };
+  return { id, name: alt };
 }
 // karaoke uchun YouTube qidiruvi: rasmiy API, kaliti admin saytida kiritiladi. Google kuniga 100 ta qidiruv beradi
 const unEsc = t => String(t || '').replace(/&#(\d+);/g, (m, n) => (n < 1114112 ? String.fromCodePoint(+n) : '')).replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
@@ -795,19 +796,20 @@ export function createMuseum(store, opts) {
       }
 
       // Telegram botini ulash. Token faqat serverda turadi, saytga qaytarilmaydi
-      if (route === 'GET yt') { if (!isAdmin(req)) return json({ error: 'admin' }, 401); return json({ on: !!(await store.getJSON('cfg/yt'))?.key }); }
-      if (route === 'POST yt') { // kalit serverda qoladi, saytga hech qachon qaytarilmaydi
+      if (route === 'GET yt') { if (!isAdmin(req)) return json({ error: 'admin' }, 401); const c = await store.getJSON('cfg/yt'); return json({ on: !!c?.key, web: !!c?.web }); }
+      if (route === 'POST yt') { // kalit serverda qoladi. web — hosting Google'ga chiqa olmaydi: admin roziligi bilan kalit o'yinchi brauzeriga beriladi
         if (!isAdmin(req)) return json({ error: 'admin' }, 401);
         const b = await body();
         if (b.act === 'off') { await store.del('cfg/yt'); return json({ ok: true }); }
         const key = String(b.key || '').trim(); if (!/^[\w-]{20,80}$/.test(key)) return json({ error: 'key' }, 400);
+        if (b.web === true) { await store.setJSON('cfg/yt', { key, web: true }); return json({ ok: true }); }
         const f = await ytFind(YT_API, key, 'karaoke'); if (f.error && f.error !== 'quota') return json({ error: f.error, why: f.why }, 400);
         await store.setJSON('cfg/yt', { key }); return json({ ok: true });
       }
       if (route === 'POST ytq') { // karaoke oynasidagi qidiruv
         const b = await body();
         if (!(await inRoom(b)) || !okUid(b.uid)) return json({ error: 'gone' }, 403);
-        const key = (await store.getJSON('cfg/yt'))?.key, q = clean(b.q, 80).toLowerCase();
+        const { key, web } = (await store.getJSON('cfg/yt')) || {}, q = clean(b.q, 80).toLowerCase();
         if (!key || !q) return json({ on: !!key, list: [] });
         const WEEK = 7 * 86400000, fresh = h => h && now - h.t < WEEK; // bir marta qidirilgan narsa bir hafta saqlanadi va Google limitini yemaydi
         if (!fresh(ytSeen.get(q))) { const old = await store.getJSON('cfg/ytc').catch(() => null); if (Array.isArray(old)) for (const [k, h] of old) if (fresh(h) && !ytSeen.has(k)) ytSeen.set(k, h); }
@@ -816,6 +818,7 @@ export function createMuseum(store, opts) {
         if (n.n >= 30) return json({ error: 'quota' }, 429); // bitta guruh hammaning limitini tugatmasin
         if (now - n.t < 1500) return json({ error: 'fast' }, 429);
         n.n++; n.t = now; ytCnt.set(room, n);
+        if (web) return json({ on: true, web: key }); // brauzer o'zi qidiradi; natijasi hammaga tarqatilmaydi (soxtasini yuborish mumkin)
         const f = await ytFind(YT_API, key, q); if (f.error) return json({ error: f.error === 'quota' ? 'quota' : 'yt' }, 502);
         ytSeen.delete(q); ytSeen.set(q, { t: now, list: f.list }); for (const [k, h] of ytSeen) if (!fresh(h) || ytSeen.size > 200) ytSeen.delete(k);
         await store.setJSON('cfg/ytc', [...ytSeen]).catch(() => {});
@@ -938,7 +941,7 @@ export function createMuseum(store, opts) {
         } else if (b.act === 'kar') { // karaoke: hammada bir vaqtda boshlanadi; ketayotganini faqat aytayotgan odam to'xtatadi (u karaokedan chiqib ketgan bo'lsa — har kim)
           if (b.song && !Object.hasOwn(KAR, b.song)) return json({ error: 'not_found' }, 404);
           let y = null;
-          if (b.yt) { y = await ytInfo(b.yt); if (y.error) return json({ error: y.error }, y.error === 'vid' ? 400 : 422); }
+          if (b.yt) { y = await ytInfo(b.yt, b.n, (await store.getJSON('cfg/yt'))?.web); if (y.error) return json({ error: y.error }, y.error === 'vid' ? 400 : 422); }
           const inQ = new Set((await peersExcept(room, b.id, now)).filter(p => p.pl === 'q').map(p => p.id)), t = Date.now();
           fn = d => {
             const k = d.kar;
