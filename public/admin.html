@@ -464,7 +464,10 @@ function renderUsers(){const q=$('uFind').value.trim().toLowerCase(),W=users.fil
   $('uAll').replaceChildren(...(A.length?A.map(userRow):[none1(q||uTab!=='all'?'Bunday foydalanuvchi yo\'q.':'Hali hech kim yo\'q.')]))}
 $('uFind').oninput=renderUsers;
 LOAD.azolar=async()=>{const r=await api('GET','users');if(!r.ok){if(tab==='azolar'&&token)say('uMsg',r.status===404?OLD:FAIL,true);return}if(payGot&&document.activeElement!==$('payP')&&payNew){$('payP').value=r.pay?.price||'';payNew=false}users=r.list;payHours=r.pay?.hours||0;renderUsers();
-  if(!payGot){payGot=true;$('payP').value=r.pay?.price||'';$('payC').value=r.pay?.card||'';$('payW').value=r.pay?.who||'';$('payH').value=payHours}};
+  if(!payGot){payGot=true;$('payP').value=r.pay?.price||'';$('payC').value=card4(r.pay?.card||'');$('payW').value=r.pay?.who||'';$('payH').value=payHours}};
+// karta raqami yozilayotganda har 4 raqamdan keyin o'zi ochiq joy qo'yadi, kursor joyida qoladi
+const card4=s=>/^[\d\s-]*$/.test(s)?s.replace(/\D/g,'').replace(/(.{4})(?=.)/g,'$1 '):s;
+$('payC').oninput=()=>{const i=$('payC'),v=card4(i.value);if(v===i.value)return;const end=i.selectionStart===i.value.length,n=i.value.slice(0,i.selectionStart).replace(/\D/g,'').length;i.value=v;let p=0;for(let k=0;k<n;p++)if(/\d/.test(v[p]))k++;if(end)p=v.length;i.setSelectionRange(p,p)};
 $('payF').onsubmit=async e=>{e.preventDefault();const r=await api('POST','pay',{price:$('payP').value,card:$('payC').value,who:$('payW').value,hours:+$('payH').value});if(r.ok){payNew=true;document.activeElement?.blur();LOAD.azolar()}say('payMsg',r.ok?'Saqlandi.':FAIL,!r.ok)};
 
 /* ---------- Telegram ---------- */

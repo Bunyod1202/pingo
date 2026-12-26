@@ -386,7 +386,7 @@ dialog[open]:not(#tele){display:flex;flex-direction:column}
 #read .db{display:flex;flex-direction:column}#read .db>.msg{flex:none}#read .vnav{justify-content:space-between}#rdP{margin:8px 0 0}
 #karF .kq{flex-wrap:nowrap}#karF input{flex:1 1 0}#karF .primary{width:auto;flex:none}
 #view .db>*{flex:none}#view .df{width:0;min-width:100%}#fbForm button{width:auto}
-#payBox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:baseline}#payBox>span{color:var(--muted)}#payBox>b{margin:0;text-align:right}#payCardBox,#payBox>#payWho{grid-column:1/-1}#payCardBox{border-top:1px solid var(--line);padding-top:8px}#payCardBox>span{color:var(--muted)}#payWho:empty{display:none}
+#payBox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:baseline}#payBox>span{color:var(--muted)}#payBox>b{margin:0;text-align:right}#payCardBox,#payBox>#payWho{grid-column:1/-1}#payCardBox{border-top:1px solid var(--line);padding-top:8px}#payCardBox>span{color:var(--muted)}#payWho:empty{display:none}#payCard{white-space:nowrap;font-variant-numeric:tabular-nums}
 /* asosiy tugma surilganda ham ko'rinib turadi */
 #auth .primary{position:sticky;bottom:0;z-index:1;box-shadow:var(--bev),0 9px 0 10px var(--panel)}#authW p:first-child{margin-top:12px}
 @media(max-height:760px){#authL{width:150px;margin-bottom:8px}}
@@ -3906,6 +3906,8 @@ function renderPeople(){
 }
 
 /* ---------- hisob: ro'yxatdan o'tish, kirish va admin ruxsatini kutish. Hamma tekshiruv serverda ---------- */
+// karta raqami har 4 raqamdan keyin ochiq joy bilan ko'rsatiladi
+const card4=s=>/^[\d\s-]*$/.test(s)?s.replace(/\D/g,'').replace(/(.{4})(?=.)/g,'$1 '):s;
 let ut=store.get('pm_user'),accT=0,accNo=0,accOk=false,accBack=false,auNew=false,payCard=''; // accBack — ruxsat qaytgach o'sha guruhga o'zi kiradi
 const authH=()=>({...(token?{'x-admin':token}:{}),...(ut?{'x-user':ut}:{})});
 const AW={wait:['To\'lov','Pulni kartaga o\'tkazing va chek rasmini shu yerga yuklang. Admin tekshirib, ruxsat bergach muzey o\'zi ochiladi. Ichkarida hammasi bepul.'],expired:['Ruxsat muddati tugadi','Davom etish uchun pulni kartaga o\'tkazing va chek rasmini yuklang.'],block:['Hisob bloklangan','Admin hisobingizni bloklagan. Savolingiz bo\'lsa, admin bilan bog\'laning.']};
@@ -3920,7 +3922,7 @@ async function accCheck(){clearTimeout(accT);const n=++accNo,r=await post('/api/
   $('authF').hidden=true;$('authW').hidden=false;
   if(!r.ok){$('awMsg').textContent=r.status===404?OLD_SRV:r.status===405?NO_FN:'Server bilan aloqa yo\'q — qayta urinilmoqda…';accT=setTimeout(accCheck,4000);return}
   const p=r.pay;$('awMsg').textContent='';$('authT').textContent=r.paid?'Chek yuborildi':r.rej?'Chek tasdiqlanmadi':AW[r.state][0];$('awP').textContent=r.paid?'Admin chekni tekshirib, ruxsat bergach muzey shu yerda o\'zi ochiladi.':r.rej&&p?'Admin chekingizni tasdiqlamadi. To\'lovni tekshirib, chekni qaytadan yuklang.':AW[r.state][1];
-  $('payBox').hidden=!p||!!r.paid;$('payNote').hidden=!p;$('awPaid').hidden=!p;$('awPaid').className=r.paid?'ghost':'primary';if(!$('awPaid').disabled)$('awPaid').textContent=r.paid?'Boshqa chek yuklash':'Chekni yuklash';if(p){$('payTerm').textContent={1:'1 soat',3:'3 soat',24:'1 kun',168:'7 kun',720:'1 oy',2160:'3 oy',8760:'1 yil'}[p.hours]||'Muddatsiz, bir marta to\'laysiz';$('payPrice').textContent=p.price;$('payPrice').hidden=$('payPrice').previousElementSibling.hidden=!p.price;payCard=p.card;$('payCard').textContent=p.card;$('payWho').textContent=p.who;$('payCardBox').hidden=!p.card;if(!p.card&&!r.paid)$('awMsg').textContent='Admin hali karta raqamini yozmagan. Karta raqamini admindan so\'rang.'}
+  $('payBox').hidden=!p||!!r.paid;$('payNote').hidden=!p;$('awPaid').hidden=!p;$('awPaid').className=r.paid?'ghost':'primary';if(!$('awPaid').disabled)$('awPaid').textContent=r.paid?'Boshqa chek yuklash':'Chekni yuklash';if(p){$('payTerm').textContent={1:'1 soat',3:'3 soat',24:'1 kun',168:'7 kun',720:'1 oy',2160:'3 oy',8760:'1 yil'}[p.hours]||'Muddatsiz, bir marta to\'laysiz';$('payPrice').textContent=p.price;$('payPrice').hidden=$('payPrice').previousElementSibling.hidden=!p.price;payCard=/^[\d\s-]+$/.test(p.card)?p.card.replace(/\D/g,''):p.card;$('payCard').textContent=card4(p.card);$('payWho').textContent=p.who;$('payCardBox').hidden=!p.card;if(!p.card&&!r.paid)$('awMsg').textContent='Admin hali karta raqamini yozmagan. Karta raqamini admindan so\'rang.'}
   accT=setTimeout(accCheck,8000)}
 function accIn(r){accOk=true;$('auth').close();$('accLine').hidden=!r.login;$('accN').textContent=r.login||'';if(!$('nameIn').value&&r.name)$('nameIn').value=r.name;
   $('enterForm').prepend($('langs'));if(accBack&&room&&me.name){accBack=false;join()}else{accBack=false;$('enter').showModal()}}
@@ -3939,6 +3941,7 @@ $('awFile').onchange=async()=>{const f=$('awFile').files[0],b=$('awPaid');$('awF
     try{const r=await fetch('/api/receipt',{method:'POST',headers:{'content-type':'image/jpeg',...authH()},body:q});if(!r.ok&&r.status!==409&&r.status!==401)e=r.status===404?OLD_SRV:'Chek yetib bormadi. Qayta urinib ko\'ring.'}catch(x){e='Chek yetib bormadi. Qayta urinib ko\'ring.'}
   }catch(x){e='Bu rasm ochilmadi. Chekning skrinshotini yuklang.'}
   b.disabled=false;await accCheck();if(e&&!$('authW').hidden)$('awMsg').textContent=e};
+$('payCard').oncopy=e=>{e.preventDefault();e.clipboardData.setData('text/plain',payCard)}; // qo'lda belgilab nusxalansa ham bo'shliqsiz
 $('payCopy').onclick=async()=>{const b=$('payCopy');try{await navigator.clipboard.writeText(payCard);b.textContent='Nusxalandi'}catch(e){getSelection().selectAllChildren($('payCard'));b.textContent='Belgilandi'}setTimeout(()=>b.textContent='Nusxalash',2000)};
 
 /* ---------- enter ---------- */
