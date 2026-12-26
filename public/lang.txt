@@ -170,7 +170,20 @@ Gulxan yonida|У костра|By the campfire
 Kinoteatr|Кинотеатр|Cinema
 Muzli hovli|Ледяной двор|Icy yard
 Yangi zallar|Новые залы|New halls
-Kinoni admin qo'yadi|Кино включает админ|The admin picks the film
+Kino kirishda tanlanadi|Кино выбирают при входе|Pick a film at the entrance
+Kino tanlang|Выберите кино|Choose a film
+YouTube'dan kino|Кино с YouTube|Film from YouTube
+Kino nomi yoki havolasi|Название фильма или ссылка|Film title or link
+Hozir zalda|Сейчас в зале|Now showing
+Guruhda ko'rilganlar|Уже смотрели в группе|Watched in this group
+Kinoni bosing: zalga kirasiz va u katta ekranda boshlanadi. Do'stlaringiz ham kirib, birga ko'radi.|Нажмите на фильм: вы войдёте в зал, и он начнётся на большом экране. Друзья тоже могут войти и смотреть вместе.|Tap a film: you enter the hall and it starts on the big screen. Friends can come in and watch with you.
+Zaldagilar hozir kino ko'ryapti. U tugagach, boshqasini tanlash mumkin.|В зале сейчас смотрят кино. Другое можно выбрать, когда оно закончится.|People in the hall are watching a film. You can pick another when it ends.
+Shuni ko'rmoqchi bo'lsangiz, "Zalga kirish"ni bosing yoki boshqasini tanlang.|Чтобы смотреть его, нажмите «Войти в зал», или выберите другое.|To watch it, press "Enter the hall", or pick another one.
+Admin qo'ygan kino|Кино от админа|The admin's film
+Zalga kirish|Войти в зал|Enter the hall
+Kinosiz kirish|Войти без кино|Enter without a film
+Kino nomini yozing yoki YouTube havolasini qo'ying.|Напишите название фильма или вставьте ссылку YouTube.|Type a film title or paste a YouTube link.
+§ kino tanladi|§ выбирает кино|§ picked a film
 Pingvin kinoteatri|Кинотеатр «Пингвин»|Penguin Cinema
 Muzeyga chiqish|Выход в музей|Back to the museum
 Popkorn va kola|Попкорн и кола|Popcorn and cola

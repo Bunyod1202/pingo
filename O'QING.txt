@@ -113,10 +113,13 @@ F) KINOTEATR
      kinoteatr orqasidagi "Muzeyga chiqish" eshigidan qaytiladi.
      Eshik oldiga borib F ni bossangiz ham kiradi (chiqish ham shunday).
    - "Joy tanlash": 32 joydan bo'shini tanlang, personaj borib o'tiradi.
-   - Kinoni admin qo'yadi: "Admin" -> "Kino" -> YouTube havolasi. Bitta guruhga
+   - Kirishdan oldin "Kino tanlang" oynasi chiqadi: nomini yozing, YouTube'dan
+     topilganlaridan birini bosing (yoki havolasini qo'ying). Zalda do'stlar kino
+     ko'rayotgan bo'lsa, u tugaguncha faqat o'sha kinoga kirish mumkin.
+   - Kinoni admin ham qo'yishi mumkin: "Admin" -> "Kino" -> YouTube havolasi. Bitta guruhga
      yoki hamma guruhlarga. Har bir guruhda har xil kino bo'lishi mumkin:
      guruh yonidagi "Boshqarish" ni bosing, "Kino" bo'limiga havolani qo'ying.
-     Guruhning o'z kinosi umumiysidan ustun. Guruh bir vaqtda ko'radi.
+     Guruhga admin qo'ygan kino umumiysidan ustun. Guruh bir vaqtda ko'radi.
      "Katta ekran" videoni butun oynaga yoyadi. Internet kerak.
    - Kirgandan 10 soniya keyin parda ochiladi va kino boshlanadi. Zal bo'sh
      turgan bo'lsa, kino boshidan boshlanadi; keyin kirganlar o'sha joyidan ko'radi.

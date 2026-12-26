@@ -253,14 +253,14 @@ export function createMuseum(store, opts) {
   // all — umumiy ('*') kino belgisi; guruh uni pauza qilsa, nusxasi ham umumiy bo'lib qoladi
   async function cineOf(room) {
     const [a, b] = await Promise.all([store.getJSON('cine/' + room), room === '*' ? null : store.getJSON('cine/*')]);
-    if (a?.vid && !a.all) return a;
+    if (a?.vid && !a.all && !a.pick) return a; // pick — mehmonlar tanlagan kino: admin keyin qo'ygan umumiy kino undan ustun
     return (b?.t || 0) > (a?.t || 0) ? b : a || { vid: null, t: 0 };
   }
   // zal bo'sh turgan bo'lsa, birinchi kirgan odam uchun kino boshidan boshlanadi (kafega chiqib kelgan uchun emas)
   async function cineSeen(room, id, entered, now) {
     const [c, seen] = await Promise.all([cineOf(room), store.getJSON('cs/' + room)]);
     if (entered && c.vid && (!seen || seen.vid !== c.vid || now - seen.t > EMPTY_MS) && !(await peersExcept(room, id, now)).some(p => p.pl === 'c'))
-      await store.setJSON('cine/' + room, { ...c, paused: false, pos: 0, start: now + CURTAIN, t: Math.max(now, (c.t || 0) + 1) });
+      await store.setJSON('cine/' + room, { ...c, end: false, paused: false, pos: 0, start: now + CURTAIN, t: Math.max(now, (c.t || 0) + 1) });
     if (!seen || seen.vid !== c.vid || now - seen.t > 60000) await store.setJSON('cs/' + room, { t: now, vid: c.vid });
   }
   const snowOf = f => f.some(e => e.type === 'snow' && e.on);
@@ -337,7 +337,7 @@ export function createMuseum(store, opts) {
   function roomView(d, uid) {
     const fb = {};
     for (const [k, f] of Object.entries(d.fb || {})) fb[k] = { l: (f.l || []).length, me: (f.l || []).includes(uid), c: (f.c || []).map(({ i, n, t, x }) => ({ i, n, t, x })) };
-    return { v: d.v, fb, man: d.man || { n: 0, at: 0, tot: 0 }, juke: d.juke || null, jukeg: d.jukeg || null, kar: d.kar || null, karl: d.karl || [], krec: (d.krec || []).map(x => ({ n: x.n, t: x.t })), dn: d.dn || 0, hi: Object.fromEntries(Object.entries(d.hi || {}).map(([k, h]) => [k, { n: h.n, by: h.by }])) };
+    return { v: d.v, fb, man: d.man || { n: 0, at: 0, tot: 0 }, juke: d.juke || null, jukeg: d.jukeg || null, kar: d.kar || null, karl: d.karl || [], cinl: d.cinl || [], krec: (d.krec || []).map(x => ({ n: x.n, t: x.t })), dn: d.dn || 0, hi: Object.fromEntries(Object.entries(d.hi || {}).map(([k, h]) => [k, { n: h.n, by: h.by }])) };
   }
   const tableOf = s => (s >= 60 && s < 76 ? Math.floor((s - 60) / 4) : -1);
 
@@ -866,13 +866,30 @@ export function createMuseum(store, opts) {
       // kinoteatr ekrani: start — video 0-soniyasi to'g'ri keladigan server vaqti, shunda hamma bir joyni ko'radi
       if (route === 'POST cine') {
         const b = await body();
-        // kino qo'yish, olib tashlash va boshidan boshlash — faqat admin; pauza — guruhdagi har kim
+        // kino olib tashlash va boshidan boshlash — faqat admin; pauza va eshik oldida tanlash (pick) — guruhdagi har kim
         const adminAct = ['set', 'stop', 'restart'].includes(b.act);
         if (adminAct ? !isAdmin(req) : !(await inRoom(b))) return json({ error: adminAct ? 'admin' : 'gone' }, adminAct ? 401 : 403);
         const room = adminAct && b.all ? '*' : roomOf(b.room);
         if (!room) return json({ error: 'room' }, 400);
         let c = await cineOf(room);
         const t = Math.max(now, (c.t || 0) + 1);
+        if (['look', 'pick', 'end'].includes(b.act)) {
+          const inC = (await peersExcept(room, b.id, now)).filter(p => p.pl === 'c');
+          const busy = !!c.vid && !c.end && c.pid !== b.id && inC.length > 0; // zaldagilar ko'rayotgan kino almashtirib yuborilmaydi
+          if (b.act === 'look') return json({ ok: true, vid: c.vid || null, n: c.n || '', busy, who: inC.map(p => p.name).slice(0, 5) });
+          if (b.act === 'end') { // kino tugadi yoki ochilmadi: endi boshqasini tanlasa bo'ladi
+            if (c.vid && c.vid === b.vid && !c.end) await store.setJSON('cine/' + room, { ...c, end: true });
+            return json({ ok: true });
+          }
+          if (busy) return json({ error: 'busy' }, 409);
+          const y = await ytInfo(b.vid, b.n || 'YouTube video', (await store.getJSON('cfg/yt'))?.web);
+          if (y.error) return json({ error: y.error }, y.error === 'vid' ? 400 : 422);
+          const at = Date.now(), by = clean(b.name, 24) || 'Mehmon';
+          c = { vid: y.id, n: y.name, start: at + CURTAIN, paused: false, pos: 0, by, pid: b.id, pick: true, t: Math.max(at, t) };
+          await store.setJSON('cine/' + room, c);
+          const { d } = await editRoom(room, d => { d.cinl = [{ y: y.id, n: y.name }, ...(d.cinl || []).filter(x => x.y !== y.id)].slice(0, 10); });
+          return json({ ok: true, cine: c, rs: roomView(d, b.uid), now: at });
+        }
         if (b.act === 'set') {
           if (!/^[\w-]{11}$/.test(String(b.vid || ''))) return json({ error: 'vid' }, 400);
           c = { vid: b.vid, start: now + CURTAIN, paused: false, pos: 0, by: 'Admin', t };
@@ -880,8 +897,8 @@ export function createMuseum(store, opts) {
         } else if (b.act === 'stop') c = { vid: null, t };
         else if (!c.vid) return json({ error: 'empty' }, 409);
         else if (b.act === 'pause') { if (!c.paused) c = { ...c, paused: true, pos: Math.max(0, now - c.start) / 1000, t }; }
-        else if (b.act === 'play') { if (c.paused) c = { ...c, paused: false, start: now - c.pos * 1000, t }; }
-        else if (b.act === 'restart') c = { ...c, paused: false, pos: 0, start: now + CURTAIN, t };
+        else if (b.act === 'play') { if (c.paused) c = { ...c, end: false, paused: false, start: now - c.pos * 1000, t }; }
+        else if (b.act === 'restart') c = { ...c, end: false, paused: false, pos: 0, start: now + CURTAIN, t };
         else return json({ error: 'act' }, 400);
         await store.setJSON('cine/' + room, c);
         return json({ ok: true, cine: c, now });
