@@ -439,7 +439,6 @@ dialog[open]:not(#tele){display:flex;flex-direction:column}
       <button id="inviteBtn" class="ice" type="button" title="Do'st taklif qilish"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M19 8v6M16 11h6"/></svg><span>Taklif</span></button>
       <button id="wearBtn" type="button" title="Kiyimlar"><i class="em">👑</i><span>Kiyim</span></button>
       <button id="charBtn" type="button" title="Personaj, ism va guruh" aria-label="Personaj"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg><span class="tl">Personaj</span></button>
-      <button id="adminBtn" type="button" hidden title="Admin sayti" aria-label="Admin"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 5"/><circle cx="16" cy="9" r="1.5"/></svg><span class="tl">Admin</span></button>
       <button id="helpBtn" type="button" title="Boshqaruv" aria-label="Boshqaruv" aria-expanded="false" aria-controls="helpBox"><svg viewBox="0 0 24 24"><path d="M8.5 9a3.5 3.5 0 1 1 5 3.200c-1 .5-1.5 1.200-1.5 2.300M12 18.5v.1"/></svg><span class="tl">Yordam</span></button>
       <button id="fullBtn" type="button" title="To'liq ekran" aria-label="To'liq ekran"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span class="tl">To'liq ekran</span></button>
     </div>
@@ -1047,7 +1046,7 @@ function showCine(){
   for(const i of['vidPlay','vidSnd','vidBig'])$(i).hidden=!on||!vidOn();if(K)$('vidPlay').hidden=true;if(!vidOn())setFlat(false);
   $('vidPlay').textContent=cine.paused?'Davom':'Pauza';
   const m=vidMute||yt.forced;$('vidSnd').textContent=m?'Ovozni yoqish':'Ovozsiz';$('vidSnd').classList.toggle('ice',yt.forced&&!vidMute);
-  $('cineMsg').textContent=inCine||K?yt.err:'';$('vidBtn').hidden=$('adminBtn').hidden=!token;if(K)$('vidBtn').hidden=true}
+  $('cineMsg').textContent=inCine||K?yt.err:'';$('vidBtn').hidden=!token;if(K)$('vidBtn').hidden=true}
 function applyCine(c){if(!c||c.t<=cine.t&&c.vid===cine.vid||c.t<cine.t)return;const nv=c.vid&&c.vid!==cine.vid;cine=c;if(nv)logLine('',c.pick?`${c.by} kino tanladi`:'Admin yangi kino qo\'ydi',{sys:true});yt.cmd=0;yt.seek=0;yt.tries=0;syncVideo();showCine()}
 // kino tugasa yoki ochilmasa, serverga aytiladi: shundan keyin boshqasini tanlash mumkin
 function cineEnd(){if(!inCine||!cine.vid||cine.end)return;cine.end=true;post('/api/cine',{room,id:myId,key:myKey,act:'end',vid:cine.vid})}
@@ -3735,7 +3734,7 @@ addEventListener('popstate',e=>{if(!room||!mobQ.matches)return;
 // iPhone (Safari): chetdan boshlangan surishni brauzerga bermaymiz
 for(const i of['stage','joy','teV','arcC','dCan'])$(i).addEventListener('touchstart',e=>{const x=e.changedTouches[0].clientX;if(e.cancelable&&(x<32||x>innerWidth-32))e.preventDefault()},{passive:false});
 let vox=null,voxWait=false; // ovozli suhbat holati
-const TRAY=['wearBtn','fireBtn','cineBtn','yardBtn','cafeBtn','hallBtn','sledBtn','kartBtn','photoBtn','hideBtn','voxBtn','micBtn','emoBtn','balloonBtn','popBtn','snowBtn','musBtn','charBtn','adminBtn','helpBtn','fullBtn'].map(i=>[$(i),$(i).parentNode]);
+const TRAY=['wearBtn','fireBtn','cineBtn','yardBtn','cafeBtn','hallBtn','sledBtn','kartBtn','photoBtn','hideBtn','voxBtn','micBtn','emoBtn','balloonBtn','popBtn','snowBtn','musBtn','charBtn','helpBtn','fullBtn'].map(i=>[$(i),$(i).parentNode]);
 function setMob(){const m=mobQ.matches;document.body.classList.toggle('mob',m);closePops();
   for(const[b,home]of TRAY)(m?$('tray'):home).append(b);if(m)$('hud').append($('ballBtn'));else $('emoBtn').after($('ballBtn'));showVox();setChat(!m)}
 $('tray').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!['helpBtn','emoBtn'].includes(b.id))closePops()});
@@ -4072,7 +4071,6 @@ $('inviteBtn').onclick=async()=>{if(!$('invite').open)$('invite').showModal();
 /* ---------- admin: boshqaruvning o'zi alohida saytda (/admin), bu yerda faqat havolalar ---------- */
 const OLD_SRV='Muzey serveri eski versiyada ishlayapti. Qora oynani yoping va "Muzeyni ishga tushirish.bat" ni qayta oching.';
 function openAdmin(tab,slot){const q=new URLSearchParams();if(room)q.set('room',room);if(slot!=null)q.set('slot',slot);window.open('/admin?'+q+'#'+tab,'pm-admin')}
-$('adminBtn').onclick=()=>openAdmin('guruhlar');
 function setToken(t){token=t;nearK=-2;showCine()}
 function needLogin(){store.set('pm_admin',null);setToken(null);toast('Admin sifatida qaytadan kiring: '+location.host+'/admin',7000)}
 // boshqa oynada /admin ga kirilsa yoki chiqilsa, muzey ham biladi

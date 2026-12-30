@@ -91,7 +91,7 @@ ADMIN SAYTI (muzey manzili oxiriga /admin qo'shiladi)
    - "Statistika": kuniga necha kishi kirgani va qaysi xona ko'p ishlatilishi.
    - "Telegram": o'z botingizni ulang, ruxsat so'ralsa xabar keladi. Bot
      tokenini hech kimga bermang.
-   - Kirgan admin muzey ichida ham "Admin" tugmasini ko'radi, u saytni ochadi.
+   - Muzey ichida admin tugmasi yo'q: admin saytiga faqat /admin manzilidan kiriladi.
 
 D) HAR BIR GURUHNING O'Z RASMLARI (faqat admin qo'shadi)
    - Admin -> "Rasmlar": guruhni tanlab rasm yuklang. "Hamma guruhlar"
