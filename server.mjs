@@ -133,10 +133,10 @@ const server = http.createServer(async (req, res) => {
     const f = path.join(PUB, url.pathname);
     if (fs.existsSync(f)) { res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=86400' }); return fs.createReadStream(f).pipe(res); }
   }
-  const pic = req.method === 'GET' && /^\/img\/([\w-]+)\.(webp|png)$/.exec(url.pathname); // logotip
+  const pic = req.method === 'GET' && /^\/img\/([\w-]+)\.(webp|png|jpg)$/.exec(url.pathname); // logotip va havola rasmi
   if (pic) {
     const f = path.join(PUB, 'img', `${pic[1]}.${pic[2]}`);
-    if (fs.existsSync(f)) { res.writeHead(200, { 'Content-Type': 'image/' + pic[2], 'Cache-Control': 'public, max-age=3600' }); return fs.createReadStream(f).pipe(res); }
+    if (fs.existsSync(f)) { res.writeHead(200, { 'Content-Type': 'image/' + pic[2].replace('jpg', 'jpeg'), 'Cache-Control': 'public, max-age=3600' }); return fs.createReadStream(f).pipe(res); }
   }
   if (!url.pathname.startsWith('/api/') && !url.pathname.startsWith('/uploads/')) { res.writeHead(404); return res.end('not found'); }
   const chunks = [];

@@ -260,3 +260,11 @@ OVOZLI SUHBAT
    - Mikrofon https:// saytda (Netlify) va shu kompyuterdagi localhost'da ishlaydi.
      http://192.168... manzilidan kirganlar faqat eshitadi.
    - Ovoz serverda saqlanmaydi, qurilmadan qurilmaga to'g'ridan-to'g'ri boradi.
+
+KIRISH VA BEPUL SINOV
+   - Ro'yxatdan o'tishda faqat ism, telefon raqam va parol so'raladi. Raqamning o'zi
+     login bo'ladi, eski loginlar ham ishlaydi.
+   - Yangi odam birinchi marta muzeyga kirgandan boshlab 10 daqiqa bepul o'ynaydi.
+     Vaqt tugagach to'lov oynasi chiqadi. Bitta brauzer va raqamga bir marta beriladi.
+   - Vaqtini o'zgartirish yoki o'chirish: Admin -> Foydalanuvchilar -> To'lov ma'lumoti.
+   - Havola Telegramda rasmli chiqadi: public/img/share.jpg.
