@@ -8,6 +8,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>WonderLand</title>
+<meta name="description" content="Do'stlaringiz bilan 3D olamda uchrashing: karting, karaoke, kino, bekinmachoq. Yuklab olish shart emas.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WonderLand">
+<meta property="og:title" content="WonderLand: do'stlar bilan 3D olam">
+<meta property="og:description" content="Karting, karaoke, kino, bekinmachoq. Telefonda ham ochiladi, yuklab olish shart emas.">
+<meta property="og:image" content="https://zamonaviybrand.uz/img/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/img/icon-48.png">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -389,6 +397,7 @@ dialog[open]:not(#tele){display:flex;flex-direction:column}
 #payBox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:baseline}#payBox>span{color:var(--muted)}#payBox>b{margin:0;text-align:right}#payCardBox,#payBox>#payWho{grid-column:1/-1}#payCardBox{border-top:1px solid var(--line);padding-top:8px}#payCardBox>span{color:var(--muted)}#payWho:empty{display:none}#payCard{white-space:nowrap;font-variant-numeric:tabular-nums}
 /* asosiy tugma surilganda ham ko'rinib turadi */
 #auth .primary{position:sticky;bottom:0;z-index:1;box-shadow:var(--bev),0 9px 0 10px var(--panel)}#authW p:first-child{margin-top:12px}
+#auHi p{margin:0 0 4px}#auHi #auFree{font-weight:800;color:#ffdc62}#more{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:0 12px}#more[open]{padding-bottom:12px}#more summary{cursor:pointer;font-weight:800;padding:12px 0}#roomOld{margin-top:12px}
 @media(max-height:760px){#authL{width:150px;margin-bottom:8px}}
 #seatsDlg,#wear{max-width:min(460px,calc(100vw - 20px))}
 @media(min-width:680px){
@@ -469,12 +478,13 @@ dialog[open]:not(#tele){display:flex;flex-direction:column}
 <dialog id="auth" aria-labelledby="authT"><div class="dh"><h3 id="authT">Hisobga kirish</h3></div>
   <div class="db" id="authB"><img id="authL" src="/img/logo.webp" width="900" height="290" alt="">
     <form id="authF">
+      <div id="auHi"><p>Do'stlaringiz bilan 3D olamda uchrashing: karting, karaoke, kino.</p><p id="auFree" hidden></p></div>
       <div class="sw" role="group" aria-label="Kirish yoki ro'yxatdan o'tish"><button id="auIn" type="button" aria-pressed="true">Kirish</button><button id="auUp" type="button" aria-pressed="false">Ro'yxatdan o'tish</button></div>
       <div id="auNew" hidden><label for="auName">Ismingiz</label><input id="auName" type="text" maxlength="24" autocomplete="name">
-        <label for="auTel">Telefon raqam yoki Telegram</label><input id="auTel" type="text" maxlength="40" autocomplete="tel" placeholder="+998 90 123 45 67"></div>
-      <label for="auLogin">Login</label><input id="auLogin" type="text" maxlength="20" required autocomplete="username" autocapitalize="none" spellcheck="false">
+        <label for="auTel">Telefon raqam</label><input id="auTel" type="tel" maxlength="40" autocomplete="tel" placeholder="+998 90 123 45 67"></div>
+      <div id="auOld"><label for="auLogin">Telefon raqam yoki login</label><input id="auLogin" type="text" maxlength="40" required autocomplete="username" autocapitalize="none" spellcheck="false"></div>
       <label for="auPass">Parol</label><input id="auPass" type="password" maxlength="100" required autocomplete="current-password">
-      <p class="msg" id="auHint" hidden>Login: 3–20 ta lotin harfi yoki raqam. Parol: kamida 6 ta belgi. Ismingiz va raqamingizni faqat admin ko'radi.</p>
+      <p class="msg" id="auHint" hidden>Parol: kamida 6 ta belgi. Raqamingizni faqat admin ko'radi.</p>
       <p class="msg err" id="auMsg" role="alert"></p>
       <button class="primary" id="auGo" type="submit">Kirish</button>
       <p class="msg" id="auLost">Parolni unutsangiz, admindan yangisini so'rang.</p></form>
@@ -490,19 +500,21 @@ dialog[open]:not(#tele){display:flex;flex-direction:column}
 <dialog id="enter"><div class="dh"><h3 id="enterT">Muzeyga xush kelibsiz!</h3><button class="x" id="enterX" data-close type="button" aria-label="Yopish" hidden>×</button></div>
   <form class="db" id="enterForm">
     <div id="langs" role="group" aria-label="Til" translate="no"><button type="button" data-l="uz" lang="uz">O'zbekcha</button><button type="button" data-l="ru" lang="ru">Русский</button><button type="button" data-l="en" lang="en">English</button></div>
-    <div class="cols2"><div class="col"><label for="nameIn">Ismingiz</label>
-    <input id="nameIn" type="text" maxlength="24" required placeholder="Masalan: Bunyod">
-    <label for="roomIn">Guruh ID si</label>
-    <div class="idrow"><input id="roomIn" type="text" maxlength="200" required autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="Masalan: sinf-7a" aria-describedby="roomMsg"><button id="roomNew" class="ghost" type="button">Yangi ID</button></div>
-    <p id="roomLink" class="rl" hidden></p><button id="roomOld" class="ghost" type="button" hidden></button>
-    <p class="msg" id="roomMsg">Do'stingiz ID bergan bo'lsa, o'shani yozing. Yangi guruh ochsangiz, do'stlaringizni taklif qila olasiz: har biri ro'yxatdan o'tib, kirish to'lovini o'zi to'laydi. Suhbatni admin ham ko'ra oladi.</p>
-    </div><div class="col"><div class="lab" id="genL">Kim bo'lib kirasiz?</div>
+    <p id="roomLink" class="rl" hidden></p>
+    <div class="lab" id="genL">Kim bo'lib kirasiz?</div>
     <div class="gen" id="gen" role="group" aria-labelledby="genL"><button type="button" data-g="0"><i>👦</i>O'g'il bola</button><button type="button" data-g="1"><i>👧</i>Qiz bola</button></div>
     <div class="lab">Personajingiz</div>
     <div class="chars" id="chars"></div>
+    <button id="roomOld" class="ghost" type="button" hidden></button>
+    <details id="more"><summary>Ism, rang va guruh</summary>
+    <label for="nameIn">Ismingiz</label>
+    <input id="nameIn" type="text" maxlength="24" required placeholder="Masalan: Bunyod">
     <div class="lab">Rangi (kiyim, robotda — chiroqlar)</div>
     <div class="colors" id="colors"></div>
-    </div></div>
+    <label for="roomIn">Guruh ID si</label>
+    <div class="idrow"><input id="roomIn" type="text" maxlength="200" required autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="Masalan: sinf-7a" aria-describedby="roomMsg"><button id="roomNew" class="ghost" type="button">Yangi ID</button></div>
+    <p class="msg" id="roomMsg">Do'stingiz ID bergan bo'lsa, o'shani yozing.</p></details>
+    <p class="msg">Suhbatni admin ham ko'ra oladi.</p>
     <div id="accLine" hidden><span translate="no" id="accN"></span><button id="accOut" class="ghost" type="button">Hisobdan chiqish</button></div>
   </form><div class="df"><button class="primary" id="enterB" type="submit" form="enterForm">Muzeyga kirish</button></div></dialog>
 
@@ -3846,6 +3858,7 @@ async function join(wait){
     if(r.error!=='deleted')setTimeout(()=>{if(n===joinN)join(true)},5000);return}
   if(!r.ok){online=false;$('conn').textContent=r.status===404||r.status===405?NO_FN:'Server bilan aloqa yo\'q — qayta urinilmoqda…';setTimeout(()=>{if(n===joinN)join(wait)},3000);return}
   myId=r.id;myKey=r.key;online=true;failN=0;$('conn').textContent='';if($('closed').open)$('closed').close();setOpen(r.open);setTill(r.till,r.now);
+  if(r.trial&&!helloOnce)toast(`Bepul sinov boshlandi: ${Math.max(1,Math.round((r.till-r.now)/60000))} daqiqa vaqtingiz bor.`,7000);
   clearPeers();if(vox){vox.vc=hex16();vox.vt=0;vox.got.clear()}(r.peers||[]).forEach(upsert);
   arts=cleanArts(r.arts);artsV=r.artsV;buildArts();applySet(r.set);setShut(r.shut);setSnow(!!r.snow);collide();since=r.now||0;fxS=r.now||0;
   if(!helloOnce){helloOnce=true;(r.chat||[]).forEach(m=>logLine(m.name,m.text,{t:m.t,color:m.color,t0:true,i:m.i||m.t}));
@@ -3956,12 +3969,12 @@ function renderPeople(){
 /* ---------- hisob: ro'yxatdan o'tish, kirish va admin ruxsatini kutish. Hamma tekshiruv serverda ---------- */
 // karta raqami har 4 raqamdan keyin ochiq joy bilan ko'rsatiladi
 const card4=s=>/^[\d\s-]*$/.test(s)?s.replace(/\D/g,'').replace(/(.{4})(?=.)/g,'$1 '):s;
-let ut=store.get('pm_user'),accT=0,accNo=0,accOk=false,accBack=false,auNew=false,payCard=''; // accBack — ruxsat qaytgach o'sha guruhga o'zi kiradi
+let ut=store.get('pm_user'),accT=0,accNo=0,accOk=false,accBack=false,auNew=!store.get('pm_name'),payCard=''; // accBack — ruxsat qaytgach o'sha guruhga o'zi kiradi
 const authH=()=>({...(token?{'x-admin':token}:{}),...(ut?{'x-user':ut}:{})});
 const AW={wait:['To\'lov','Pulni kartaga o\'tkazing va chek rasmini shu yerga yuklang. Admin tekshirib, ruxsat bergach muzey o\'zi ochiladi. Ichkarida hammasi bepul.'],expired:['Ruxsat muddati tugadi','Davom etish uchun pulni kartaga o\'tkazing va chek rasmini yuklang.'],block:['Hisob bloklangan','Admin hisobingizni bloklagan. Savolingiz bo\'lsa, admin bilan bog\'laning.']};
 function openAuth(){accOk=false;document.querySelectorAll('dialog[open]:not(#auth)').forEach(d=>d.close());$('authL').after($('langs'));if(!$('auth').open)$('auth').showModal();
   if(ut||token){$('authF').hidden=true;$('authW').hidden=$('payBox').hidden=$('payNote').hidden=$('awPaid').hidden=true;$('authT').textContent='Hisob tekshirilmoqda…';accCheck()}else accForm()}
-function accForm(){clearTimeout(accT);accNo++;$('authF').hidden=false;$('authW').hidden=true;$('auMsg').textContent='';$('auNew').hidden=$('auHint').hidden=!auNew;$('auLost').hidden=auNew;$('auName').required=$('auTel').required=auNew;
+function accForm(){clearTimeout(accT);accNo++;$('authF').hidden=false;$('authW').hidden=true;$('auMsg').textContent='';$('auNew').hidden=$('auHint').hidden=!auNew;$('auLost').hidden=$('auOld').hidden=auNew;$('auHi').hidden=!auNew;$('auLogin').required=!auNew;$('auName').required=$('auTel').required=auNew;
   $('auIn').setAttribute('aria-pressed',!auNew);$('auUp').setAttribute('aria-pressed',auNew);$('authT').textContent=auNew?'Ro\'yxatdan o\'tish':'Hisobga kirish';$('auGo').textContent=auNew?'Ro\'yxatdan o\'tish':'Kirish';$('auPass').autocomplete=auNew?'new-password':'current-password'}
 $('auIn').onclick=()=>{auNew=false;accForm()};$('auUp').onclick=()=>{auNew=true;accForm()};
 async function accCheck(){clearTimeout(accT);const n=++accNo,r=await post('/api/me',{},authH());if(n!==accNo)return;
@@ -3969,19 +3982,19 @@ async function accCheck(){clearTimeout(accT);const n=++accNo,r=await post('/api/
   if(r.status===401){if(ut){ut=null;store.set('pm_user',null)}accForm();return}
   $('authF').hidden=true;$('authW').hidden=false;
   if(!r.ok){$('awMsg').textContent=r.status===404?OLD_SRV:r.status===405?NO_FN:'Server bilan aloqa yo\'q — qayta urinilmoqda…';accT=setTimeout(accCheck,4000);return}
-  const p=r.pay;$('awMsg').textContent='';$('authT').textContent=r.paid?'Chek yuborildi':r.rej?'Chek tasdiqlanmadi':AW[r.state][0];$('awP').textContent=r.paid?'Admin chekni tekshirib, ruxsat bergach muzey shu yerda o\'zi ochiladi.':r.rej&&p?'Admin chekingizni tasdiqlamadi. To\'lovni tekshirib, chekni qaytadan yuklang.':AW[r.state][1];
+  const p=r.pay;$('awMsg').textContent='';$('authT').textContent=r.paid?'Chek yuborildi':r.rej?'Chek tasdiqlanmadi':r.trial==='over'?'Bepul vaqt tugadi':AW[r.state][0];$('awP').textContent=r.paid?'Admin chekni tekshirib, ruxsat bergach muzey shu yerda o\'zi ochiladi.':r.rej&&p?'Admin chekingizni tasdiqlamadi. To\'lovni tekshirib, chekni qaytadan yuklang.':r.trial==='over'&&p?'Yoqdimi? Davom etish uchun pulni kartaga o\'tkazing va chek rasmini yuklang.':AW[r.state][1];
   $('payBox').hidden=!p||!!r.paid;$('payNote').hidden=!p;$('awPaid').hidden=!p;$('awPaid').className=r.paid?'ghost':'primary';if(!$('awPaid').disabled)$('awPaid').textContent=r.paid?'Boshqa chek yuklash':'Chekni yuklash';if(p){$('payTerm').textContent={1:'1 soat',3:'3 soat',24:'1 kun',168:'7 kun',720:'1 oy',2160:'3 oy',8760:'1 yil'}[p.hours]||'Muddatsiz, bir marta to\'laysiz';$('payPrice').textContent=p.price;$('payPrice').hidden=$('payPrice').previousElementSibling.hidden=!p.price;payCard=/^[\d\s-]+$/.test(p.card)?p.card.replace(/\D/g,''):p.card;$('payCard').textContent=card4(p.card);$('payWho').textContent=p.who;$('payCardBox').hidden=!p.card;if(!p.card&&!r.paid)$('awMsg').textContent='Admin hali karta raqamini yozmagan. Karta raqamini admindan so\'rang.'}
   accT=setTimeout(accCheck,8000)}
-function accIn(r){accOk=true;$('auth').close();$('accLine').hidden=!r.login;$('accN').textContent=r.login||'';if(!$('nameIn').value&&r.name)$('nameIn').value=r.name;
+function accIn(r){accOk=true;$('auth').close();$('accLine').hidden=!r.login;$('accN').textContent=r.login||'';if(!$('nameIn').value&&r.name)$('nameIn').value=r.name;$('more').open=!$('nameIn').value||!$('roomIn').value;
   $('enterForm').prepend($('langs'));if(accBack&&room&&me.name){accBack=false;join()}else{accBack=false;$('enter').showModal()}}
 function accOut(){leave();clearTimeout(pollT);stopVox();myId=null;online=false;joinN++;clearPeers();renderPeople();ut=null;store.set('pm_user',null);accBack=false;$('nameIn').value='';$('auPass').value='';$('enterX').hidden=true;$('enterT').textContent='Muzeyga xush kelibsiz!';$('enterB').textContent='Muzeyga kirish';auNew=false;
   document.querySelectorAll('dialog[open]:not(#auth)').forEach(d=>d.close());openAuth();if(!token)$('auLogin').focus()}
 $('accOut').onclick=$('awOut').onclick=accOut;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('auth').open)e.preventDefault()},true);$('auth').addEventListener('cancel',e=>e.preventDefault());$('auth').addEventListener('close',()=>{if(!accOk)$('auth').showModal()}); // telefonda "orqaga" baribir yopishi mumkin
 $('authF').addEventListener('submit',async e=>{e.preventDefault();const b=$('auGo'),up=auNew;b.disabled=true;$('auMsg').textContent='';
-  const r=await post(up?'/api/register':'/api/signin',{login:$('auLogin').value,password:$('auPass').value,...(up?{name:$('auName').value,tel:$('auTel').value,uid}:{})});b.disabled=false;
+  const r=await post(up?'/api/register':'/api/signin',{password:$('auPass').value,...(up?{name:$('auName').value,tel:$('auTel').value,uid}:{login:$('auLogin').value})});b.disabled=false;
   if(r.ok&&r.token){ut=r.token;store.set('pm_user',ut);$('auPass').value='';if(up)$('nameIn').value=$('auName').value.trim();openAuth();return}
-  $('auMsg').textContent={wrong:'Login yoki parol noto\'g\'ri.',many:'Juda ko\'p urinish bo\'ldi. 5 daqiqadan keyin qayta urinib ko\'ring.',taken:'Bu login band. Boshqasini tanlang.',login:'Login 3–20 ta belgi bo\'lsin: lotin harflari, raqam, chiziqcha.',pass:'Parol kamida 6 ta belgi bo\'lsin.',fields:'Ism va telefon raqamingizni to\'liq yozing.',busy:'Hozir juda ko\'p odam ro\'yxatdan o\'tyapti. Birozdan keyin urinib ko\'ring.'}[r.error]||(r.status===404?OLD_SRV:r.status===405?NO_FN:'Server bilan aloqa yo\'q. Qayta urinib ko\'ring.')});
+  $('auMsg').textContent={wrong:'Raqam yoki parol noto\'g\'ri.',tel:'Telefon raqamni to\'liq yozing. Masalan: 90 123 45 67',many:'Juda ko\'p urinish bo\'ldi. 5 daqiqadan keyin qayta urinib ko\'ring.',taken:'Bu raqam ro\'yxatdan o\'tgan. Tepadagi "Kirish" ni bosing.',login:'Login 3–20 ta belgi bo\'lsin: lotin harflari, raqam, chiziqcha.',pass:'Parol kamida 6 ta belgi bo\'lsin.',fields:'Ism va telefon raqamingizni to\'liq yozing.',busy:'Hozir juda ko\'p odam ro\'yxatdan o\'tyapti. Birozdan keyin urinib ko\'ring.'}[r.error]||(r.status===404?OLD_SRV:r.status===405?NO_FN:'Server bilan aloqa yo\'q. Qayta urinib ko\'ring.')});
 $('awPaid').onclick=()=>$('awFile').click();
 $('awFile').onchange=async()=>{const f=$('awFile').files[0],b=$('awPaid');$('awFile').value='';if(!f)return;clearTimeout(accT);accNo++;b.disabled=true;b.textContent='Yuklanmoqda…';$('awMsg').textContent='';let e='';
   try{const im=await createImageBitmap(f),k=Math.min(1,1800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);im.close();
@@ -4009,7 +4022,7 @@ function markPick(){$('gen').querySelectorAll('button').forEach(x=>x.setAttribut
 $('chars').onclick=e=>{const b=e.target.closest('[data-ch]');if(b){pickCh=b.dataset.ch;markPick()}};
 $('gen').onclick=e=>{const b=e.target.closest('[data-g]');if(b&&+b.dataset.g!==pickG){pickG=+b.dataset.g;markPick();drawChars()}};
 $('enter').addEventListener('close',()=>{if(room&&myId&&okRoom(cleanRoom($('roomIn').value))&&cleanRoom($('roomIn').value)!==room)toast(`Guruh almashmadi: siz hali “${room}” guruhidasiz. O'tish uchun “Saqlash” ni bosing.`,7000)});
-$('charBtn').onclick=()=>{$('roomLink').hidden=$('roomOld').hidden=true;pickCh=me.ch;pickG=me.g;pick=okColor(me.color);markPick();drawChars();$('enterT').textContent='Personaj va guruh';$('roomIn').value=room;$('roomIn').setCustomValidity('');$('enterB').textContent='Saqlash';$('enterX').hidden=false;$('nameIn').value=me.name;$('enter').showModal()};
+$('charBtn').onclick=()=>{$('more').open=true;$('roomLink').hidden=$('roomOld').hidden=true;pickCh=me.ch;pickG=me.g;pick=okColor(me.color);markPick();drawChars();$('enterT').textContent='Personaj va guruh';$('roomIn').value=room;$('roomIn').setCustomValidity('');$('enterB').textContent='Saqlash';$('enterX').hidden=false;$('nameIn').value=me.name;$('enter').showModal()};
 $('colors').innerHTML=COLORS.map(c=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="Rang ${c}"></button>`).join('');
 $('colors').onclick=e=>{const b=e.target.closest('[data-c]');if(!b||b.dataset.c===pick)return;pick=b.dataset.c;markPick();drawChars()};markPick();
 let typed=null;try{typed=JSON.parse(sessionStorage.getItem('pm_typed')||'null');sessionStorage.removeItem('pm_typed')}catch(e){}
@@ -4019,15 +4032,17 @@ const cleanRoom=v=>String(v||'').replace(/^.*[?&#]id=([^&#\s]*).*$/s,'$1').repla
 const okRoom=v=>/^[a-z0-9-]{3,20}$/.test(v);
 // havolada ID bo'lsa — o'sha guruh, bo'lmasa oxirgi kirilgani
 // Guruhni faqat havoladagi ID belgilaydi. Havolada ID bo'lmasa, eski guruh o'zi qo'yilmaydi — tugma bilan taklif qilinadi
+const newId=()=>{const L='abcdefghjkmnpqrstuvwxyz23456789';return[...crypto.getRandomValues(new Uint8Array(8))].map(b=>L[b%L.length]).join('')};
 function linkRoom(){const raw=new URLSearchParams(location.search).get('id'),v=cleanRoom(raw),ok=okRoom(v),old=cleanRoom(store.get('pm_room')),n=$('roomLink');
-  $('roomIn').value=ok?v:'';n.hidden=!raw;n.classList.toggle('bad',!ok);n.textContent=ok?`Havola bo'yicha “${v}” guruhiga kirasiz.`:'Havoladagi guruh ID si noto\'g\'ri. Do\'stingizdan havolani qayta so\'rang yoki ID ni yozing.';
-  const b=$('roomOld');b.hidden=!okRoom(old)||ok;b.textContent=`Oldingi guruhim: ${old}`;b.onclick=()=>{$('roomIn').value=old;$('roomIn').setCustomValidity('')}}
-linkRoom();if(typed?.[1]&&!$('roomIn').value)$('roomIn').value=typed[1];
+  $('roomIn').value=ok?v:raw?'':newId();n.hidden=!raw;n.classList.toggle('bad',!ok);n.textContent=ok?`Havola bo'yicha “${v}” guruhiga kirasiz.`:'Havoladagi guruh ID si noto\'g\'ri. Do\'stingizdan havolani qayta so\'rang yoki ID ni yozing.';
+  const b=$('roomOld');b.hidden=!okRoom(old)||ok;b.textContent=`Oldingi guruhim: ${old}`;b.onclick=()=>{$('roomIn').value=old;$('roomIn').setCustomValidity('');b.hidden=true;n.hidden=false;n.classList.remove('bad');n.textContent=`“${old}” guruhiga kirasiz.`}}
+linkRoom();if(typed?.[1]&&$('roomLink').hidden)$('roomIn').value=typed[1];
 $('roomIn').oninput=()=>$('roomIn').setCustomValidity('');
-$('roomNew').onclick=()=>{const L='abcdefghjkmnpqrstuvwxyz23456789';$('roomIn').value=[...crypto.getRandomValues(new Uint8Array(8))].map(b=>L[b%L.length]).join('');$('roomIn').setCustomValidity('')};
+$('enterForm').addEventListener('invalid',()=>{$('more').open=true},true); // xato yopiq bo'lim ichida ko'rinmay qolmasin
+$('roomNew').onclick=()=>{$('roomIn').value=newId();$('roomIn').setCustomValidity('')};
 $('roomTag').onclick=()=>$('inviteBtn').click();
 $('enterForm').addEventListener('submit',e=>{e.preventDefault();const n=$('nameIn').value.trim().slice(0,24);if(!n)return;
-  const id=cleanRoom($('roomIn').value);if(!okRoom(id)){$('roomIn').setCustomValidity('ID 3–20 ta belgi: lotin harflari, raqam va chiziqcha (-).');$('roomIn').reportValidity();return}
+  const id=cleanRoom($('roomIn').value);if(!okRoom(id)){$('more').open=true;$('roomIn').setCustomValidity('ID 3–20 ta belgi: lotin harflari, raqam va chiziqcha (-).');$('roomIn').reportValidity();return}
   me.name=n;me.color=pick;store.set('pm_name',n);store.set('pm_color',pick);store.set('pm_char',pickCh);store.set('pm_g',pickG);
   if(pickCh!==mePg.ch||pickG!==mePg.g){removePg(mePg);mePg=makeChar(pickCh,pick,pickG);me.ch=mePg.ch;me.g=pickG}else setPgColor(mePg,pick);
   me.lb.querySelector('.tag').textContent=n+' (siz)';$('enter').close();try{audioCtx()}catch(e){}enterRoom(id);
@@ -4035,7 +4050,7 @@ $('enterForm').addEventListener('submit',e=>{e.preventDefault();const n=$('nameI
 
 /* ---------- invite ---------- */
 let INFO={urls:[],hosted:false};
-fetch('/api/info').then(r=>r.json()).then(d=>{INFO=d;if(d.hosted){
+fetch('/api/info').then(r=>r.json()).then(d=>{INFO=d;if(d.free){$('auFree').hidden=false;$('auFree').textContent=`Birinchi ${d.free} daqiqa bepul. Keyin kirish: ${d.price}.`}if(d.hosted){
   $('inviteSteps').innerHTML='<li>Quyidagi havolani do\'stlaringizga yuboring (Telegram, WhatsApp…).</li><li>Ular internet orqali <b>istalgan joydan</b> — telefon yoki kompyuterda ochadi.</li><li>Har bir do\'stingiz ro\'yxatdan o\'tadi va kirish to\'lovini o\'zi to\'laydi. Keyin sizning guruhingizda paydo bo\'ladi.</li>';
   $('fwHelp').hidden=true}}).catch(()=>{});
 function setOpen(v){v=!!v;if(v===roomOpen)return;roomOpen=v;if($('invite').open)$('inviteBtn').click();

@@ -128,6 +128,7 @@ dialog p{margin:10px 0 18px;overflow-wrap:anywhere}
       <div class="box"><h2>Hamma foydalanuvchilar</h2><p id="uNum" class="mut" style="margin:4px 0 0"></p><div id="uChips" class="chips" role="group" aria-label="Saralash"></div><input id="uFind" type="search" placeholder="Ism, login yoki telefon" aria-label="Foydalanuvchini qidirish"><div id="uAll" style="margin-top:14px"></div></div>
       <form id="payF" class="box" autocomplete="off"><h2>To'lov ma'lumoti</h2><p class="mut">Ro'yxatdan o'tgan odam shu narx va kartani ko'radi, pul o'tkazib, chekini yuklaydi.</p>
         <div class="two"><div><label for="payP">Narxi (so'm)</label><input id="payP" type="text" maxlength="80" placeholder="5000"></div><div><label for="payH">Shu narxga qancha vaqt</label><select id="payH"></select></div></div>
+        <label for="payFr">Yangi odamga bepul sinov</label><select id="payFr"><option value="0">Sinovsiz</option><option value="5">5 daqiqa</option><option value="10">10 daqiqa</option><option value="15">15 daqiqa</option><option value="30">30 daqiqa</option></select>
         <div class="two"><div><label for="payC">Karta raqami</label><input id="payC" type="text" maxlength="40" inputmode="numeric"></div><div><label for="payW">Karta egasi</label><input id="payW" type="text" maxlength="60"></div></div>
         <div class="row" style="margin-top:16px"><button class="pri" type="submit">Saqlash</button></div><p id="payMsg" class="msg" role="status"></p></form></section>
 
@@ -448,18 +449,18 @@ async function userAct(u,act,o={}){const r=await api('POST','user',{login:u.logi
 async function showChek(u){let r;try{r=await fetch('/api/receipt?login='+encodeURIComponent(u.login),{cache:'no-store',headers:{'x-admin':token||''}})}catch(e){}if(!r?.ok){say('uMsg','Chek ochilmadi. Qayta urinib ko\'ring.',true);return}
   $('chekI').src=URL.createObjectURL(await r.blob());$('chekT').textContent=`${u.name} (${u.login}) cheki`;$('chekDlg').showModal()}
 $('chekX').onclick=()=>$('chekDlg').close();$('chekDlg').addEventListener('close',()=>{URL.revokeObjectURL($('chekI').src);$('chekI').removeAttribute('src')});
-const FILT=[['all','Hammasi',()=>true],['on','Onlayn',u=>!!u.on],['ok','Ruxsati bor',u=>u.state==='ok'],['wait','Kutmoqda',u=>waits(u)],['exp','Muddati tugagan',u=>u.state==='expired'],['blk','Bloklangan',u=>u.state==='block']];let uTab='all';
+const FILT=[['all','Hammasi',()=>true],['on','Onlayn',u=>!!u.on],['ok','Ruxsati bor',u=>u.state==='ok'&&!u.trial],['tr','Bepul sinovda',u=>u.trial==='on'],['wait','Kutmoqda',u=>waits(u)],['exp','Muddati tugagan',u=>u.state==='expired'],['blk','Bloklangan',u=>u.state==='block']];let uTab='all';
 const waits=u=>u.state!=='block'&&!!(u.paid||u.state==='wait'&&!u.off);
 const nearT=t=>new Date(t).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 const whereRow=u=>u.on?el('p',{},el('span',{className:'st on',textContent:'● Onlayn'}),` ${placeName(u.on.pl)}, guruh: `,el('a',{href:pageOf(u.on.room),textContent:u.on.room,style:'color:var(--bluet)'})):u.seen?el('p',{className:'mut',textContent:`Oxirgi marta: ${nearT(u.seen)}, guruh: ${u.room}`}):null;
 function userRow(u){const ok=u.state==='ok',act=el('div',{className:'row'});if(u.chek)act.append(btn('Chekni ko\'rish','',()=>showChek(u)));
   if(u.state==='block')act.append(btn('Blokdan chiqarish','pri',()=>userAct(u,'unblock')));
   else{const p=planBox('u:'+u.login,payHours,'uMsg');
-    act.append(...p.els,btn(ok?'Uzaytirish':'Ruxsat berish',ok?'':'pri',e=>{const o=p.get();if(!o)return;e.currentTarget.disabled=true;userAct(u,'open',o)}));
+    act.append(...p.els,btn(ok&&!u.trial?'Uzaytirish':'Ruxsat berish',ok&&!u.trial?'':'pri',e=>{const o=p.get();if(!o)return;e.currentTarget.disabled=true;userAct(u,'open',o)}));
     if(u.paid)act.append(sureBtn('Chekni rad etish',()=>userAct(u,'reject')));
     if(ok)act.append(sureBtn('To\'xtatish',()=>userAct(u,'close')));act.append(sureBtn('Bloklash',()=>userAct(u,'block')))}
   act.append(sureBtn('Yangi parol',()=>userAct(u,'pass')),sureBtn('O\'chirish',()=>userAct(u,'del')));
-  const [c,t]=u.state==='block'?['blk','Bloklangan']:u.paid?['wait','Chek yubordi']:ok?['on',u.till?untilT(u.till)+' gacha ochiq':'Muddatsiz ochiq']:u.state==='expired'?['blk','Muddati tugagan']:u.off?['','To\'xtatilgan']:['',u.rej?'Chek rad etilgan':'Hali to\'lamagan'];
+  const [c,t]=u.state==='block'?['blk','Bloklangan']:u.paid?['wait','Chek yubordi']:u.trial==='on'?['wait',u.till?'Bepul sinov, '+untilT(u.till)+' gacha':'Bepul sinov hali boshlanmagan']:ok?['on',u.till?untilT(u.till)+' gacha ochiq':'Muddatsiz ochiq']:u.state==='expired'?['blk','Muddati tugagan']:u.off?['','To\'xtatilgan']:['',u.rej?'Chek rad etilgan':u.trial==='over'?'Bepul vaqti tugagan, to\'lamagan':'Hali to\'lamagan'];
   return el('div',{className:'g'},el('div',{},el('strong',{textContent:u.name}),el('span',{className:'st '+c,textContent:t}),el('p',{className:'mut',textContent:`Login: ${u.login}. Aloqa: ${u.tel}. Ro'yxatdan o'tgan: ${day(u.at)}${u.paid?'. Chek yuborgan: '+new Date(u.paid).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):''}`}),whereRow(u)),act)}
 function renderUsers(){const q=$('uFind').value.trim().toLowerCase(),W=users.filter(waits),A=users.filter(u=>FILT.find(x=>x[0]===uTab)[2](u)&&(!q||(u.name+' '+u.login+' '+u.tel).toLowerCase().includes(q)));badge('azolar',W.length);
   $('uNum').textContent=`Jami ro'yxatdan o'tgan: ${users.length} kishi. Hozir onlayn: ${users.filter(u=>u.on).length}`;const key=JSON.stringify([users,q,payHours,uTab]),S=$('s-azolar');if(key===uSeen||uSeen&&(S.querySelector('.sure')||picking('s-azolar')))return;uSeen=key;
@@ -468,11 +469,11 @@ function renderUsers(){const q=$('uFind').value.trim().toLowerCase(),W=users.fil
   $('uAll').replaceChildren(...(A.length?A.map(userRow):[none1(q||uTab!=='all'?'Bunday foydalanuvchi yo\'q.':'Hali hech kim yo\'q.')]))}
 $('uFind').oninput=renderUsers;
 LOAD.azolar=async()=>{const r=await api('GET','users');if(!r.ok){if(tab==='azolar'&&token)say('uMsg',r.status===404?OLD:FAIL,true);return}if(payGot&&document.activeElement!==$('payP')&&payNew){$('payP').value=r.pay?.price||'';payNew=false}users=r.list;payHours=r.pay?.hours||0;renderUsers();
-  if(!payGot){payGot=true;$('payP').value=r.pay?.price||'';$('payC').value=card4(r.pay?.card||'');$('payW').value=r.pay?.who||'';$('payH').value=payHours}};
+  if(!payGot){payGot=true;$('payP').value=r.pay?.price||'';$('payC').value=card4(r.pay?.card||'');$('payW').value=r.pay?.who||'';$('payH').value=payHours;$('payFr').value=r.pay?.free??10}};
 // karta raqami yozilayotganda har 4 raqamdan keyin o'zi ochiq joy qo'yadi, kursor joyida qoladi
 const card4=s=>/^[\d\s-]*$/.test(s)?s.replace(/\D/g,'').replace(/(.{4})(?=.)/g,'$1 '):s;
 $('payC').oninput=()=>{const i=$('payC'),v=card4(i.value);if(v===i.value)return;const end=i.selectionStart===i.value.length,n=i.value.slice(0,i.selectionStart).replace(/\D/g,'').length;i.value=v;let p=0;for(let k=0;k<n;p++)if(/\d/.test(v[p]))k++;if(end)p=v.length;i.setSelectionRange(p,p)};
-$('payF').onsubmit=async e=>{e.preventDefault();const r=await api('POST','pay',{price:$('payP').value,card:$('payC').value,who:$('payW').value,hours:+$('payH').value});if(r.ok){payNew=true;document.activeElement?.blur();LOAD.azolar()}say('payMsg',r.ok?'Saqlandi.':FAIL,!r.ok)};
+$('payF').onsubmit=async e=>{e.preventDefault();const r=await api('POST','pay',{price:$('payP').value,card:$('payC').value,who:$('payW').value,hours:+$('payH').value,free:+$('payFr').value});if(r.ok){payNew=true;document.activeElement?.blur();LOAD.azolar()}say('payMsg',r.ok?'Saqlandi.':FAIL,!r.ok)};
 
 /* ---------- Telegram ---------- */
 const code=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);$('tgCode').textContent=code;

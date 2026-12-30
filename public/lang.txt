@@ -963,3 +963,18 @@ Muddati|Срок|Duration
 3 oy|3 месяца|3 months
 1 yil|1 год|1 year
 Muddatsiz, bir marta to'laysiz|Бессрочно, платите один раз|Unlimited, you pay once
+Do'stlaringiz bilan 3D olamda uchrashing: karting, karaoke, kino.|Встречайтесь с друзьями в 3D-мире: картинг, караоке, кино.|Meet your friends in a 3D world: karting, karaoke, movies.
+Birinchi § daqiqa bepul. Keyin kirish: §.|Первые § мин бесплатно. Потом вход: §.|First § minutes free. Then entry is §.
+Telefon raqam|Номер телефона|Phone number
+Telefon raqam yoki login|Номер телефона или логин|Phone number or username
+Parol: kamida 6 ta belgi. Raqamingizni faqat admin ko'radi.|Пароль: не менее 6 символов. Ваш номер видит только админ.|Password: at least 6 characters. Only the admin sees your number.
+Raqam yoki parol noto'g'ri.|Неверный номер или пароль.|Wrong number or password.
+Telefon raqamni to'liq yozing. Masalan: 90 123 45 67|Введите номер полностью. Например: 90 123 45 67|Enter the full phone number. For example: 90 123 45 67
+Bu raqam ro'yxatdan o'tgan. Tepadagi "Kirish" ni bosing.|Этот номер уже зарегистрирован. Нажмите «Войти» выше.|This number is already registered. Tap "Enter" above.
+Bepul vaqt tugadi|Бесплатное время закончилось|Your free time is over
+Yoqdimi? Davom etish uchun pulni kartaga o'tkazing va chek rasmini yuklang.|Понравилось? Чтобы продолжить, переведите деньги на карту и загрузите фото чека.|Did you like it? To continue, transfer the money to the card and upload a picture of the receipt.
+Bepul sinov boshlandi: § daqiqa vaqtingiz bor.|Пробное время пошло: у вас § мин.|Your free trial has started: you have § minutes.
+Ism, rang va guruh|Имя, цвет и группа|Name, colour and group
+Do'stingiz ID bergan bo'lsa, o'shani yozing.|Если друг дал вам ID, введите его.|If a friend gave you an ID, enter it.
+Suhbatni admin ham ko'ra oladi.|Чат видит и админ.|The admin can also see the chat.
+“§” guruhiga kirasiz.|Вы войдёте в группу “§”.|You will join the group “§”.
